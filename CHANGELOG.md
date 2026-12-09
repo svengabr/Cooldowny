@@ -5,8 +5,8 @@
 - First version: every client reports its own raid cooldowns, the raid leader and assists see them.
 - Four layouts, picked on cards with a live preview: Ready board, Icon tray, Spell columns, Bars (one bar per
   player in class colour; a cast drains it while the effect runs, then it fills up again).
-- Background opacity option; names in their class colour without a box.
-- Click a ready player to request the cooldown: centered alert with sound on his screen, plus a whisper.
+- Background opacity, optional title line and spell names; names in their class colour without a box.
+- Click a ready player to request the cooldown: centered alert with sound on their screen, plus a whisper.
 - Group members without Cooldowny are listed, with a button that asks them to install it.
 - Demo mode (`/cdy demo`) with made-up raid members, also without a group.
 - Raid utility and defensives, each can be ticked on and off; own spells by spell ID.
