@@ -9,7 +9,8 @@
   Combustion, Presence of Mind, Blade Flurry, Bestial Wrath, Inner Focus, Elemental Mastery (off by default).
 - A running effect (Shield Wall up, Recklessness on) shows in every layout with the seconds it has left.
   The demo always has one running. In the Bars layout an active bar pulses inside a green frame.
-- `/cd shots` takes screenshots of the demo: every layout, the request alert and the options tabs.
+- `/cd shots` takes screenshots of the demo on a neutral background (world and the rest of the interface
+  hidden): every layout, the request alert and the options tabs.
 - The package leaves out the logo sources.
 
 ## 0.1.1

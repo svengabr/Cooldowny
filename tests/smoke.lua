@@ -43,17 +43,22 @@ local function Frame(kind)
 	f.RegisterEvent = function(self, e) local ev = rawget(self, "events") or {} ev[e] = true rawset(self, "events", ev) end
 	f.IsMouseOver = function() return false end
 	f.Click = function(self) if self.scripts.OnClick then self.scripts.OnClick(self, "LeftButton") end end
+	f.SetParent = function(self, p) self.parent = p end
+	f.GetParent = function(self) return self.parent end
+	f.GetScale = function() return 1 end
 	return f
 end
 
 local frames = {}
-_G.CreateFrame = function(kind, name)
+_G.CreateFrame = function(kind, name, parent)
 	local f = Frame(kind)
+	f.parent = parent
 	frames[#frames + 1] = f
 	if name then _G[name] = f end
 	return f
 end
 _G.UIParent = Frame("Frame")
+_G.WorldFrame = Frame("Frame")
 _G.GameTooltip = Frame("GameTooltip")
 _G.GameTooltip_Hide = function() end
 _G.UISpecialFrames = {}
@@ -179,7 +184,9 @@ local layoutBefore = ns.db.layout
 local shots = 0
 _G.Screenshot = function() shots = shots + 1 end
 SlashCmdList.COOLDOWNY("shots")
+assert(not UIParent:IsShown() and CooldownyFrame:GetParent() ~= UIParent, "shots run on the neutral stage")
 for _ = 1, 12 do now = now + 3 RunTimers() end
+assert(UIParent:IsShown() and CooldownyFrame:GetParent() == UIParent, "interface back after shots")
 assert(shots == #ns.LAYOUTS + 4, "screenshots taken: " .. shots)
 assert(not ns.Demo.on and ns.db.layout == layoutBefore, "state restored after shots")
 

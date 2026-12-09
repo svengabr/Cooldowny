@@ -38,6 +38,12 @@ local function Make(index)
 	return f
 end
 
+-- All alert frames, made if needed (/cd shots moves them onto its stage)
+function Alert.Frames()
+	for i = 1, MAX do slots[i] = slots[i] or Make(i) end
+	return slots
+end
+
 function Alert.HideAll()
 	for _, f in ipairs(slots) do f:Hide() end
 end

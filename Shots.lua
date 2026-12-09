@@ -1,6 +1,10 @@
 -- /cd shots: screenshots for the CurseForge gallery. Turns the demo on, then shows every layout, the request
 -- alert and each options tab in turn and takes a screenshot of each (Screenshot(), saved in the client's
 -- Screenshots folder). Puts everything back as it was afterwards.
+--
+-- The pictures get a neutral background: Cooldowny's frames move onto a "stage" (a dark full-screen frame
+-- outside UIParent) and the rest of the interface is hidden, so neither the game world nor action bars or
+-- chat show up. Combat or an error ends it at once and brings the interface back.
 local _, ns = ...
 local L = ns.L
 
@@ -9,10 +13,57 @@ ns.Shots = Shots
 
 local WAIT = 2 -- seconds per step: lets the window settle and the demo timers move
 local running = false
+local stage
+local moved = {} -- [frame] = its parent before the stage
 
 local function Snap()
 	if Screenshot then pcall(Screenshot) end
 end
+
+local function MakeStage()
+	stage = CreateFrame("Frame", nil, nil)
+	stage:SetFrameStrata("BACKGROUND")
+	stage:SetAllPoints(WorldFrame)
+	local back = stage:CreateTexture(nil, "BACKGROUND")
+	back:SetAllPoints()
+	-- a quiet dark slate, lighter towards the top, so the dark Cooldowny frames still stand out
+	local ok = false
+	if back.SetGradient and CreateColor then
+		back:SetColorTexture(1, 1, 1, 1)
+		ok = pcall(back.SetGradient, back, "VERTICAL", CreateColor(0.07, 0.08, 0.1, 1), CreateColor(0.17, 0.18, 0.21, 1))
+	end
+	if not ok then back:SetColorTexture(0.12, 0.13, 0.15, 1) end
+	stage:Hide()
+end
+
+-- Cooldowny's frames that can be in a picture
+local function Frames()
+	local list = { CooldownyFrame, CooldownyOptions }
+	for _, f in ipairs(ns.Alert.Frames()) do list[#list + 1] = f end
+	return list
+end
+
+local function EnterStage()
+	if not stage then MakeStage() end
+	stage:SetScale(UIParent:GetScale())
+	stage:Show()
+	for _, f in ipairs(Frames()) do
+		if f and f:GetParent() == UIParent then
+			moved[f] = UIParent
+			f:SetParent(stage)
+		end
+	end
+	UIParent:Hide()
+end
+
+local function LeaveStage()
+	for f, parent in pairs(moved) do f:SetParent(parent) end
+	moved = {}
+	if stage then stage:Hide() end
+	if not UIParent:IsShown() then UIParent:Show() end
+end
+
+local abort -- set while running: ends the run early and cleans up
 
 function Shots.Run()
 	if running then
@@ -48,26 +99,52 @@ function Shots.Run()
 		end
 	end
 
-	local index = 0
+	local index, taken = 0, 0
+	local function Finish(message)
+		abort = nil
+		LeaveStage()
+		ns.Alert.HideAll()
+		ns.ShowOptions(false)
+		db.layout = before.layout
+		ns.SetDemo(before.demo)
+		ns.Fire("CDY_CHANGED")
+		running = false
+		ns.Print(message)
+	end
+	abort = function(reason) Finish(reason) end
+
 	local function Next()
-		if index > 0 then Snap() end
+		if not running or not abort then return end
+		if index > 0 then
+			Snap()
+			taken = taken + 1
+		end
 		index = index + 1
 		local step = steps[index]
 		if not step then
-			ns.ShowOptions(false)
-			db.layout = before.layout
-			ns.SetDemo(before.demo)
-			ns.Fire("CDY_CHANGED")
-			running = false
-			ns.Print(L["Done: %d screenshots in the Screenshots folder of the game."]:format(#steps))
+			Finish(L["Done: %d screenshots in the Screenshots folder of the game."]:format(taken))
 			return
 		end
-		step()
+		local ok, err = pcall(step)
+		if not ok then
+			Finish(L["Screenshots stopped: %s"]:format(tostring(err)))
+			return
+		end
 		C_Timer.After(WAIT, Next)
 	end
 
-	ns.Print(L["Taking screenshots, about %d seconds. Please do not move."]:format((#steps + 1) * WAIT))
+	ns.Print(L["Taking screenshots, about %d seconds. The interface comes back by itself."]:format((#steps + 1) * WAIT))
 	ns.ShowOptions(false)
 	ns.SetDemo(true)
+	local ok, err = pcall(EnterStage)
+	if not ok then
+		Finish(L["Screenshots stopped: %s"]:format(tostring(err)))
+		return
+	end
 	C_Timer.After(WAIT, Next)
 end
+
+-- combat ends the run at once: the interface must be back
+ns.On("PLAYER_REGEN_DISABLED", function()
+	if abort then abort(L["Screenshots stopped: combat started."]) end
+end)
