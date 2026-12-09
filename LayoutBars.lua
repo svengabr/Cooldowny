@@ -42,6 +42,25 @@ local function MakeRow(parent)
 	row.mark = row:CreateTexture(nil, "OVERLAY") -- asked: a gold edge on the right
 	row.mark:SetColorTexture(1, 0.82, 0, 1)
 	row.mark:SetWidth(2)
+	-- active effect: the bar pulses (an additive glow fading in and out) inside a green frame, so a running
+	-- Shield Wall catches the eye instead of passing as a slightly lighter bar
+	row.glow = row:CreateTexture(nil, "OVERLAY")
+	row.glow:SetTexture(TEXTURE)
+	row.glow:SetBlendMode("ADD")
+	row.glow:SetVertexColor(W.ACTIVE[1], W.ACTIVE[2], W.ACTIVE[3], 1)
+	row.pulse = row.glow:CreateAnimationGroup()
+	row.pulse:SetLooping("BOUNCE")
+	local fade = row.pulse:CreateAnimation("Alpha")
+	fade:SetFromAlpha(0.05)
+	fade:SetToAlpha(0.5)
+	fade:SetDuration(0.5)
+	fade:SetSmoothing("IN_OUT")
+	row.edges = {}
+	for i = 1, 4 do
+		local edge = row:CreateTexture(nil, "OVERLAY")
+		edge:SetColorTexture(W.ACTIVE[1], W.ACTIVE[2], W.ACTIVE[3], 1)
+		row.edges[i] = edge
+	end
 	row:RegisterForClicks("LeftButtonUp")
 	row:SetScript("OnClick", W.OnOwnerClick)
 	row:SetScript("OnEnter", W.OwnerTooltip)
@@ -63,12 +82,21 @@ local function SizeRow(row, width, height)
 	row.spark:SetHeight(height * 2)
 	row.name:ClearAllPoints()
 	row.name:SetPoint("LEFT", height + 4, 0)
-	row.name:SetWidth(barW - 38)
+	row.name:SetWidth(barW - 58) -- room for "aktiv 12" on the right
 	row.time:ClearAllPoints()
 	row.time:SetPoint("RIGHT", -3, 0)
 	row.mark:ClearAllPoints()
 	row.mark:SetPoint("TOPRIGHT")
 	row.mark:SetHeight(height)
+	row.glow:ClearAllPoints()
+	row.glow:SetPoint("TOPLEFT", row.back)
+	row.glow:SetPoint("BOTTOMRIGHT", row.back)
+	local e = row.edges -- top, bottom, left, right of the bar
+	for _, edge in ipairs(e) do edge:ClearAllPoints() end
+	e[1]:SetPoint("TOPLEFT", row.back) e[1]:SetPoint("TOPRIGHT", row.back) e[1]:SetHeight(1)
+	e[2]:SetPoint("BOTTOMLEFT", row.back) e[2]:SetPoint("BOTTOMRIGHT", row.back) e[2]:SetHeight(1)
+	e[3]:SetPoint("TOPLEFT", row) e[3]:SetPoint("BOTTOMLEFT", row) e[3]:SetWidth(1)
+	e[4]:SetPoint("TOPRIGHT", row.back) e[4]:SetPoint("BOTTOMRIGHT", row.back) e[4]:SetWidth(1)
 	row.barW = barW
 end
 
@@ -91,8 +119,19 @@ local function SetFill(row, part, r, g, b, a, spark)
 	end
 end
 
+local function SetActive(row, on)
+	row.glow:SetShown(on)
+	for _, edge in ipairs(row.edges) do edge:SetShown(on) end
+	if on and not row.pulse:IsPlaying() then
+		row.pulse:Play()
+	elseif not on and row.pulse:IsPlaying() then
+		row.pulse:Stop()
+	end
+end
+
 local function Paint(row, spell, owner, preview)
 	row.owner, row.preview = owner, preview
+	SetActive(row, owner.activeLeft ~= nil and not owner.dead)
 	row:EnableMouse(not preview)
 	row.icon:SetTexture(spell.icon)
 	row.name:SetText(ns.DisplayName(owner.name))
@@ -112,7 +151,7 @@ local function Paint(row, spell, owner, preview)
 		SetFill(row, owner.activeLeft / active, lr, lg, lb, 1, true)
 		row.icon:SetDesaturated(false)
 		row.name:SetTextColor(1, 1, 1)
-		row.time:SetText("|cffffe680" .. math.ceil(owner.activeLeft) .. "|r")
+		row.time:SetText(W.ActiveText(owner))
 	elseif owner.ready then
 		row.back:SetVertexColor(r * 0.25, g * 0.25, b * 0.25, 0.75)
 		SetFill(row, 1, r, g, b, 0.9)
