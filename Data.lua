@@ -48,6 +48,8 @@ ns.Spells = {
 		ids = { 1161 }, base = 600, icon = "Ability_BullRush", default = true },
 	{ key = "croar", active = 6, name = "Challenging Roar", class = "DRUID", group = "defensive",
 		ids = { 5209 }, base = 600, icon = "Ability_Druid_ChallangingRoar", default = true },
+	{ key = "frenzy", active = 10, name = "Frenzied Regeneration", class = "DRUID", group = "defensive",
+		ids = { 22842, 22895, 22896 }, base = 180, icon = "Ability_BullRush", default = true },
 	{ key = "dshield", active = 12, name = "Divine Shield", class = "PALADIN", group = "defensive",
 		ids = { 642, 1020 }, base = 300, icon = "Spell_Holy_DivineIntervention" },
 	{ key = "iblock", active = 10, name = "Ice Block", class = "MAGE", group = "defensive",

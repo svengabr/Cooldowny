@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Frenzied Regeneration (druid) among the defensives.
 - Fix: in a raid, reports of players whose name came with a realm were dropped as if from strangers, so only
   your own cooldowns showed. Player names are now matched without the realm.
 - `/cd gif` shows the Bars layout on the neutral stage for half a minute; `tools/make_gif.py --record` films

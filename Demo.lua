@@ -12,7 +12,7 @@ local PEOPLE = {
 	{ "Gromash", "WARRIOR", { { "swall", -3 }, { "lstand", 0 }, { "cshout", 380 }, { "reck", 0 } } },
 	{ "Brannoc", "WARRIOR", { { "swall", 725 }, { "cshout", 0 }, { "reck", 1210 }, { "dwish", -12 }, { "sbash", 7 } } },
 	{ "Lunaria", "DRUID", { { "rebirth", 0 }, { "innerv", 134 }, { "tranq", 0 } } },
-	{ "Thornbark", "DRUID", { { "rebirth", 432 }, { "innerv", 0 }, { "tranq", 242 }, { "croar", 0 } } },
+	{ "Thornbark", "DRUID", { { "rebirth", 432 }, { "innerv", 0 }, { "tranq", 242 }, { "croar", 0 }, { "frenzy", 0 } } },
 	{ "Fennwick", "DRUID", { { "rebirth", 0 }, { "innerv", 0 } }, true },
 	{ "Rainsong", "SHAMAN", { { "tide", 0 }, { "eshock", 0 } } },
 	{ "Torvak", "SHAMAN", { { "tide", 108 } } },
