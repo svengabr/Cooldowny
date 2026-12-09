@@ -77,31 +77,49 @@ local function Create(parent, preview)
 		self.readyHead:SetLineWidth(width)
 		self.soonHead:SetLineWidth(width)
 		local y = -18
-		local any = false
+		local anyRow = false
 		for _, spell in ipairs(model.spells) do
+			-- every spell keeps its row, so the window does not jump when cooldowns come and go: with nobody
+			-- ready the row turns grey and names the player who gets it back first, with the time
 			local shown = {}
 			for _, owner in ipairs(spell.owners) do
 				if owner.left == 0 then shown[#shown + 1] = owner end
 			end
-			if spell.ready > 0 then
-				any = true
+			local waiting = spell.ready == 0
+			if waiting then
+				local first
+				for _, owner in ipairs(spell.owners) do
+					if not owner.dead and owner.left > 0 and (not first or owner.left < first.left) then first = owner end
+				end
+				if first then shown = { first } end
+			end
+			if #shown > 0 then
 				local row = self.rows:Acquire()
 				row:SetPoint("TOPLEFT", 0, y)
 				row:SetWidth(width)
 				row.icon:SetIcon(spell.icon)
+				row.icon.tex:SetDesaturated(waiting)
+				row.icon:SetAlpha(waiting and 0.45 or 1)
 				row.icon.spellId, row.icon.preview = spell.entry.linkId, self.preview
 				row.icon:EnableMouse(not self.preview)
 				row.label:ClearAllPoints()
 				row.label:SetPoint("TOPLEFT", ICON + 6, -2)
 				row.label:SetText(names and spell.label or "")
 				row.label:SetShown(names)
+				local grey = waiting and 0.5 or 1
+				row.label:SetTextColor(grey, grey, grey)
 				-- the names flow after the spell name (or the icon) and wrap inside the row
 				local x = ICON + 6 + (names and (math.ceil(row.label:GetStringWidth()) + 6) or 0)
 				local line = 0
 				for _, owner in ipairs(shown) do
 					local chip = self.chips:Acquire()
 					W.PaintOwner(chip, owner, self.preview, nil)
-					local text = owner.dead and (ns.DisplayName(owner.name) .. " " .. L["(dead)"]) or ns.DisplayName(owner.name)
+					local text = ns.DisplayName(owner.name)
+					if owner.dead then
+						text = text .. " " .. L["(dead)"]
+					elseif owner.left > 0 then
+						text = text .. " " .. ns.FormatTime(owner.left)
+					end
 					chip.text:SetText(text)
 					local w = math.ceil(chip.text:GetStringWidth()) + 4
 					if x + w > width and x > ICON + 6 then
@@ -116,10 +134,11 @@ local function Create(parent, preview)
 				local height = math.max(ICON, (line + 1) * LINE)
 				row:SetHeight(height)
 				y = y - height - 2
+				anyRow = true
 			end
 		end
 		self.none:ClearAllPoints()
-		if any then
+		if anyRow then
 			self.none:Hide()
 		else
 			self.none:SetPoint("TOPLEFT", 0, y)
@@ -136,7 +155,9 @@ local function Create(parent, preview)
 				end
 			end
 			table.sort(waiting, function(a, b) return a.owner.left < b.owner.left end)
-			if #waiting > 0 then
+			-- the list keeps its height (the rows it may show) while anyone is tracked, so the window does
+			-- not jump when a cooldown starts or ends
+			if anyRow then
 				y = y - 6
 				self.soonHead:ClearAllPoints()
 				self.soonHead:SetPoint("TOPLEFT", 0, y)
@@ -160,6 +181,7 @@ local function Create(parent, preview)
 					row.time:SetText(ns.FormatTime(item.owner.left))
 					y = y - LINE
 				end
+				y = y - LINE * (rows - math.min(rows, #waiting))
 			else
 				self.soonHead:Hide()
 			end

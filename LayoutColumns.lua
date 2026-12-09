@@ -60,6 +60,8 @@ local function Create(parent, preview)
 				h:SetPoint("TOPLEFT", f, "TOPLEFT", x, y)
 				h:SetSize(colW, head)
 				h.icon:SetIcon(spell.icon)
+				h.icon.tex:SetDesaturated(spell.ready == 0) -- nobody ready: the head turns grey too
+				h.icon:SetAlpha(spell.ready == 0 and 0.45 or 1)
 				h.icon.spellId, h.icon.preview = spell.entry.linkId, self.preview
 				h.icon:EnableMouse(not self.preview)
 				h.label:SetWidth(colW - ICON - 5)
