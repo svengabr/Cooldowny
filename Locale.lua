@@ -11,8 +11,8 @@ T.deDE = {
 	-- Window
 	["%d/%d have it"] = "%d/%d haben es",
 	["Demo"] = "Demo",
-	["Locked. /cdy lock unlocks it."] = "Gesperrt. /cdy lock entsperrt.",
-	["Shift + drag: move. /cdy: options."] = "Umschalt + Ziehen: verschieben. /cdy: Optionen.",
+	["Locked. /cd lock unlocks it."] = "Gesperrt. /cd lock entsperrt.",
+	["Shift + drag: move. /cd: options."] = "Umschalt + Ziehen: verschieben. /cd: Optionen.",
 	["Without Cooldowny (%d):"] = "Ohne Cooldowny (%d):",
 	["Everyone in the group runs Cooldowny."] = "Alle in der Gruppe haben Cooldowny.",
 	["Ask to install"] = "Zum Installieren auffordern",
@@ -47,7 +47,7 @@ T.deDE = {
 	["[Cooldowny] Please use %s on %s."] = "[Cooldowny] Bitte %s auf %s.",
 	["[Cooldowny] Please use %s now."] = "[Cooldowny] Bitte jetzt %s.",
 	-- Demo
-	["Demo mode on: made-up raid members. Click a ready name to see the request alert. /cdy demo stops it."] = "Demo-Modus an: erfundene Raidmitglieder. Klick auf einen bereiten Namen zeigt den Anforderungs-Alarm. /cdy demo beendet ihn.",
+	["Demo mode on: made-up raid members. Click a ready name to see the request alert. /cd demo stops it."] = "Demo-Modus an: erfundene Raidmitglieder. Klick auf einen bereiten Namen zeigt den Anforderungs-Alarm. /cd demo beendet ihn.",
 	["Demo mode off."] = "Demo-Modus aus.",
 	-- Chat
 	["Commands:"] = "Befehle:",
@@ -58,7 +58,7 @@ T.deDE = {
 	["reset the position"] = "Position zurücksetzen",
 	["list group members without Cooldowny"] = "Gruppenmitglieder ohne Cooldowny auflisten",
 	["Window shown (when it is meant to be: see the options)."] = "Fenster eingeblendet (wenn es gezeigt werden soll: siehe Optionen).",
-	["Window hidden. Type /cdy show to bring it back."] = "Fenster ausgeblendet. Mit /cdy show holst du es zurück.",
+	["Window hidden. Type /cd show to bring it back."] = "Fenster ausgeblendet. Mit /cd show holst du es zurück.",
 	["Window locked."] = "Fenster gesperrt.",
 	["Window unlocked. Hold Shift and drag to move it."] = "Fenster entsperrt. Zum Verschieben Umschalt halten und ziehen.",
 	["Position reset."] = "Position zurückgesetzt.",
@@ -136,7 +136,7 @@ T.deDE = {
 	["Your own entry. Right-click to remove it."] = "Dein eigener Eintrag. Rechtsklick entfernt ihn.",
 	["Reset position"] = "Position zurücksetzen",
 	["Close"] = "Schließen",
-	["/cdy opens this window. Shift + drag moves the cooldown window."] = "/cdy öffnet dieses Fenster. Umschalt + Ziehen verschiebt das Cooldown-Fenster.",
+	["/cd opens this window. Shift + drag moves the cooldown window."] = "/cd öffnet dieses Fenster. Umschalt + Ziehen verschiebt das Cooldown-Fenster.",
 }
 
 local strings = T[GetLocale()]

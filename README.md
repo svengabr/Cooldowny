@@ -35,8 +35,8 @@ window is open.
 
 ## Commands
 
-`/cdy` opens the options. `/cdy demo` starts and stops the demo. `/cdy show`, `/cdy hide`, `/cdy lock`,
-`/cdy reset` and `/cdy missing` do what they say. `/cdy shots` runs the demo and takes screenshots of
+`/cd` opens the options. `/cd demo` starts and stops the demo. `/cd show`, `/cd hide`, `/cd lock`,
+`/cd reset` and `/cd missing` do what they say. `/cd shots` runs the demo and takes screenshots of
 every layout, the request alert and the options. Hold Shift and drag to move the window.
 
 ## About me

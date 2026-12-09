@@ -383,17 +383,18 @@ end
 
 local function Help()
 	ns.Print(L["Commands:"])
-	print("  /cdy - " .. L["open the options"])
-	print("  /cdy demo - " .. L["start or stop the demo mode"])
-	print("  /cdy show | hide - " .. L["show or hide the window"])
-	print("  /cdy lock - " .. L["lock or unlock the window"])
-	print("  /cdy reset - " .. L["reset the position"])
-	print("  /cdy missing - " .. L["list group members without Cooldowny"])
-	print("  /cdy shots - " .. L["take screenshots of the demo for the addon page"])
+	print("  /cd - " .. L["open the options"])
+	print("  /cd demo - " .. L["start or stop the demo mode"])
+	print("  /cd show | hide - " .. L["show or hide the window"])
+	print("  /cd lock - " .. L["lock or unlock the window"])
+	print("  /cd reset - " .. L["reset the position"])
+	print("  /cd missing - " .. L["list group members without Cooldowny"])
+	print("  /cd shots - " .. L["take screenshots of the demo for the addon page"])
 end
 
-SLASH_COOLDOWNY1 = "/cdy"
-SLASH_COOLDOWNY2 = "/cooldowny"
+SLASH_COOLDOWNY1 = "/cd"
+SLASH_COOLDOWNY2 = "/cdy"
+SLASH_COOLDOWNY3 = "/cooldowny"
 SlashCmdList.COOLDOWNY = function(msg)
 	local cmd = strlower(strtrim(msg or ""))
 	if cmd == "" or cmd == "options" or cmd == "config" then
@@ -406,7 +407,7 @@ SlashCmdList.COOLDOWNY = function(msg)
 		ns.Fire("CDY_CHANGED")
 	elseif cmd == "hide" then
 		ns.db.enabled = false
-		ns.Print(L["Window hidden. Type /cdy show to bring it back."])
+		ns.Print(L["Window hidden. Type /cd show to bring it back."])
 		ns.Fire("CDY_CHANGED")
 	elseif cmd == "lock" then
 		ns.db.locked = not ns.db.locked

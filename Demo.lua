@@ -101,7 +101,7 @@ function ns.SetDemo(on)
 	if on then
 		players = Build(GetTime())
 		ticker = C_Timer.NewTicker(6, Cast)
-		ns.Print(L["Demo mode on: made-up raid members. Click a ready name to see the request alert. /cdy demo stops it."])
+		ns.Print(L["Demo mode on: made-up raid members. Click a ready name to see the request alert. /cd demo stops it."])
 	else
 		if ticker then ticker:Cancel() end
 		ticker = nil

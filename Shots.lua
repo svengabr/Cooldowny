@@ -1,4 +1,4 @@
--- /cdy shots: screenshots for the CurseForge gallery. Turns the demo on, then shows every layout, the request
+-- /cd shots: screenshots for the CurseForge gallery. Turns the demo on, then shows every layout, the request
 -- alert and each options tab in turn and takes a screenshot of each (Screenshot(), saved in the client's
 -- Screenshots folder). Puts everything back as it was afterwards.
 local _, ns = ...

@@ -75,7 +75,7 @@ local function Build()
 	frame.demo:SetPoint("LEFT", frame.title, "RIGHT", 6, 0)
 
 	W.Tooltip(frame, "Cooldowny", function()
-		return ns.db.locked and L["Locked. /cdy lock unlocks it."] or L["Shift + drag: move. /cdy: options."]
+		return ns.db.locked and L["Locked. /cd lock unlocks it."] or L["Shift + drag: move. /cd: options."]
 	end)
 
 	frame.content = CreateFrame("Frame", nil, frame)

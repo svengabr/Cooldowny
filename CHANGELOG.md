@@ -2,13 +2,14 @@
 
 ## Unreleased
 
+- `/cd` is the main command now; `/cdy` and `/cooldowny` keep working.
 - Interrupts, off until ticked: Kick, Counterspell, Earth Shock, Pummel, Shield Bash, Feral Charge, Silence,
   Hammer of Justice. For bosses whose casts the raid must stop.
 - Offensive cooldowns: Recklessness, Death Wish, Arcane Power, Adrenaline Rush, Rapid Fire (on by default),
   Combustion, Presence of Mind, Blade Flurry, Bestial Wrath, Inner Focus, Elemental Mastery (off by default).
 - A running effect (Shield Wall up, Recklessness on) shows in every layout with the seconds it has left.
   The demo always has one running. In the Bars layout an active bar pulses inside a green frame.
-- `/cdy shots` takes screenshots of the demo: every layout, the request alert and the options tabs.
+- `/cd shots` takes screenshots of the demo: every layout, the request alert and the options tabs.
 - The package leaves out the logo sources.
 
 ## 0.1.1

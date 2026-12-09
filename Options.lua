@@ -1,4 +1,4 @@
--- The options window (/cdy), built on first use. Three tabs:
+-- The options window (/cd), built on first use. Three tabs:
 --   Layout   three cards with a live preview of each layout (click one to use it), its settings, the demo
 --   General  when the window shows, requests
 --   Spells   every tracked spell with a tick box, own spells by ID
@@ -421,7 +421,7 @@ local function Build()
 		ns.Print(L["Position reset."])
 	end)
 	reset:SetPoint("RIGHT", closeButton, "LEFT", -10, 0)
-	local foot = W.Text(window, "GameFontDisableSmall", L["/cdy opens this window. Shift + drag moves the cooldown window."])
+	local foot = W.Text(window, "GameFontDisableSmall", L["/cd opens this window. Shift + drag moves the cooldown window."])
 	foot:SetPoint("BOTTOMLEFT", 20, 20)
 
 	SelectTab("layout")
@@ -445,7 +445,7 @@ function ns.RefreshOptions()
 	if window.tab == "spells" then RefreshSpells(pages.spells) end
 end
 
--- Opens or closes the window on a tab ("layout", "general", "spells"); used by /cdy shots
+-- Opens or closes the window on a tab ("layout", "general", "spells"); used by /cd shots
 function ns.ShowOptions(show, tab)
 	if not window then Build() end
 	window:SetShown(show)
