@@ -92,6 +92,7 @@ T.deDE = {
 	["Bar height"] = "Balkenhöhe",
 	["Two columns"] = "Zwei Spalten",
 	["Offensives"] = "Offensive",
+	["Interrupts"] = "Unterbrechungen",
 	["active %s"] = "aktiv %s",
 	["Active for %s more."] = "Noch %s aktiv.",
 	["take screenshots of the demo for the addon page"] = "Screenshots der Demo für die Addon-Seite machen",

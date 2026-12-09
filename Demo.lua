@@ -10,11 +10,11 @@ ns.Demo = Demo
 -- effect still runs) }, dead
 local PEOPLE = {
 	{ "Gromash", "WARRIOR", { { "swall", -3 }, { "lstand", 0 }, { "cshout", 380 }, { "reck", 0 } } },
-	{ "Brannoc", "WARRIOR", { { "swall", 725 }, { "cshout", 0 }, { "reck", 1210 }, { "dwish", -12 } } },
+	{ "Brannoc", "WARRIOR", { { "swall", 725 }, { "cshout", 0 }, { "reck", 1210 }, { "dwish", -12 }, { "sbash", 7 } } },
 	{ "Lunaria", "DRUID", { { "rebirth", 0 }, { "innerv", 134 }, { "tranq", 0 } } },
 	{ "Thornbark", "DRUID", { { "rebirth", 432 }, { "innerv", 0 }, { "tranq", 242 }, { "croar", 0 } } },
 	{ "Fennwick", "DRUID", { { "rebirth", 0 }, { "innerv", 0 } }, true },
-	{ "Rainsong", "SHAMAN", { { "tide", 0 } } },
+	{ "Rainsong", "SHAMAN", { { "tide", 0 }, { "eshock", 0 } } },
 	{ "Torvak", "SHAMAN", { { "tide", 108 } } },
 	{ "Aelric", "PALADIN", { { "bop", 0 }, { "loh", 2460 }, { "dshield", 0 } } },
 	{ "Seraphine", "PALADIN", { { "bop", 0 }, { "loh", 0 }, { "di", 1490 } } },
@@ -24,8 +24,8 @@ local PEOPLE = {
 	{ "Vaelith", "PRIEST", { { "pi", 0 } } },
 	{ "Grimvex", "WARLOCK", { { "soul", 0 } } },
 	{ "Malakor", "WARLOCK", { { "soul", 1120 } } },
-	{ "Ysolde", "MAGE", { { "iblock", 0 }, { "apower", 0 }, { "combust", 95 } } },
-	{ "Vexa", "ROGUE", { { "evasion", 64 }, { "arush", -5 } } },
+	{ "Ysolde", "MAGE", { { "iblock", 0 }, { "apower", 0 }, { "combust", 95 }, { "cspell", 18 } } },
+	{ "Vexa", "ROGUE", { { "evasion", 64 }, { "arush", -5 }, { "kick", 0 } } },
 	{ "Kestrel", "HUNTER", { { "rfire", 0 } } },
 }
 -- members without the addon, as the raid leader would see them

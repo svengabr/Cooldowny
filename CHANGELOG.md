@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Interrupts, off until ticked: Kick, Counterspell, Earth Shock, Pummel, Shield Bash, Feral Charge, Silence,
+  Hammer of Justice. For bosses whose casts the raid must stop.
 - Offensive cooldowns: Recklessness, Death Wish, Arcane Power, Adrenaline Rush, Rapid Fire (on by default),
   Combustion, Presence of Mind, Blade Flurry, Bestial Wrath, Inner Focus, Elemental Mastery (off by default).
 - A running effect (Shield Wall up, Recklessness on) shows in every layout with the seconds it has left.

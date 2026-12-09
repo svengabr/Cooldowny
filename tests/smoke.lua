@@ -143,6 +143,7 @@ for _, spell in ipairs(preview.spells) do
 end
 assert(wall and wall.activeLeft and wall.activeLeft > 0 and wall.activeLeft <= 10, "Shield Wall active in the demo")
 assert(reck, "Recklessness tracked")
+assert(ns.byKey.kick and not ns.IsEnabled("kick"), "interrupts are off by default")
 
 -- options and previews with every layout
 SlashCmdList.COOLDOWNY("")

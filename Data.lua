@@ -3,7 +3,8 @@
 -- key      stable id, used in the saved variables and in the addon messages (keep it short)
 -- name     English name, for readers of this file only: the label comes from the client, in its language
 -- class    class file of the owners
--- group    "utility" (raid utility), "defensive" or "offensive"
+-- group    "utility" (raid utility), "defensive", "offensive" or "interrupt" (all off by default: for bosses
+--          whose casts the raid must stop)
 -- ids      spell ids of all ranks. The highest rank the player knows is the one read.
 -- items    for cooldowns that live on items (Soulstone): the item ids, read with the item cooldown
 -- casts    spell ids whose successful cast starts the cooldown when the ids above are not cast directly
@@ -76,4 +77,21 @@ ns.Spells = {
 		ids = { 14751 }, base = 180, icon = "Spell_Frost_WindWalkOn" },
 	{ key = "emastery", name = "Elemental Mastery", class = "SHAMAN", group = "offensive",
 		ids = { 16166 }, base = 180, icon = "Spell_Nature_WispHeal" },
+
+	{ key = "kick", name = "Kick", class = "ROGUE", group = "interrupt",
+		ids = { 1766, 1767, 1768, 1769 }, base = 10, icon = "Ability_Kick" },
+	{ key = "cspell", name = "Counterspell", class = "MAGE", group = "interrupt",
+		ids = { 2139 }, base = 30, icon = "Spell_Frost_IceShock" },
+	{ key = "eshock", name = "Earth Shock", class = "SHAMAN", group = "interrupt",
+		ids = { 8042, 8044, 8045, 8046, 10412, 10413, 10414 }, base = 6, icon = "Spell_Nature_EarthShock" },
+	{ key = "pummel", name = "Pummel", class = "WARRIOR", group = "interrupt",
+		ids = { 6552, 6554 }, base = 10, icon = "INV_Gauntlets_04" },
+	{ key = "sbash", name = "Shield Bash", class = "WARRIOR", group = "interrupt",
+		ids = { 72, 1671, 1672 }, base = 12, icon = "Ability_Warrior_ShieldBash" },
+	{ key = "fcharge", name = "Feral Charge", class = "DRUID", group = "interrupt",
+		ids = { 16979 }, base = 15, icon = "Ability_Hunter_Pet_Bear" },
+	{ key = "silence", name = "Silence", class = "PRIEST", group = "interrupt",
+		ids = { 15487 }, base = 45, icon = "Spell_Shadow_ImpPhaseShift" },
+	{ key = "hoj", name = "Hammer of Justice", class = "PALADIN", group = "interrupt",
+		ids = { 853, 5588, 5589, 10308 }, base = 60, icon = "Spell_Holy_SealOfMight" },
 }
