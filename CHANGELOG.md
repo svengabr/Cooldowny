@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- Ready board keeps a row for every spell: with nobody ready it turns grey and shows who gets it back first,
+  so the window no longer jumps when cooldowns start or end. Coming up keeps its height too.
+- Spell columns: the spell icon turns grey when nobody has it ready.
+
 ## 0.1.0
 
 - First version: every client reports its own raid cooldowns, the raid leader and assists see them.
