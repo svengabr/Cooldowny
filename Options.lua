@@ -253,9 +253,9 @@ local function SpellRow(parent)
 	row.icon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
 	row.label = W.Text(row, "GameFontHighlightSmall")
 	row.label:SetPoint("LEFT", row.icon, "RIGHT", 4, 0)
-	row.label:SetWidth(140)
+	-- the column is 172 wide and checkbox and icon take 42: longer names end in "..." (the tooltip has them)
+	row.label:SetWidth(122)
 	row.label:SetJustifyH("LEFT")
-	row.label:SetWordWrap(false)
 	row.label:SetWordWrap(false)
 	row:SetScript("OnClick", function(self, mouse)
 		local entry = self.entry
@@ -350,10 +350,10 @@ local function RefreshSpells(page)
 	page.addLabel:SetJustifyH("LEFT")
 	page.add:ClearAllPoints()
 	page.add:SetPoint("TOPLEFT", 714, y - 30)
-	page.addButton:ClearAllPoints()
-	page.addButton:SetPoint("LEFT", page.add, "RIGHT", 8, 0)
+	page.addButton:ClearAllPoints() -- under the field: next to it, it would stick out of the window
+	page.addButton:SetPoint("TOPLEFT", page.add, "BOTTOMLEFT", -6, -4)
 	page.addHint:ClearAllPoints()
-	page.addHint:SetPoint("TOPLEFT", 708, y - 60)
+	page.addHint:SetPoint("TOPLEFT", 708, y - 88)
 end
 
 -------------------------------------------------------------------------------

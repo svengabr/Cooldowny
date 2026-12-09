@@ -31,7 +31,7 @@ local function ApplyPosition()
 	if ns.Shots and ns.Shots.staged then
 		-- /cd shots: in the middle of the screen and larger, so the gallery pictures show it well
 		frame:SetScale(scale * ns.Shots.ZOOM)
-		frame:SetPoint("CENTER", UIParent, "CENTER", 0, 0)
+		frame:SetPoint("CENTER", UIParent, "CENTER", 0, ns.Shots.offsetY or 0)
 		return
 	end
 	frame:SetScale(scale)

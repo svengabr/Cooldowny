@@ -65,7 +65,7 @@ end
 local function LeaveStage()
 	for f, parent in pairs(moved) do f:SetParent(parent) end
 	moved = {}
-	Shots.staged = false
+	Shots.staged, Shots.offsetY = false, nil
 	if CooldownyFrame then CooldownyFrame:SetAlpha(1) end
 	ns.Board.ApplyPosition()
 	if stage then stage:Hide() end
@@ -97,6 +97,7 @@ function Shots.Run()
 		end
 	end
 	steps[#steps + 1] = function() -- the request alert as the owner sees it, over the default layout
+		Shots.offsetY = -160 -- the window moves down, out from under the alert at the top
 		db.layout = before.layout
 		ns.Fire("CDY_CHANGED")
 		local entry = ns.Entry("innerv") or ns.entries[1]
@@ -105,6 +106,7 @@ function Shots.Run()
 	for _, tab in ipairs({ "layout", "general", "spells" }) do
 		steps[#steps + 1] = function()
 			ns.Alert.HideAll()
+			Shots.offsetY = nil
 			-- the options alone: the cooldown window would sit half behind them
 			if CooldownyFrame then CooldownyFrame:SetAlpha(0) end
 			ns.ShowOptions(true, tab)
