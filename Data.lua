@@ -3,7 +3,7 @@
 -- key      stable id, used in the saved variables and in the addon messages (keep it short)
 -- name     English name, for readers of this file only: the label comes from the client, in its language
 -- class    class file of the owners
--- group    "utility" (raid utility) or "defensive"
+-- group    "utility" (raid utility), "defensive" or "offensive"
 -- ids      spell ids of all ranks. The highest rank the player knows is the one read.
 -- items    for cooldowns that live on items (Soulstone): the item ids, read with the item cooldown
 -- casts    spell ids whose successful cast starts the cooldown when the ids above are not cast directly
@@ -53,4 +53,27 @@ ns.Spells = {
 		ids = { 11958 }, base = 300, icon = "Spell_Frost_Frost" },
 	{ key = "evasion", active = 15, name = "Evasion", class = "ROGUE", group = "defensive",
 		ids = { 5277 }, base = 300, icon = "Spell_Shadow_ShadowWard" },
+
+	{ key = "reck", active = 15, name = "Recklessness", class = "WARRIOR", group = "offensive",
+		ids = { 1719 }, base = 1800, icon = "Ability_CriticalStrike", default = true },
+	{ key = "dwish", active = 30, name = "Death Wish", class = "WARRIOR", group = "offensive",
+		ids = { 12328 }, base = 180, icon = "Spell_Shadow_DeathPact", default = true },
+	{ key = "apower", active = 15, name = "Arcane Power", class = "MAGE", group = "offensive",
+		ids = { 12042 }, base = 180, icon = "Spell_Nature_Lightning", default = true },
+	{ key = "combust", name = "Combustion", class = "MAGE", group = "offensive",
+		ids = { 11129 }, base = 180, icon = "Spell_Fire_SealOfFire" },
+	{ key = "pom", name = "Presence of Mind", class = "MAGE", group = "offensive",
+		ids = { 12043 }, base = 180, icon = "Spell_Nature_EnchantArmor" },
+	{ key = "arush", active = 15, name = "Adrenaline Rush", class = "ROGUE", group = "offensive",
+		ids = { 13750 }, base = 300, icon = "Spell_Shadow_ShadowWordDominate", default = true },
+	{ key = "bflurry", active = 15, name = "Blade Flurry", class = "ROGUE", group = "offensive",
+		ids = { 13877 }, base = 120, icon = "Ability_Warrior_PunishingBlow" },
+	{ key = "rfire", active = 15, name = "Rapid Fire", class = "HUNTER", group = "offensive",
+		ids = { 3045 }, base = 300, icon = "Ability_Hunter_RunningShot", default = true },
+	{ key = "bwrath", active = 18, name = "Bestial Wrath", class = "HUNTER", group = "offensive",
+		ids = { 19574 }, base = 120, icon = "Ability_Druid_FerociousBite" },
+	{ key = "ifocus", name = "Inner Focus", class = "PRIEST", group = "offensive",
+		ids = { 14751 }, base = 180, icon = "Spell_Frost_WindWalkOn" },
+	{ key = "emastery", name = "Elemental Mastery", class = "SHAMAN", group = "offensive",
+		ids = { 16166 }, base = 180, icon = "Spell_Nature_WispHeal" },
 }

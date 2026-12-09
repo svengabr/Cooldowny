@@ -6,10 +6,11 @@ local L = ns.L
 local Demo = { on = false }
 ns.Demo = Demo
 
--- name, class, { key, seconds left at the start (0 = ready) }, dead
+-- name, class, { key, seconds left at the start (0 = ready, negative = cast that many seconds ago, so its
+-- effect still runs) }, dead
 local PEOPLE = {
-	{ "Gromash", "WARRIOR", { { "swall", 0 }, { "lstand", 0 }, { "cshout", 380 } } },
-	{ "Brannoc", "WARRIOR", { { "swall", 725 }, { "cshout", 0 } } },
+	{ "Gromash", "WARRIOR", { { "swall", -3 }, { "lstand", 0 }, { "cshout", 380 }, { "reck", 0 } } },
+	{ "Brannoc", "WARRIOR", { { "swall", 725 }, { "cshout", 0 }, { "reck", 1210 }, { "dwish", -12 } } },
 	{ "Lunaria", "DRUID", { { "rebirth", 0 }, { "innerv", 134 }, { "tranq", 0 } } },
 	{ "Thornbark", "DRUID", { { "rebirth", 432 }, { "innerv", 0 }, { "tranq", 242 }, { "croar", 0 } } },
 	{ "Fennwick", "DRUID", { { "rebirth", 0 }, { "innerv", 0 } }, true },
@@ -23,8 +24,9 @@ local PEOPLE = {
 	{ "Vaelith", "PRIEST", { { "pi", 0 } } },
 	{ "Grimvex", "WARLOCK", { { "soul", 0 } } },
 	{ "Malakor", "WARLOCK", { { "soul", 1120 } } },
-	{ "Ysolde", "MAGE", { { "iblock", 0 } } },
-	{ "Vexa", "ROGUE", { { "evasion", 64 } } },
+	{ "Ysolde", "MAGE", { { "iblock", 0 }, { "apower", 0 }, { "combust", 95 } } },
+	{ "Vexa", "ROGUE", { { "evasion", 64 }, { "arush", -5 } } },
+	{ "Kestrel", "HUNTER", { { "rfire", 0 } } },
 }
 -- members without the addon, as the raid leader would see them
 Demo.MISSING = { { name = "Durgan", class = "HUNTER" }, { name = "Kelra", class = "MAGE" }, { name = "Pipwick", class = "ROGUE" } }
@@ -42,7 +44,10 @@ local function Build(now)
 	for _, person in ipairs(PEOPLE) do
 		local p = { class = person[2], dead = person[4] == true, spells = {}, seen = now }
 		for _, spell in ipairs(person[3]) do
-			p.spells[spell[1]] = { readyAt = spell[2] > 0 and now + spell[2] or 0, dur = Duration(spell[1]) }
+			local dur, at = Duration(spell[1]), spell[2]
+			local readyAt = at > 0 and now + at or 0
+			if at < 0 then readyAt = now + dur + at end -- cast -at seconds ago
+			p.spells[spell[1]] = { readyAt = readyAt, dur = dur }
 		end
 		list[person[1]] = p
 	end
@@ -74,9 +79,19 @@ local function Cast()
 		end
 	end
 	if #ready == 0 then return end
-	local pick = ready[math.random(#ready)]
-	-- shorter than the real cooldown, so it comes back while you watch
-	pick.s.readyAt = now + math.min(pick.s.dur, 30 + math.random(90))
+	-- most casts are of spells with an effect (Shield Wall, Recklessness ...), so there is usually one running
+	local withEffect = {}
+	for _, item in ipairs(ready) do
+		local entry = ns.byKey[item.key]
+		if entry and entry.active then withEffect[#withEffect + 1] = item end
+	end
+	local pool = (#withEffect > 0 and math.random() < 0.6) and withEffect or ready
+	local pick = pool[math.random(#pool)]
+	-- shorter than the real cooldown, so it comes back while you watch; the duration shrinks with it, so the
+	-- effect and the bars stay right
+	local full = Duration(pick.key)
+	local dur = math.min(full, 40 + math.random(90))
+	pick.s.readyAt, pick.s.dur = now + dur, dur
 	ns.Fire("CDY_DATA")
 end
 

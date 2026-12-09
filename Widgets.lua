@@ -136,6 +136,9 @@ function W.OwnerTooltip(button)
 	elseif owner.ready then
 		GameTooltip:AddLine(ns.L["Ready. Click to request it."], 0.5, 1, 0.5)
 	else
+		if owner.activeLeft then
+			GameTooltip:AddLine(ns.L["Active for %s more."]:format(ns.FormatTime(owner.activeLeft)), 0.5, 1, 0.5)
+		end
 		GameTooltip:AddLine(ns.L["Ready in %s."]:format(ns.FormatTime(owner.left)), 1, 1, 1)
 	end
 	GameTooltip:Show()
@@ -166,7 +169,7 @@ function W.PaintOwner(b, owner, preview, right)
 	b.text:SetText(ns.DisplayName(owner.name))
 	if owner.dead then
 		b.text:SetTextColor(0.5, 0.5, 0.5)
-	elseif owner.ready then
+	elseif owner.ready or owner.activeLeft then
 		b.text:SetTextColor(r, g, bl)
 	else
 		b.text:SetTextColor(0.55, 0.55, 0.55) -- waiting: plain grey, clearly apart from the ready colours
@@ -186,9 +189,16 @@ function W.PaintOwner(b, owner, preview, right)
 	end
 end
 
--- Text on the right of a player: time left, dead, or asked
+-- Just cast and the effect still runs (Shield Wall up): light green "active 7"
+W.ACTIVE = { 0.5, 1, 0.5 }
+function W.ActiveText(owner)
+	return "|cff80ff80" .. ns.L["active %s"]:format(math.ceil(owner.activeLeft)) .. "|r"
+end
+
+-- Text on the right of a player: time left, dead, active, or asked
 function W.OwnerState(owner)
 	if owner.dead then return "|cffff8080" .. ns.L["dead"] .. "|r" end
+	if owner.activeLeft then return W.ActiveText(owner) end
 	if owner.asked then return "|cffffd100" .. ns.L["asked"] .. "|r" end
 	if owner.ready then return nil end
 	return ns.FormatTime(owner.left)

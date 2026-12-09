@@ -132,6 +132,18 @@ RunTimers()
 assert(ns.db and ns.self == "Tester", "login")
 print("known entries", #ns.entries)
 
+-- the demo shows a tank with Shield Wall up, and offensive cooldowns
+local preview = ns.Model.Preview()
+local wall, reck
+for _, spell in ipairs(preview.spells) do
+	for _, owner in ipairs(spell.owners) do
+		if spell.key == "swall" and owner.name == "Gromash" then wall = owner end
+	end
+	if spell.key == "reck" then reck = spell end
+end
+assert(wall and wall.activeLeft and wall.activeLeft > 0 and wall.activeLeft <= 10, "Shield Wall active in the demo")
+assert(reck, "Recklessness tracked")
+
 -- options and previews with every layout
 SlashCmdList.COOLDOWNY("")
 for _, id in ipairs(ns.LAYOUTS) do

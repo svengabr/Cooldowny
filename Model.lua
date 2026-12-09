@@ -41,6 +41,9 @@ local function Build(players, classes, units, now, have, total, missing, demo, o
 				-- just cast: the effect still runs (Shield Wall, Innervate ...); seconds of it left
 				local active = spell.entry.active
 				if active and left > 0 and dur - left < active then owner.activeLeft = active - (dur - left) end
+				if owner.activeLeft and not dead and (owner.activeLeft > (spell.activeLeft or 0)) then
+					spell.activeLeft = owner.activeLeft -- the longest effect still running on this spell
+				end
 				spell.owners[#spell.owners + 1] = owner
 				if owner.ready then spell.ready = spell.ready + 1 end
 				if left > 0 and (not spell.nextLeft or left < spell.nextLeft) then spell.nextLeft = left end

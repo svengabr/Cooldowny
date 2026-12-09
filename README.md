@@ -27,6 +27,7 @@ sees which raid cooldowns are ready, requests one with a click, and sees who has
 | --- | --- |
 | Raid utility | Rebirth, Soulstone Resurrection, Innervate, Tranquility, Mana Tide Totem, Blessing of Protection, Lay on Hands, Divine Intervention, Fear Ward, Power Infusion |
 | Defensives | Shield Wall, Last Stand, Challenging Shout, Challenging Roar; off until ticked: Divine Shield, Ice Block, Evasion |
+| Offensives | Recklessness, Death Wish, Arcane Power, Adrenaline Rush, Rapid Fire; off until ticked: Combustion, Presence of Mind, Blade Flurry, Bestial Wrath, Inner Focus, Elemental Mastery |
 
 Each can be ticked on and off. Anything else you add by spell ID; players who have it report it once your
 window is open.

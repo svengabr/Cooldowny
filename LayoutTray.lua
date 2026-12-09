@@ -95,8 +95,19 @@ local function Create(parent, preview)
 			b.tex:SetTexture(spell.icon)
 			local on = spell.key == self.selected
 			if on then selected = spell end
-			b:SetBackdropBorderColor(on and 1 or 0, on and 0.82 or 0, 0, 1)
-			if spell.ready > 0 then
+			if on then
+				b:SetBackdropBorderColor(1, 0.82, 0, 1)
+			elseif spell.activeLeft then -- an effect of it runs right now: green frame
+				b:SetBackdropBorderColor(W.ACTIVE[1], W.ACTIVE[2], W.ACTIVE[3], 1)
+			else
+				b:SetBackdropBorderColor(0, 0, 0, 1)
+			end
+			if spell.activeLeft and spell.ready == 0 then
+				b.tex:SetDesaturated(false)
+				b.tex:SetVertexColor(1, 1, 1)
+				b.count:SetText("")
+				b.time:SetText("|cff80ff80" .. math.ceil(spell.activeLeft) .. "|r")
+			elseif spell.ready > 0 then
 				b.tex:SetDesaturated(false)
 				b.tex:SetVertexColor(1, 1, 1)
 				b.count:SetText(spell.ready)

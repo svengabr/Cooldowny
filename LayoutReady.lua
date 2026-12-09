@@ -83,9 +83,12 @@ local function Create(parent, preview)
 			-- ready the row turns grey and names the player who gets it back first, with the time
 			local shown = {}
 			for _, owner in ipairs(spell.owners) do
-				if owner.left == 0 then shown[#shown + 1] = owner end
+				-- ready (or dead) owners, and owners whose effect still runs (Shield Wall up), with its time
+				if owner.left == 0 or owner.activeLeft then shown[#shown + 1] = owner end
 			end
-			local waiting = spell.ready == 0
+			local active = false
+			for _, owner in ipairs(shown) do if owner.activeLeft then active = true end end
+			local waiting = spell.ready == 0 and not active
 			if waiting then
 				local first
 				for _, owner in ipairs(spell.owners) do
@@ -117,6 +120,8 @@ local function Create(parent, preview)
 					local text = ns.DisplayName(owner.name)
 					if owner.dead then
 						text = text .. " " .. L["(dead)"]
+					elseif owner.activeLeft then
+						text = text .. " " .. W.ActiveText(owner)
 					elseif owner.left > 0 then
 						text = text .. " " .. ns.FormatTime(owner.left)
 					end

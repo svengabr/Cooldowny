@@ -253,7 +253,7 @@ local function SpellRow(parent)
 	row.icon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
 	row.label = W.Text(row, "GameFontHighlightSmall")
 	row.label:SetPoint("LEFT", row.icon, "RIGHT", 4, 0)
-	row.label:SetWidth(200)
+	row.label:SetWidth(180)
 	row.label:SetJustifyH("LEFT")
 	row.label:SetWordWrap(false)
 	row:SetScript("OnClick", function(self, mouse)
@@ -288,12 +288,13 @@ end
 local function BuildSpellsPage(page)
 	local groups = {
 		{ id = "utility", title = L["Raid utility"], x = 20 },
-		{ id = "defensive", title = L["Defensives"], x = 280 },
-		{ id = "custom", title = L["Your own"], x = 540 },
+		{ id = "defensive", title = L["Defensives"], x = 235 },
+		{ id = "offensive", title = L["Offensives"], x = 450 },
+		{ id = "custom", title = L["Your own"], x = 665 },
 	}
 	page.heads = {}
 	for _, g in ipairs(groups) do
-		local head = W.Header(page, g.title, 230)
+		local head = W.Header(page, g.title, 200)
 		head:SetPoint("TOPLEFT", g.x, -8)
 		page.heads[g.id] = g
 	end
@@ -317,13 +318,13 @@ local function BuildSpellsPage(page)
 	page.addLabel = W.Text(page, "GameFontNormalSmall", L["Add your own spell (spell ID)"])
 	page.addHint = W.Text(page, "GameFontDisableSmall",
 		L["Players who have the spell report it once your window is open. Right-click your own spell to remove it."])
-	page.addHint:SetWidth(230)
+	page.addHint:SetWidth(210)
 	page.addHint:SetJustifyH("LEFT")
 end
 
 local function RefreshSpells(page)
 	for _, row in ipairs(spellRows) do row:Hide() end
-	local counts = { utility = 0, defensive = 0, custom = 0 }
+	local counts = { utility = 0, defensive = 0, offensive = 0, custom = 0 }
 	local index = 0
 	for _, entry in ipairs(ns.entries) do
 		local g = page.heads[entry.group] or page.heads.custom
@@ -342,13 +343,13 @@ local function RefreshSpells(page)
 	end
 	local y = -30 - counts.custom * 22 - 10
 	page.addLabel:ClearAllPoints()
-	page.addLabel:SetPoint("TOPLEFT", 540, y)
+	page.addLabel:SetPoint("TOPLEFT", 665, y)
 	page.add:ClearAllPoints()
-	page.add:SetPoint("TOPLEFT", 546, y - 18)
+	page.add:SetPoint("TOPLEFT", 671, y - 18)
 	page.addButton:ClearAllPoints()
 	page.addButton:SetPoint("LEFT", page.add, "RIGHT", 8, 0)
 	page.addHint:ClearAllPoints()
-	page.addHint:SetPoint("TOPLEFT", 540, y - 48)
+	page.addHint:SetPoint("TOPLEFT", 665, y - 48)
 end
 
 -------------------------------------------------------------------------------
