@@ -1,0 +1,183 @@
+-- Small building blocks shared by the layouts, the window and the options.
+local _, ns = ...
+
+local W = {}
+ns.W = W
+
+W.GOLD = { 1, 0.82, 0 }
+W.WHITE8 = "Interface\\Buttons\\WHITE8x8"
+W.BACKDROP = {
+	bgFile = W.WHITE8,
+	edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+	edgeSize = 14,
+	insets = { left = 3, right = 3, top = 3, bottom = 3 },
+}
+W.FLAT = { bgFile = W.WHITE8, edgeFile = W.WHITE8, edgeSize = 1 }
+
+function W.Text(parent, font, text)
+	local fs = parent:CreateFontString(nil, "OVERLAY", font or "GameFontHighlightSmall")
+	if text then fs:SetText(text) end
+	return fs
+end
+
+-- Widens a button so its label fits (translations run longer than English)
+function W.FitButton(button, minWidth)
+	local fs = button:GetFontString()
+	local need = fs and (fs:GetStringWidth() + 28) or 0
+	button:SetWidth(math.max(minWidth or 0, math.ceil(need)))
+	return button
+end
+
+-- A gold section heading with a thin line under it; returns the label
+function W.Header(parent, text, width)
+	local label = W.Text(parent, "GameFontNormalSmall", text)
+	label:SetTextColor(W.GOLD[1], W.GOLD[2], W.GOLD[3])
+	label.line = parent:CreateTexture(nil, "ARTWORK")
+	label.line:SetColorTexture(W.GOLD[1], W.GOLD[2], W.GOLD[3], 0.35)
+	label.line:SetHeight(1)
+	label.line:SetPoint("TOPLEFT", label, "BOTTOMLEFT", 0, -2)
+	label.line:SetWidth(width or 200)
+	label.SetLineWidth = function(self, w) self.line:SetWidth(w) end
+	local show, hide = label.Show, label.Hide
+	label.Show = function(self) show(self) self.line:Show() end
+	label.Hide = function(self) hide(self) self.line:Hide() end
+	return label
+end
+
+-- A spell icon with a thin black border
+function W.Icon(parent, size)
+	local frame = CreateFrame("Frame", nil, parent, "BackdropTemplate")
+	frame:SetSize(size, size)
+	frame:SetBackdrop(W.FLAT)
+	frame:SetBackdropColor(0, 0, 0, 1)
+	frame:SetBackdropBorderColor(0, 0, 0, 1)
+	frame.tex = frame:CreateTexture(nil, "ARTWORK")
+	frame.tex:SetPoint("TOPLEFT", 1, -1)
+	frame.tex:SetPoint("BOTTOMRIGHT", -1, 1)
+	frame.tex:SetTexCoord(0.07, 0.93, 0.07, 0.93)
+	frame.SetIcon = function(self, texture) self.tex:SetTexture(texture) end
+	return frame
+end
+
+-- Recycles frames: ReleaseAll starts a new render, Acquire hands out a free one (or makes one), and
+-- W.FinishPools hides what the render did not use. Frames that stay in use are never hidden in between,
+-- so a click or tooltip on them survives the 4 renders a second.
+local dirty = {}
+function W.Pool(make)
+	local pool = { items = {}, used = 0 }
+	function pool:Acquire()
+		self.used = self.used + 1
+		local item = self.items[self.used]
+		if not item then
+			item = make()
+			self.items[self.used] = item
+		end
+		if not item:IsShown() then item:Show() end
+		return item
+	end
+	function pool:ReleaseAll()
+		self.used = 0
+		dirty[self] = true
+	end
+	function pool:HideUnused()
+		for i = self.used + 1, #self.items do
+			if self.items[i]:IsShown() then self.items[i]:Hide() end
+		end
+	end
+	return pool
+end
+
+function W.FinishPools()
+	for pool in pairs(dirty) do
+		pool:HideUnused()
+		dirty[pool] = nil
+	end
+end
+
+function W.Tooltip(frame, title, text)
+	frame:HookScript("OnEnter", function(self)
+		GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+		GameTooltip:SetText(type(title) == "function" and title(self) or title, 1, 0.82, 0)
+		local body = type(text) == "function" and text(self) or text
+		if body then GameTooltip:AddLine(body, 1, 1, 1, true) end
+		GameTooltip:Show()
+	end)
+	frame:HookScript("OnLeave", GameTooltip_Hide)
+end
+
+-- What a click on a player does: request the cooldown (not in the previews)
+function W.OnOwnerClick(button)
+	if button.preview or not button.owner or not button.owner.ready then return end
+	ns.Comm.Request(button.owner.key, button.owner.name)
+end
+
+-- Tooltip of a player under a spell
+function W.OwnerTooltip(button)
+	local owner = button.owner
+	if not owner or button.preview then return end
+	GameTooltip:SetOwner(button, "ANCHOR_RIGHT")
+	GameTooltip:SetText(owner.name, ns.ClassColor(owner.class))
+	local entry = ns.Entry(owner.key)
+	if entry then GameTooltip:AddLine(entry.label, 1, 0.82, 0) end
+	if owner.dead then
+		GameTooltip:AddLine(ns.L["Dead: cannot cast it."], 1, 0.5, 0.5)
+	elseif owner.ready then
+		GameTooltip:AddLine(ns.L["Ready. Click to request it."], 0.5, 1, 0.5)
+	else
+		GameTooltip:AddLine(ns.L["Ready in %s."]:format(ns.FormatTime(owner.left)), 1, 1, 1)
+	end
+	GameTooltip:Show()
+end
+
+-- A clickable player name: text plus a flat background whose colour tells ready, asked, waiting
+function W.NameButton(parent)
+	local b = CreateFrame("Button", nil, parent, "BackdropTemplate")
+	b:SetBackdrop(W.FLAT)
+	b.text = W.Text(b, "GameFontHighlightSmall")
+	b.text:SetWordWrap(false)
+	b.right = W.Text(b, "GameFontHighlightSmall")
+	b.right:SetPoint("RIGHT", -3, 0)
+	b.right:SetJustifyH("RIGHT")
+	b:RegisterForClicks("LeftButtonUp")
+	b:SetScript("OnClick", W.OnOwnerClick)
+	b:SetScript("OnEnter", W.OwnerTooltip)
+	b:SetScript("OnLeave", GameTooltip_Hide)
+	return b
+end
+
+-- Colours a name button for its owner; right = text on the right (time), or nil
+function W.PaintOwner(b, owner, preview, right)
+	b.owner, b.preview = owner, preview
+	b:EnableMouse(not preview)
+	-- just the name in its class colour, no box: dimmed while waiting, grey when dead
+	local r, g, bl = ns.ClassColor(owner.class)
+	b.text:SetText(ns.DisplayName(owner.name))
+	if owner.dead then
+		b.text:SetTextColor(0.5, 0.5, 0.5)
+	elseif owner.ready then
+		b.text:SetTextColor(r, g, bl)
+	else
+		b.text:SetTextColor(r * 0.5, g * 0.5, bl * 0.5)
+	end
+	b:SetBackdropColor(0, 0, 0, 0)
+	if owner.asked then
+		b:SetBackdropBorderColor(1, 0.82, 0, 0.9) -- the one outline left: this name was just asked
+	else
+		b:SetBackdropBorderColor(0, 0, 0, 0)
+	end
+	if right then
+		b.right:SetText(right)
+		b.right:Show()
+	else
+		b.right:SetText("")
+		b.right:Hide()
+	end
+end
+
+-- Text on the right of a player: time left, dead, or asked
+function W.OwnerState(owner)
+	if owner.dead then return "|cffff8080" .. ns.L["dead"] .. "|r" end
+	if owner.asked then return "|cffffd100" .. ns.L["asked"] .. "|r" end
+	if owner.ready then return nil end
+	return ns.FormatTime(owner.left)
+end

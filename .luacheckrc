@@ -1,0 +1,58 @@
+-- luacheck config: every WoW global the addon touches is listed, so typos fail instead of erroring in the client.
+std = "lua51"
+max_line_length = false
+unused_args = false
+exclude_files = { ".luacheckrc", "drafts/**", ".impeccable/**", "tests/**" }
+
+globals = { "Cooldowny", "CooldownyDB", "SlashCmdList", "SLASH_COOLDOWNY1", "SLASH_COOLDOWNY2" }
+
+read_globals = {
+	"Ambiguate",
+	"C_ChatInfo",
+	"C_Container",
+	"C_Secrets",
+	"C_Spell",
+	"C_SpellBook",
+	"UNKNOWNOBJECT",
+	"GetUnitName",
+	"Constants",
+	"C_Timer",
+	"CLOSE",
+	"CreateFrame",
+	"Enum",
+	"GameTooltip",
+	"GameTooltip_Hide",
+	"GetItemCooldown",
+	"GetLocale",
+	"GetNumGroupMembers",
+	"GetRaidRosterInfo",
+	"GetSpellCooldown",
+	"GetTime",
+	"InCombatLockdown",
+	"IsInGroup",
+	"IsInRaid",
+	"IsPlayerSpell",
+	"IsShiftKeyDown",
+	"LE_PARTY_CATEGORY_HOME",
+	"LE_PARTY_CATEGORY_INSTANCE",
+	"IsSpellKnown",
+	"PlaySound",
+	"RAID_CLASS_COLORS",
+	"SendChatMessage",
+	"SOUNDKIT",
+	"UIParent",
+	"UISpecialFrames",
+	"UnitClass",
+	"UnitExists",
+	"UnitIsConnected",
+	"UnitIsDeadOrGhost",
+	"UnitIsFriend",
+	"UnitIsGroupAssistant",
+	"UnitIsGroupLeader",
+	"UnitIsPlayer",
+	"UnitName",
+	"geterrorhandler",
+	"issecretvalue",
+	"strlower",
+	"strtrim",
+}

@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "drafts/canvas"
+        ],
+        "createdAt": "2026-12-09T14:45:52.340Z",
+        "reason": "Claude: mock of in-game WoW UI at native scale, where 11-12px small fonts are the client standard (GameFontHighlightSmall)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "drafts/canvas"
+        ],
+        "createdAt": "2026-12-09T15:05:27.302Z",
+        "reason": "Claude: canvas mock of in-game WoW UI chips and name rows, which use the client's tight 2-6px insets by design"
+      }
+    ]
+  }
+}

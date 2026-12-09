@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Version B – Icon tray</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Archivo+Narrow:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#07090c}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid #ffd100;outline-offset:1px}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; position: relative; overflow: hidden; font-family: Marcellus, 'Friz Quadrata TT', Georgia, serif; color: #fff; background: radial-gradient(ellipse at 62% 38%, #2b3b45 0%, #131b22 55%, #07090c 100%)">
+
+  <div style="position: absolute; left: 24px; bottom: 96px; display: flex; gap: 6px" aria-hidden="true">
+    <sc-for list="{{groups}}" as="g" hint-placeholder-count="5">
+      <div style="display: flex; flex-direction: column; gap: 3px">
+        <sc-for list="{{g.units}}" as="u" hint-placeholder-count="5">
+          <div style="width: 74px; height: 24px; background: #111; border: 1px solid #2a2a2a; position: relative">
+            <div style="{{u.bar}}"></div>
+            <span style="position: absolute; left: 4px; top: 4px; font-size: 11px; color: #fff; text-shadow: 0 1px 1px #000">{{u.n}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; gap: 4px" aria-hidden="true">
+    <sc-for list="{{slots}}" as="s" hint-placeholder-count="12">
+      <div style="width: 40px; height: 40px; background: linear-gradient(#24282e, #121418); border: 1px solid #3a3a3a; border-radius: 3px"></div>
+    </sc-for>
+  </div>
+
+  <div role="status" style="position: absolute; left: 50%; top: 92px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 12px 18px 12px 12px; background: rgba(8,8,11,0.9); border: 1px solid #c9a227; border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,0.6)">
+    <div style="width: 56px; height: 56px; border: 2px solid #ffd100; border-radius: 4px; display: flex; align-items: center; justify-content: center; {{alert.bg}}">
+      <img src="{{alert.icon}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block">
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 13px; color: #d8d8d8">{{alert.from}} asks you for</span>
+      <span style="font-size: 22px; color: #ffd100; line-height: 1.1">{{alert.spell}}</span>
+      <span style="font-size: 13px; color: #fff">{{alert.on}}</span>
+    </div>
+    <span style="position: absolute; right: 8px; bottom: -20px; font-size: 11px; color: #b8b8b8">what {{alert.owner}} sees · click to dismiss</span>
+  </div>
+
+  <section aria-label="Cooldowny" style="position: absolute; right: 56px; top: 210px; width: 360px">
+    <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 0 2px 4px">
+      <span style="font-size: 13px; color: #ffd100; text-shadow: 0 1px 2px #000">Cooldowny</span>
+      <span style="font-size: 11px; color: #d0d0d0; text-shadow: 0 1px 2px #000">37/40 · 3 without addon</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px">
+      <sc-for list="{{icons}}" as="i" hint-placeholder-count="14">
+        <button onClick="{{i.pick}}" title="{{i.name}}" aria-label="{{i.label}}" style="{{i.style}}">
+          <img src="{{i.icon}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block">
+          <span style="{{i.timeStyle}}">{{i.time}}</span>
+          <span style="{{i.countStyle}}">{{i.count}}</span>
+        </button>
+      </sc-for>
+    </div>
+
+    <div style="margin-top: 6px; background: rgba(8,8,11,0.94); border: 1px solid #6b6b6b; border-radius: 4px; box-shadow: 0 6px 18px rgba(0,0,0,0.6); padding: 8px 10px; position: relative">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <span style="font-size: 14px; color: #ffd100">{{sel.name}}</span>
+        <span style="font-size: 11px; color: #bdbdbd">{{sel.summary}}</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 2px; margin-top: 6px">
+        <sc-for list="{{sel.rows}}" as="r" hint-placeholder-count="3">
+          <button onClick="{{r.ask}}" title="{{r.tip}}" style="{{r.style}}">
+            <span style="{{r.nameStyle}}">{{r.who}}</span>
+            <span style="{{r.stateStyle}}">{{r.state}}</span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="font-size: 11px; color: #a8a8a8; margin-top: 6px">Click a ready player to request it</div>
+    </div>
+  </section>
+
+  <div style="position: absolute; left: 24px; top: 20px; font-size: 13px; color: #c8c8c8; max-width: 520px; line-height: 1.4">Version B · Icon tray. One icon per spell, the number is how many are ready. Grey icon: nobody ready, shows the soonest. Click an icon for its owners.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+const ICON = {rebirth: '/_blob/cc8392979c8a6f6f8031814d8d94ac44', soulstone: '/_blob/2a9f8554ce423ea1cb80fe5878bf36a2', innervate: '/_blob/f3f6cae42aa9250b36e2a3fdea4a2a04', tranq: '/_blob/64380c11d039db781fe8ea8a36598421', manatide: '/_blob/1414ea927e6ff7be3f149ee9bf570066', bop: '/_blob/08ac6ac881e438879d9c8237c733defa', loh: '/_blob/c716b4fdeef003273ebf77d8d0270724', di: '/_blob/e6be68a48d2b4758f2e658a5d8f2961f', fearward: '/_blob/22f0c2be00c06bb415917ee3083bbd7f', pi: '/_blob/6105c569c2a1f306927f708eaca8f757', shieldwall: '/_blob/4aa5e82e09d2a491f9c57eee579d89ab', laststand: '/_blob/a17f83bf6be0bfa3ccb66532729a75ac', cshout: '/_blob/c7ade22445207bb38c78bd2b1dac897d', croar: '/_blob/c8401255a464ec8f28cb01e9eacdfeae', evasion: '/_blob/846aa12251feddbaef52214a403092f2', dshield: '/_blob/849473655ea5ea6a23d701e35fd2e9ba'};
+const CLS = { DRUID: '#FF7C0A', PALADIN: '#F48CBA', PRIEST: '#FFFFFF', SHAMAN: '#2E8BFF', WARLOCK: '#9C9DF5', WARRIOR: '#C69B6D', ROGUE: '#FFF468', MAGE: '#3FC7EB', HUNTER: '#AAD372' };
+const SP = {
+  rebirth: ['Rebirth', '#7fd36a', '#1f4a1a', 'M12 20v-7 M12 13c0-4 3-6 7-6 0 4-3 6-7 6z M12 15c0-3-2-5-6-5 0 3 2 5 6 5z'],
+  soulstone: ['Soulstone', '#c08cff', '#2d1250', 'M12 3l6 7-6 11-6-11z M6 10h12 M9 10l3 11 3-11'],
+  innervate: ['Innervate', '#7fd6ff', '#0f3550', 'M12 3c3 5 6 8 6 11a6 6 0 0 1-12 0c0-3 3-6 6-11z M12 11v6 M9 14h6'],
+  tranq: ['Tranquility', '#b9f0a0', '#24502a', 'M15 4a8 8 0 1 0 5 13A7 7 0 0 1 15 4z'],
+  manatide: ['Mana Tide', '#6fb6ff', '#0d2a5a', 'M3 9c3-3 6 3 9 0s6 3 9 0 M3 14c3-3 6 3 9 0s6 3 9 0 M3 19c3-3 6 3 9 0s6 3 9 0'],
+  bop: ['Blessing of Protection', '#ffe9a0', '#6a4a10', 'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z'],
+  loh: ['Lay on Hands', '#fff3c4', '#7a5a18', 'M8 21v-9 M8 12V5a1.5 1.5 0 0 1 3 0v6 M11 11V4a1.5 1.5 0 0 1 3 0v7 M14 11V5a1.5 1.5 0 0 1 3 0v8c0 4-2 8-6 8H9c-2 0-4-2-5-4'],
+  di: ['Divine Intervention', '#fff0a0', '#5a4a10', 'M12 6a2 2 0 1 0 0 .01 M12 10v10 M12 12c-3-1-6-1-9-4 2 5 5 6 9 6 M12 12c3-1 6-1 9-4-2 5-5 6-9 6'],
+  fearward: ['Fear Ward', '#ffb36a', '#5a2a08', 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6'],
+  pi: ['Power Infusion', '#ffd36a', '#4a2a60', 'M12 21c-4 0-6-3-6-6 0-4 4-6 4-10 3 2 4 4 4 6 1-1 2-2 2-4 2 2 2 5 2 8 0 3-2 6-6 6z'],
+  shieldwall: ['Shield Wall', '#d8dde6', '#3a404a', 'M4 5h7v14H4z M13 5h7v14h-7z M7.5 9v6 M16.5 9v6'],
+  laststand: ['Last Stand', '#ff8a7a', '#5a1410', 'M12 20s-8-5-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z'],
+  cshout: ['Challenging Shout', '#e6b87a', '#4a3018', 'M4 10v4h4l5 4V6L8 10z M16 9c1 1 1 5 0 6 M19 7c2 2 2 8 0 10'],
+  croar: ['Challenging Roar', '#d9a066', '#3a2410', 'M6 19L10 5 M11 19l3-14 M16 19l3-12']
+};
+const OW = [
+  ['rebirth','Lunaria','DRUID',1800,0],['rebirth','Thornbark','DRUID',1800,432],['rebirth','Fennwick','DRUID',1800,0,1],
+  ['soulstone','Grimvex','WARLOCK',1800,0],['soulstone','Malakor','WARLOCK',1800,1120],
+  ['innervate','Lunaria','DRUID',360,134],['innervate','Thornbark','DRUID',360,0],['innervate','Fennwick','DRUID',360,0,1],
+  ['tranq','Lunaria','DRUID',300,0],['tranq','Thornbark','DRUID',300,242],
+  ['manatide','Rainsong','SHAMAN',300,0],['manatide','Torvak','SHAMAN',300,108],
+  ['bop','Aelric','PALADIN',300,0],['bop','Seraphine','PALADIN',300,0],['bop','Brightmane','PALADIN',300,210],
+  ['loh','Aelric','PALADIN',3600,2460],['loh','Seraphine','PALADIN',3600,0],['loh','Brightmane','PALADIN',3600,0],
+  ['di','Seraphine','PALADIN',3600,1490],
+  ['fearward','Dunmora','PRIEST',30,12],
+  ['pi','Celestine','PRIEST',180,42],['pi','Vaelith','PRIEST',180,0],
+  ['shieldwall','Gromash','WARRIOR',1800,0],['shieldwall','Brannoc','WARRIOR',1800,725],
+  ['laststand','Gromash','WARRIOR',600,0],
+  ['cshout','Gromash','WARRIOR',600,380],['cshout','Brannoc','WARRIOR',600,0],
+  ['croar','Thornbark','DRUID',600,0]
+];
+const RAID = [['Gromash','WARRIOR'],['Brannoc','WARRIOR'],['Lunaria','DRUID'],['Thornbark','DRUID'],['Fennwick','DRUID'],['Rainsong','SHAMAN'],['Torvak','SHAMAN'],['Aelric','PALADIN'],['Seraphine','PALADIN'],['Brightmane','PALADIN'],['Dunmora','PRIEST'],['Celestine','PRIEST'],['Vaelith','PRIEST'],['Grimvex','WARLOCK'],['Malakor','WARLOCK'],['Kelra','MAGE'],['Ysolde','MAGE'],['Pipwick','ROGUE'],['Vexa','ROGUE'],['Durgan','HUNTER'],['Arwen','HUNTER'],['Bolgar','WARRIOR'],['Nimue','MAGE'],['Tarsk','ROGUE'],['Oriel','PRIEST']];
+const fmt = (s) => s >= 600 ? Math.ceil(s / 60) + 'm' : Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+const tile = (k) => 'background: radial-gradient(circle at 35% 30%, ' + SP[k][1] + ', ' + SP[k][2] + ')';
+class Component extends DCLogic {
+  componentDidMount() { this.timer = setInterval(() => this.setState({ now: (this.state.now || 0) + 1 }), 1000); }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    const now = this.state.now || 0;
+    const selK = this.state.sel || 'innervate';
+    const asked = this.state.asked || '';
+    const owners = OW.map((o) => ({ k: o[0], who: o[1], cls: o[2], cd: o[3], rem: Math.max(0, o[4] - now), dead: !!o[5] }));
+    const icons = Object.keys(SP).map((k) => {
+      const mine = owners.filter((o) => o.k === k);
+      const ready = mine.filter((o) => o.rem === 0 && !o.dead).length;
+      const next = mine.filter((o) => o.rem > 0).sort((a, b) => a.rem - b.rem)[0];
+      const on = k === selK;
+      return { name: SP[k][0], label: SP[k][0] + ', ' + ready + ' ready', icon: ICON[k], d: SP[k][3], pick: () => this.setState({ sel: k }),
+        style: 'position: relative; height: 40px; padding: 0; border-radius: 3px; display: flex; align-items: center; justify-content: center; border: ' + (on ? '2px solid #ffd100' : '1px solid #000') + '; ' + tile(k) + (ready ? '' : '; filter: grayscale(1) brightness(0.55)'),
+        count: ready ? String(ready) : '', countStyle: 'position: absolute; right: 2px; bottom: 0; font-family: "Archivo Narrow", sans-serif; font-weight: 700; font-size: 15px; color: #fff; text-shadow: 0 0 2px #000, 0 0 2px #000',
+        time: !ready && next ? fmt(next.rem) : '', timeStyle: 'position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: "Archivo Narrow", sans-serif; font-weight: 700; font-size: 14px; color: #ffd100; text-shadow: 0 0 2px #000, 0 0 3px #000' };
+    });
+    const mine = owners.filter((o) => o.k === selK).sort((a, b) => (a.dead - b.dead) || (a.rem - b.rem));
+    const rdy = mine.filter((o) => o.rem === 0 && !o.dead).length;
+    const sel = { name: SP[selK][0], summary: rdy + ' of ' + mine.length + ' ready', rows: mine.map((o) => {
+      const key = selK + o.who; const ok = o.rem === 0 && !o.dead; const on = asked === key;
+      return { who: o.who, state: o.dead ? 'dead' : on ? 'requested' : ok ? 'ready' : fmt(o.rem), tip: ok ? 'Request ' + SP[selK][0] + ' from ' + o.who : '',
+        style: 'display: flex; justify-content: space-between; align-items: center; height: 24px; padding: 0 6px; border-radius: 3px; text-align: left; background: ' + (on ? 'rgba(255,209,0,0.16)' : ok ? 'rgba(255,255,255,0.05)' : 'transparent') + '; border: 1px solid ' + (on ? '#ffd100' : 'transparent') + '; cursor: ' + (ok ? 'pointer' : 'default'),
+        nameStyle: 'font-size: 13px; color: ' + (o.dead ? '#8a8a8a' : CLS[o.cls]),
+        stateStyle: 'font-family: "Archivo Narrow", sans-serif; font-size: 13px; color: ' + (o.dead ? '#ff8a8a' : ok || on ? '#7CFC7C' : '#ffffff'),
+        ask: () => { if (ok) this.setState({ asked: key, ak: selK, aw: o.who }); } };
+    }) };
+    const ak = this.state.ak || 'innervate';
+    const alert = { spell: SP[ak][0], bg: tile(ak), icon: ICON[ak], d: SP[ak][3], from: 'Yorric', owner: this.state.aw || 'Thornbark', on: ak === 'innervate' || ak === 'bop' || ak === 'pi' ? 'on Rainsong (his target)' : 'now, please' };
+    const groups = [0, 1, 2, 3, 4].map((g) => ({ units: RAID.slice(g * 5, g * 5 + 5).map((u, i) => ({ n: u[0],
+      bar: 'position: absolute; inset: 0; width: ' + (u[0] === 'Fennwick' ? 0 : 55 + ((g * 7 + i * 13) % 45)) + '%; background: ' + CLS[u[1]] + '; opacity: 0.55' })) }));
+    return { icons, sel, alert, groups, slots: Array.from({ length: 12 }, (_, i) => ({ i })) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+# Cooldowny - Raid Cooldown Tracker
+
+A lightweight raid cooldown tracker for WoW: Forever. Everyone in the raid installs it. The raid leader
+sees which raid cooldowns are ready, requests one with a click, and sees who has not installed it yet.
+
+## What it does
+
+- Every client reports only its own cooldowns to the group. Nothing is guessed from casts and nobody is
+  inspected, so what the window shows is what the owner's game says.
+- The window shows for the raid leader and assists (in a party: the leader). Everyone else can switch it on.
+- Three layouts, picked in the options on cards with a live preview:
+  - **Ready board**: what is ready now, grouped by spell, and below it what comes back next.
+  - **Icon tray**: one icon per spell with the number of ready players. The smallest window.
+  - **Spell columns**: every owner under their spell. Shows the most.
+- Click a ready player and he gets your request in the middle of his screen, with a sound and, if you want,
+  a whisper with the spell link.
+- Under the cooldowns: who in the group runs Cooldowny and who does not. **Ask to install** whispers the
+  missing players a short note.
+- **Demo mode** shows the window with made-up raid members and running timers, without a group.
+
+## Spells
+
+| Group | Spells |
+| --- | --- |
+| Raid utility | Rebirth, Soulstone Resurrection, Innervate, Tranquility, Mana Tide Totem, Blessing of Protection, Lay on Hands, Divine Intervention, Fear Ward, Power Infusion |
+| Defensives | Shield Wall, Last Stand, Challenging Shout, Challenging Roar; off until ticked: Divine Shield, Ice Block, Evasion |
+
+Each can be ticked on and off. Anything else you add by spell ID; players who have it report it once your
+window is open.
+
+## Commands
+
+`/cdy` opens the options. `/cdy demo` starts and stops the demo. `/cdy show`, `/cdy hide`, `/cdy lock`,
+`/cdy reset` and `/cdy missing` do what they say. Hold Shift and drag to move the window.
+
+## About me
+
+I'm Sven. I've been a software developer for over 20 years, and I write and maintain my World of Warcraft
+addons in my free time. They are free and open source, and they will stay that way.
+
+## License
+
+GPL-3.0-or-later

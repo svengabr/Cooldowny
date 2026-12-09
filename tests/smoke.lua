@@ -1,0 +1,201 @@
+-- Smoke test outside the game: loads the addon's files with stubbed WoW API, runs login, the demo, every
+-- layout, the options window and the addon messages. Catches nil errors and typos; it does not prove the
+-- addon works in the client. Run from the repo root: luajit tests/smoke.lua
+local now = 1000
+local timers = {}
+local sent = {}
+
+local function Obj(kind)
+	local o = { kind = kind, shown = kind ~= "Frame" or true, scripts = {}, w = 100, h = 20, text = "" }
+	return setmetatable(o, { __index = function(t, k)
+		if k:find("^Get") or k:find("^Is") then return function() return nil end end
+		return function() return t end
+	end })
+end
+
+local function Frame(kind)
+	local f = Obj(kind)
+	f.shown = true
+	f.SetScript = function(self, name, fn) self.scripts[name] = fn end
+	f.HookScript = f.SetScript
+	f.GetScript = function(self, name) return self.scripts[name] end
+	f.Show = function(self) self.shown = true end
+	f.Hide = function(self) self.shown = false end
+	f.SetShown = function(self, v) self.shown = v and true or false end
+	f.IsShown = function(self) return self.shown end
+	f.IsVisible = f.IsShown
+	f.SetText = function(self, t) self.text = t end
+	f.GetText = function(self) return self.text end
+	f.SetWidth = function(self, w) self.w = w end
+	f.SetHeight = function(self, h) self.h = h end
+	f.SetSize = function(self, w, h) self.w, self.h = w, h end
+	f.GetWidth = function(self) return self.w end
+	f.GetHeight = function(self) return self.h end
+	f.GetStringWidth = function(self) return #(tostring(self.text or "")) * 6 end
+	f.GetStringHeight = function() return 12 end
+	f.GetCenter = function() return 500, 400 end
+	f.GetEffectiveScale = function() return 1 end
+	f.GetChecked = function(self) return self.checked end
+	f.SetChecked = function(self, v) self.checked = v end
+	f.CreateTexture = function() return Frame("Texture") end
+	f.CreateFontString = function() return Frame("FontString") end
+	f.GetThumbTexture = function() return Frame("Texture") end
+	f.RegisterEvent = function(self, e) local ev = rawget(self, "events") or {} ev[e] = true rawset(self, "events", ev) end
+	f.IsMouseOver = function() return false end
+	f.Click = function(self) if self.scripts.OnClick then self.scripts.OnClick(self, "LeftButton") end end
+	return f
+end
+
+local frames = {}
+_G.CreateFrame = function(kind, name)
+	local f = Frame(kind)
+	frames[#frames + 1] = f
+	if name then _G[name] = f end
+	return f
+end
+_G.UIParent = Frame("Frame")
+_G.GameTooltip = Frame("GameTooltip")
+_G.GameTooltip_Hide = function() end
+_G.UISpecialFrames = {}
+_G.GetTime = function() return now end
+_G.GetLocale = function() return os.getenv("LOCALE") or "deDE" end
+_G.strtrim = function(s) return (s:gsub("^%s+", ""):gsub("%s+$", "")) end
+_G.strlower = string.lower
+_G.geterrorhandler = function() return function(e) error(e, 0) end end
+_G.issecretvalue = function() return false end
+_G.C_Timer = {
+	After = function(_, fn) timers[#timers + 1] = fn end,
+	NewTicker = function(_, fn) local t = { fn = fn, Cancel = function(self) self.dead = true end } timers.tickers = timers.tickers or {} table.insert(timers.tickers, t) return t end,
+}
+local function RunTimers()
+	local list = timers
+	timers = { tickers = list.tickers }
+	for _, fn in ipairs(list) do fn() end
+	for _, t in ipairs(list.tickers or {}) do if not t.dead then t.fn() end end
+end
+_G.C_Spell = {
+	GetSpellName = function(id) return "Spell" .. id end,
+	GetSpellTexture = function(id) return 100000 + id end,
+	GetSpellLink = function(id) return "[Spell" .. id .. "]" end,
+	GetSpellCooldown = function(id)
+		if id == 29166 then return { startTime = now - 10, duration = 360 } end
+		return { startTime = 0, duration = 0 }
+	end,
+}
+_G.C_Container = { GetItemCooldown = function() return 0, 0, 1 end }
+_G.C_ChatInfo = {
+	RegisterAddonMessagePrefix = function() return true end,
+	SendAddonMessage = function(prefix, msg, channel, target) sent[#sent + 1] = { msg, channel, target } return 0 end,
+	SendChatMessage = function(text, kind, _, target) sent[#sent + 1] = { text, kind, target } end,
+}
+_G.Enum = { SendAddonMessageResult = { Success = 0, NotInGroup = 5, InvalidPrefix = 1, InvalidMessage = 2, TargetOffline = 12, InvalidChatType = 4 } }
+_G.C_SpellBook = { IsSpellKnown = function(id) return id == 29166 or id == 9863 or id == 20748 end }
+local inGroup, inRaid = false, false
+_G.IsInGroup = function() return inGroup end
+_G.IsInRaid = function() return inRaid end
+_G.GetNumGroupMembers = function() return inRaid and 4 or 0 end
+local roster = { { "Tester", "DRUID" }, { "Gromash", "WARRIOR" }, { "Rainsong", "SHAMAN" }, { "Durgan", "HUNTER" } }
+_G.GetRaidRosterInfo = function(i) local r = roster[i] return r[1], 0, 1, 60, r[2], r[2], "", true end
+_G.UnitName = function(unit) if unit == "player" then return "Tester" end return nil end
+_G.UnitClass = function() return "Druid", "DRUID" end
+_G.UnitExists = function(unit) return unit == "player" end
+_G.UnitIsConnected = function() return true end
+_G.UnitIsDeadOrGhost = function() return false end
+_G.UnitIsGroupLeader = function() return true end
+_G.UnitIsGroupAssistant = function() return false end
+_G.UnitIsPlayer = function() return false end
+_G.UnitIsFriend = function() return false end
+_G.InCombatLockdown = function() return false end
+_G.IsShiftKeyDown = function() return false end
+_G.PlaySound = function() end
+_G.Ambiguate = function(n) return n end
+_G.SlashCmdList = {}
+_G.RAID_CLASS_COLORS = { DRUID = { r = 1, g = 0.5, b = 0 } }
+
+local ns = {}
+local files = {}
+for line in io.lines("Cooldowny.toc") do
+	if line:match("%.lua$") then files[#files + 1] = line end
+end
+for _, file in ipairs(files) do
+	local chunk = assert(loadfile(file))
+	chunk("Cooldowny", ns)
+end
+
+local eventFrame
+for _, f in ipairs(frames) do if rawget(f, "events") and f.events.ADDON_LOADED then eventFrame = f end end
+local function Fire(event, ...) eventFrame.scripts.OnEvent(eventFrame, event, ...) end
+
+Fire("ADDON_LOADED", "Cooldowny")
+Fire("PLAYER_LOGIN")
+RunTimers()
+assert(ns.db and ns.self == "Tester", "login")
+print("known entries", #ns.entries)
+
+-- options and previews with every layout
+SlashCmdList.COOLDOWNY("")
+for _, id in ipairs(ns.LAYOUTS) do
+	ns.db.layout = id
+	ns.Fire("CDY_CHANGED")
+end
+SlashCmdList.COOLDOWNY("") -- close
+
+-- demo with every layout
+SlashCmdList.COOLDOWNY("demo")
+assert(ns.Demo.on and CooldownyFrame:IsShown(), "demo shows the window")
+for _, id in ipairs(ns.LAYOUTS) do
+	ns.db.layout = id
+	ns.Fire("CDY_CHANGED")
+	ns.Board.Render()
+	now = now + 7
+	RunTimers()
+	ns.Board.Render()
+end
+ns.Comm.Request("innerv", "Thornbark")
+SlashCmdList.COOLDOWNY("demo")
+assert(not ns.Demo.on, "demo off")
+
+-- a raid: messages from others
+inGroup, inRaid = true, true
+Fire("GROUP_ROSTER_UPDATE")
+RunTimers()
+Fire("CHAT_MSG_ADDON", "Cooldowny", "S1|0|swall:0:1800,lstand:120:600", "RAID", "Gromash")
+Fire("CHAT_MSG_ADDON", "Cooldowny", "S1|0|tide:0:300", "RAID", "Rainsong")
+Fire("CHAT_MSG_ADDON", "Cooldowny", "H1|642", "RAID", "Gromash")
+Fire("CHAT_MSG_ADDON", "Cooldowny", "R1|innerv|Rainsong", "WHISPER", "Gromash")
+now = now + 30
+RunTimers()
+for _, id in ipairs(ns.LAYOUTS) do
+	ns.db.layout = id
+	ns.Fire("CDY_CHANGED")
+	ns.Board.Render()
+end
+local model = ns.Model.Live()
+print("spells shown", #model.spells, "have", model.have, "of", model.total, "missing", #model.missing)
+assert(#model.missing == 1 and model.missing[1].name == "Durgan", "Durgan is missing")
+assert(ns.Comm.players.Gromash and ns.Comm.players.Gromash.spells.swall, "group member's state stored")
+-- strangers and wrong channels are ignored
+Fire("CHAT_MSG_ADDON", "Cooldowny", "S1|0|rebirth:0:1800", "WHISPER", "Stranger")
+Fire("CHAT_MSG_ADDON", "Cooldowny", "S1|0|rebirth:0:1800", "WHISPER", "Rainsong")
+assert(not ns.Comm.players.Stranger, "stranger ignored")
+assert(not ns.Comm.players.Rainsong.spells.rebirth, "snapshot by whisper ignored")
+-- all returns of GetRaidRosterInfo arrive (class is the 6th)
+local roster = ns.Roster()
+assert(roster[1] and roster[1].class, "raid roster has classes")
+-- other realms keep their realm in the key, drawn with a star
+assert(ns.ShortName("Foo-OtherRealm") == "Foo-OtherRealm" and ns.DisplayName("Foo-OtherRealm") == "Foo*", "realm names")
+-- Forever surnames: UnitName returns the surname as second value
+local oldUnitName = _G.UnitName
+_G.UnitName = function() return "Ran", "Fred" end
+assert(ns.UnitFullName("party1") == "Ran Fred", "surname kept")
+_G.UnitName = oldUnitName
+ns.Comm.Request("swall", "Gromash")
+local nudged = ns.Comm.Nudge()
+assert(nudged == 1, "nudge Durgan")
+local states = 0
+for _, s in ipairs(sent) do
+	if tostring(s[1]):find("^S1") then states = states + 1 end
+	print("sent", s[1], s[2], s[3] or "")
+end
+assert(states >= 1, "own state sent")
+print("OK")

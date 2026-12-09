@@ -1,0 +1,17 @@
+package-as: Cooldowny
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+
+ignore:
+  - .gitignore
+  - .luacheckrc
+  - .github
+  - .pkgmeta
+  - .impeccable
+  - AGENTS.md
+  - PRODUCT.md
+  - docs
+  - drafts
+  - tests
