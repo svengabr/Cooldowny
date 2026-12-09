@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- `/cdy shots` takes screenshots of the demo: every layout, the request alert and the options tabs.
+- The package leaves out the logo sources.
+
 ## 0.1.1
 
 - Ready board keeps a row for every spell: with nobody ready it turns grey and shows who gets it back first,

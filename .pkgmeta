@@ -15,3 +15,5 @@ ignore:
   - docs
   - drafts
   - tests
+  - media
+  - dist

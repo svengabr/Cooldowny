@@ -38,6 +38,10 @@ local function Make(index)
 	return f
 end
 
+function Alert.HideAll()
+	for _, f in ipairs(slots) do f:Hide() end
+end
+
 function Alert.Show(entry, from, target, demo)
 	local slot
 	for i = 1, MAX do

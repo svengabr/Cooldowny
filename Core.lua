@@ -389,6 +389,7 @@ local function Help()
 	print("  /cdy lock - " .. L["lock or unlock the window"])
 	print("  /cdy reset - " .. L["reset the position"])
 	print("  /cdy missing - " .. L["list group members without Cooldowny"])
+	print("  /cdy shots - " .. L["take screenshots of the demo for the addon page"])
 end
 
 SLASH_COOLDOWNY1 = "/cdy"
@@ -414,6 +415,8 @@ SlashCmdList.COOLDOWNY = function(msg)
 	elseif cmd == "reset" then
 		ns.ResetPosition()
 		ns.Print(L["Position reset."])
+	elseif cmd == "shots" or cmd == "screenshots" then
+		ns.Shots.Run()
 	elseif cmd == "missing" then
 		local missing = ns.Comm.Missing()
 		if #missing == 0 then

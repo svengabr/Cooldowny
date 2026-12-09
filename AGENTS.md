@@ -20,6 +20,7 @@ UI drafts (not shipped): `drafts/` and https://claude.ai/artifact/DWLsTcYwMJFCd9
 - `Board.lua` - the window around the layout, visibility, missing list with the install button.
 - `Alert.lua` - the request on the owner's screen.
 - `Options.lua` - options window: Layout (cards with previews), General, Spells.
+- `Shots.lua` - `/cdy shots`: demo screenshots for the CurseForge gallery.
 
 Internal events: CDY_READY, CDY_CHANGED (options), CDY_DATA (cooldown data), CDY_SPELLS (spell list), CDY_DEMO, CDY_POSITION.
 

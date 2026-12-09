@@ -440,6 +440,13 @@ function ns.RefreshOptions()
 	if window.tab == "spells" then RefreshSpells(pages.spells) end
 end
 
+-- Opens or closes the window on a tab ("layout", "general", "spells"); used by /cdy shots
+function ns.ShowOptions(show, tab)
+	if not window then Build() end
+	window:SetShown(show)
+	if show then SelectTab(tab or window.tab or "layout") end
+end
+
 function ns.ToggleOptions()
 	if not window then Build() end
 	if window:IsShown() then

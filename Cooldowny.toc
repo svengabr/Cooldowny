@@ -27,3 +27,4 @@ LayoutBars.lua
 Board.lua
 Alert.lua
 Options.lua
+Shots.lua

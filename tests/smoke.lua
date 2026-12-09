@@ -161,6 +161,15 @@ ns.Comm.Request("innerv", "Thornbark")
 SlashCmdList.COOLDOWNY("demo")
 assert(not ns.Demo.on, "demo off")
 
+-- screenshots for the gallery: every step runs, the state comes back
+local layoutBefore = ns.db.layout
+local shots = 0
+_G.Screenshot = function() shots = shots + 1 end
+SlashCmdList.COOLDOWNY("shots")
+for _ = 1, 12 do now = now + 3 RunTimers() end
+assert(shots == #ns.LAYOUTS + 4, "screenshots taken: " .. shots)
+assert(not ns.Demo.on and ns.db.layout == layoutBefore, "state restored after shots")
+
 -- a raid: messages from others
 inGroup, inRaid = true, true
 Fire("GROUP_ROSTER_UPDATE")

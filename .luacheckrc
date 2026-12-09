@@ -15,6 +15,7 @@ read_globals = {
 	"C_SpellBook",
 	"UNKNOWNOBJECT",
 	"GetUnitName",
+	"Screenshot",
 	"Constants",
 	"C_Timer",
 	"CLOSE",
