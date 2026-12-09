@@ -157,7 +157,10 @@ local function BuildLayoutPage(page)
 	-- three columns: window sliders, layout sliders, layout checks (labels wrap inside their column)
 	local X2, X3, CHECK_W = 300, 570, 280
 	page.groups = {
-		ready = { Slider(page, "soonRows", L["Rows in Coming up (0 hides it)"], 0, 15, X2, y) },
+		ready = {
+			Slider(page, "soonRows", L["Rows in Coming up (0 hides it)"], 0, 15, X2, y),
+			Check(page, "spellNames", L["Show spell names"], X3, y + 4, L["Off: only the icon. Its tooltip names the spell."], CHECK_W),
+		},
 		tray = {
 			Slider(page, "iconSize", L["Icon size"], 24, 56, X2, y, " px"),
 			Slider(page, "perRow", L["Icons per row"], 4, 16, X2, y - 46),
@@ -169,6 +172,7 @@ local function BuildLayoutPage(page)
 			Slider(page, "colPerRow", L["Columns per row"], 3, 10, X2, y),
 			Slider(page, "colWidth", L["Column width"], 70, 150, X2, y - 46, " px"),
 			Check(page, "hideWaiting", L["Only players who are ready"], X3, y + 4, nil, CHECK_W),
+			Check(page, "spellNames", L["Show spell names"], X3, y - 28, L["Off: only the icon. Its tooltip names the spell."], CHECK_W),
 		},
 		bars = {
 			Slider(page, "barWidth", L["Bar width"], 100, 220, X2, y, " px"),

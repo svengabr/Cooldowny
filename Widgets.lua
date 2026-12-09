@@ -59,6 +59,18 @@ function W.Icon(parent, size)
 	return frame
 end
 
+-- Spell tooltip on an icon, for layouts that show the icon without the name. Set frame.spellId and
+-- frame.preview when painting.
+function W.SpellTooltip(frame)
+	frame:SetScript("OnEnter", function(self)
+		if self.preview or not self.spellId then return end
+		GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+		GameTooltip:SetSpellByID(self.spellId)
+		GameTooltip:Show()
+	end)
+	frame:SetScript("OnLeave", GameTooltip_Hide)
+end
+
 -- Recycles frames: ReleaseAll starts a new render, Acquire hands out a free one (or makes one), and
 -- W.FinishPools hides what the render did not use. Frames that stay in use are never hidden in between,
 -- so a click or tooltip on them survives the 4 renders a second.
@@ -157,7 +169,7 @@ function W.PaintOwner(b, owner, preview, right)
 	elseif owner.ready then
 		b.text:SetTextColor(r, g, bl)
 	else
-		b.text:SetTextColor(r * 0.5, g * 0.5, bl * 0.5)
+		b.text:SetTextColor(0.55, 0.55, 0.55) -- waiting: plain grey, clearly apart from the ready colours
 	end
 	b:SetBackdropColor(0, 0, 0, 0)
 	if owner.asked then

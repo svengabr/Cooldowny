@@ -26,6 +26,7 @@ local DEFAULTS = {
 	whisper = true, -- send a request as a chat whisper too
 	scale = 100,
 	bgAlpha = 55, -- window background opacity in percent
+	spellNames = false, -- Ready board and Spell columns: spell names next to the icons
 	soonRows = 6, -- Ready board: rows of the Coming up list
 	iconSize = 36, -- Icon tray
 	perRow = 8, -- Icon tray

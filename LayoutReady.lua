@@ -6,7 +6,8 @@ local W = ns.W
 
 ns.Layouts = ns.Layouts or {}
 
-local WIDTH = 260
+local WIDE, NARROW = 260, 190 -- with and without the spell names
+local WIDTH = WIDE -- size of the pooled rows when made; Render sets the real one
 local ICON = 18
 local LINE = 15
 
@@ -24,6 +25,7 @@ local function Create(parent, preview)
 		local row = CreateFrame("Frame", nil, f)
 		row.icon = W.Icon(row, ICON)
 		row.icon:SetPoint("TOPLEFT", 0, 0)
+		W.SpellTooltip(row.icon)
 		row.label = W.Text(row, "GameFontHighlightSmall")
 		return row
 	end)
@@ -69,6 +71,11 @@ local function Create(parent, preview)
 		self.rows:ReleaseAll()
 		self.chips:ReleaseAll()
 		self.soon:ReleaseAll()
+		-- the spell names are optional: the icon is enough (its tooltip names the spell)
+		local names = db.spellNames == true
+		local width = names and WIDE or NARROW
+		self.readyHead:SetLineWidth(width)
+		self.soonHead:SetLineWidth(width)
 		local y = -18
 		local any = false
 		for _, spell in ipairs(model.spells) do
@@ -80,13 +87,16 @@ local function Create(parent, preview)
 				any = true
 				local row = self.rows:Acquire()
 				row:SetPoint("TOPLEFT", 0, y)
-				row:SetWidth(WIDTH)
+				row:SetWidth(width)
 				row.icon:SetIcon(spell.icon)
+				row.icon.spellId, row.icon.preview = spell.entry.linkId, self.preview
+				row.icon:EnableMouse(not self.preview)
 				row.label:ClearAllPoints()
 				row.label:SetPoint("TOPLEFT", ICON + 6, -2)
-				row.label:SetText(spell.label)
-				-- the names flow after the spell name and wrap inside the row
-				local x = ICON + 6 + math.ceil(row.label:GetStringWidth()) + 6
+				row.label:SetText(names and spell.label or "")
+				row.label:SetShown(names)
+				-- the names flow after the spell name (or the icon) and wrap inside the row
+				local x = ICON + 6 + (names and (math.ceil(row.label:GetStringWidth()) + 6) or 0)
 				local line = 0
 				for _, owner in ipairs(shown) do
 					local chip = self.chips:Acquire()
@@ -94,7 +104,7 @@ local function Create(parent, preview)
 					local text = owner.dead and (ns.DisplayName(owner.name) .. " " .. L["(dead)"]) or ns.DisplayName(owner.name)
 					chip.text:SetText(text)
 					local w = math.ceil(chip.text:GetStringWidth()) + 4
-					if x + w > WIDTH and x > ICON + 6 then
+					if x + w > width and x > ICON + 6 then
 						line = line + 1
 						x = ICON + 6
 					end
@@ -138,10 +148,13 @@ local function Create(parent, preview)
 					row.owner, row.preview = item.owner, self.preview
 					row:EnableMouse(not self.preview)
 					row:SetPoint("TOPLEFT", 0, y)
+					row:SetWidth(width)
 					row.icon:SetIcon(item.spell.icon)
 					row.name:SetText(ns.DisplayName(item.owner.name))
 					row.name:SetTextColor(ns.ClassColor(item.owner.class))
+					row.name:SetWidth(names and 78 or width - 18 - 92)
 					row.spell:SetText(item.spell.label)
+					row.spell:SetShown(names)
 					local done = item.owner.dur > 0 and (1 - item.owner.left / item.owner.dur) or 0
 					row.bar:SetWidth(math.max(1, 50 * math.min(1, math.max(0, done))))
 					row.time:SetText(ns.FormatTime(item.owner.left))
@@ -154,8 +167,8 @@ local function Create(parent, preview)
 			self.soonHead:Hide()
 		end
 		local height = -y
-		f:SetSize(WIDTH, height)
-		return WIDTH, height
+		f:SetSize(width, height)
+		return width, height
 	end
 
 	return obj

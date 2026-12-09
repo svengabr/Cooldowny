@@ -151,6 +151,12 @@ for _, id in ipairs(ns.LAYOUTS) do
 	RunTimers()
 	ns.Board.Render()
 end
+ns.db.spellNames = true -- the optional spell names, in every layout
+for _, id in ipairs(ns.LAYOUTS) do
+	ns.db.layout = id
+	ns.Board.Render()
+end
+ns.db.spellNames = false
 ns.Comm.Request("innerv", "Thornbark")
 SlashCmdList.COOLDOWNY("demo")
 assert(not ns.Demo.on, "demo off")
