@@ -41,6 +41,29 @@ def option(argv, name, default):
     return default
 
 
+def window_box(img):
+    """Like content_box, but only rows and columns with plenty of content count: a mouse pointer or a stray
+    speck next to the window does not widen the box."""
+    rgb = img.convert("RGB")
+    w, h = rgb.size
+    px = rgb.load()
+    cols, rows = [0] * w, [0] * h
+    for y in range(0, h, 2):
+        br, bg, bb = px[2, y]
+        for x in range(0, w, 2):
+            r, g, b = px[x, y]
+            if abs(r - br) + abs(g - bg) + abs(b - bb) > 14:
+                cols[x] += 1
+                rows[y] += 1
+    need = 40  # sampled pixels: a pointer is about 10 high and wide at every second pixel
+    xs = [x for x in range(w) if cols[x] >= need]
+    ys = [y for y in range(h) if rows[y] >= need]
+    if not xs or not ys:
+        return None
+    m = 24
+    return (max(0, xs[0] - m), max(0, ys[0] - m), min(w, xs[-1] + m), min(h, ys[-1] + m))
+
+
 def union(a, b):
     if a is None:
         return b
@@ -58,7 +81,7 @@ def from_video(video, out, width, fps, start, length):
             subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(t), "-i", str(video),
                             "-frames:v", "1", str(frame)], check=True)
             with Image.open(frame) as img:
-                box = union(box, content_box(img))
+                box = union(box, window_box(img))
     if not box:
         sys.exit("found no Cooldowny window in the video")
     x, y, w, h = box[0], box[1], box[2] - box[0], box[3] - box[1]
@@ -99,7 +122,7 @@ def record(seconds, countdown):
     ctypes.windll.user32.SetProcessDPIAware()
     w, h = ctypes.windll.user32.GetSystemMetrics(0), ctypes.windll.user32.GetSystemMetrics(1)
     print(f"recording {seconds} s ...", flush=True)
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "gdigrab", "-framerate", "30", "-t", str(seconds),
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "gdigrab", "-framerate", "30", "-draw_mouse", "0", "-t", str(seconds),
                     "-offset_x", "0", "-offset_y", "0", "-video_size", f"{w}x{h}", "-i", "desktop", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "18", str(video)], check=True)
     return video
 
@@ -112,7 +135,7 @@ def main(argv):
     shots = "--shots" in argv
     if shots:
         argv.remove("--shots")
-    width = option(argv, "--width", 480)
+    width = option(argv, "--width", 560)
     fps = option(argv, "--fps", 15)
     last = option(argv, "--last", 36)
     ms = option(argv, "--ms", 500)
