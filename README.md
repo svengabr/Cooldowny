@@ -3,6 +3,8 @@
 A lightweight raid cooldown tracker for WoW: Forever. Everyone in the raid installs it. The raid leader
 sees which raid cooldowns are ready, requests one with a click, and sees who has not installed it yet.
 
+![Cooldowny: the Bars layout in the demo](media/cooldowny.gif)
+
 ## What it does
 
 - Every client reports only its own cooldowns to the group. Nothing is guessed from casts and nobody is

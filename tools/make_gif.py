@@ -3,7 +3,7 @@
 Takes the last N screenshots, cuts them all to one box around Cooldowny (the union of what each picture
 shows, so the window does not jump), scales them down and writes a looping GIF with one shared palette.
 
-    python tools/make_gif.py [--last 36] [--width 480] [--ms 550] [screenshots folder] [out file]
+    python tools/make_gif.py [--last 36] [--width 480] [--ms 500] [screenshots folder] [out file]
 """
 import sys
 from pathlib import Path
@@ -27,7 +27,7 @@ def main(argv):
     argv = list(argv)
     last = option(argv, "--last", 36)
     width = option(argv, "--width", 480)
-    ms = option(argv, "--ms", 550)  # /cd gif takes a picture every 0.55 seconds
+    ms = option(argv, "--ms", 500)  # /cd gif takes a picture every 1.05 seconds: plays about twice as fast
     src = Path(argv[0]) if len(argv) > 0 else DEFAULT_IN
     out = Path(argv[1]) if len(argv) > 1 else DEFAULT_OUT
 

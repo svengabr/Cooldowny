@@ -75,8 +75,9 @@ end
 local abort -- set while running: ends the run early and cleans up
 
 local GIF_FRAMES = 36 -- pictures for /cd gif
-local GIF_WAIT = 0.5 -- seconds between them (plus AFTER)
-local GIF_CAST = 5 -- every this many pictures someone in the demo casts
+local GIF_WAIT = 0.65 -- seconds between them (plus AFTER): over one second in all, because the game names
+                      -- screenshots by the second and a second picture in the same second replaces the first
+local GIF_CAST = 3 -- every this many pictures someone in the demo casts
 
 -- mode "gif": a series of pictures of the Bars layout for an animated GIF (tools/make_gif.py);
 -- otherwise one picture of each layout, the alert and the options
