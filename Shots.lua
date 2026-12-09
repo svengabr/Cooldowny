@@ -12,6 +12,10 @@ local Shots = {}
 ns.Shots = Shots
 
 local WAIT = 2 -- seconds per step: lets the window settle and the demo timers move
+local AFTER = 0.4 -- seconds between a picture and the next step: Screenshot() captures the end of the frame,
+                  -- so changing the screen in the same frame would land in the picture
+Shots.ZOOM = 1.6 -- the cooldown window is drawn this much larger while the pictures are taken
+Shots.staged = false
 local running = false
 local stage
 local moved = {} -- [frame] = its parent before the stage
@@ -47,6 +51,8 @@ local function EnterStage()
 	if not stage then MakeStage() end
 	stage:SetScale(UIParent:GetScale())
 	stage:Show()
+	Shots.staged = true
+	ns.Board.ApplyPosition()
 	for _, f in ipairs(Frames()) do
 		if f and f:GetParent() == UIParent then
 			moved[f] = UIParent
@@ -59,6 +65,9 @@ end
 local function LeaveStage()
 	for f, parent in pairs(moved) do f:SetParent(parent) end
 	moved = {}
+	Shots.staged = false
+	if CooldownyFrame then CooldownyFrame:SetAlpha(1) end
+	ns.Board.ApplyPosition()
 	if stage then stage:Hide() end
 	if not UIParent:IsShown() then UIParent:Show() end
 end
@@ -82,6 +91,7 @@ function Shots.Run()
 	local steps = {}
 	for _, id in ipairs(ns.LAYOUTS) do
 		steps[#steps + 1] = function()
+			if CooldownyFrame then CooldownyFrame:SetAlpha(1) end
 			db.layout = id
 			ns.Fire("CDY_CHANGED")
 		end
@@ -95,6 +105,8 @@ function Shots.Run()
 	for _, tab in ipairs({ "layout", "general", "spells" }) do
 		steps[#steps + 1] = function()
 			ns.Alert.HideAll()
+			-- the options alone: the cooldown window would sit half behind them
+			if CooldownyFrame then CooldownyFrame:SetAlpha(0) end
 			ns.ShowOptions(true, tab)
 		end
 	end
@@ -113,12 +125,9 @@ function Shots.Run()
 	end
 	abort = function(reason) Finish(reason) end
 
-	local function Next()
+	local Next
+	local function Advance()
 		if not running or not abort then return end
-		if index > 0 then
-			Snap()
-			taken = taken + 1
-		end
 		index = index + 1
 		local step = steps[index]
 		if not step then
@@ -132,8 +141,17 @@ function Shots.Run()
 		end
 		C_Timer.After(WAIT, Next)
 	end
+	-- take the picture of the step on screen, then change the screen a moment later
+	Next = function()
+		if not running or not abort then return end
+		if index > 0 then
+			Snap()
+			taken = taken + 1
+		end
+		C_Timer.After(AFTER, Advance)
+	end
 
-	ns.Print(L["Taking screenshots, about %d seconds. The interface comes back by itself."]:format((#steps + 1) * WAIT))
+	ns.Print(L["Taking screenshots, about %d seconds. The interface comes back by itself."]:format((#steps + 1) * (WAIT + AFTER)))
 	ns.ShowOptions(false)
 	ns.SetDemo(true)
 	local ok, err = pcall(EnterStage)

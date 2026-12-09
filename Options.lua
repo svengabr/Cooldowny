@@ -338,7 +338,7 @@ local function RefreshSpells(page)
 		row.entry = entry
 		row:ClearAllPoints()
 		row:SetPoint("TOPLEFT", g.x, -30 - n * 22)
-		row.icon:SetTexture(entry.icon)
+		row.icon:SetTexture(ns.EntryIcon(entry))
 		row.label:SetText(entry.label)
 		row:SetChecked(ns.IsEnabled(entry.key))
 		row:Show()

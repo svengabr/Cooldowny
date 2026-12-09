@@ -19,6 +19,7 @@ local function Create(parent, preview)
 	obj.readyHead = W.Header(f, L["Ready now"], WIDTH)
 	obj.readyHead:SetPoint("TOPLEFT", 0, 0)
 	obj.soonHead = W.Header(f, L["Coming up"], WIDTH)
+	obj.interruptHead = W.Header(f, L["Interrupts"], WIDTH)
 	obj.none = W.Text(f, "GameFontDisableSmall", L["Nothing ready right now."])
 
 	obj.rows = W.Pool(function()
@@ -76,8 +77,9 @@ local function Create(parent, preview)
 		local width = names and WIDE or NARROW
 		self.readyHead:SetLineWidth(width)
 		self.soonHead:SetLineWidth(width)
+		self.interruptHead:SetLineWidth(width)
 		local y = -18
-		local anyRow = false
+		local anyRow, interruptHead = false, false
 		for _, spell in ipairs(model.spells) do
 			-- every spell keeps its row, so the window does not jump when cooldowns come and go: with nobody
 			-- ready the row turns grey and names the player who gets it back first, with the time
@@ -97,6 +99,13 @@ local function Create(parent, preview)
 				if first then shown = { first } end
 			end
 			if #shown > 0 then
+				if spell.interrupt and not interruptHead then -- the interrupts get a heading of their own
+					interruptHead = true
+					y = y - 4
+					self.interruptHead:ClearAllPoints()
+					self.interruptHead:SetPoint("TOPLEFT", 0, y)
+					y = y - 18
+				end
 				local row = self.rows:Acquire()
 				row:SetPoint("TOPLEFT", 0, y)
 				row:SetWidth(width)
@@ -142,6 +151,7 @@ local function Create(parent, preview)
 				anyRow = true
 			end
 		end
+		self.interruptHead:SetShown(interruptHead)
 		self.none:ClearAllPoints()
 		if anyRow then
 			self.none:Hide()
@@ -156,7 +166,8 @@ local function Create(parent, preview)
 			local waiting = {}
 			for _, spell in ipairs(model.spells) do
 				for _, owner in ipairs(spell.owners) do
-					if owner.left > 0 and not owner.dead then waiting[#waiting + 1] = { owner = owner, spell = spell } end
+					-- interrupts come back every few seconds: they would crowd the list
+					if owner.left > 0 and not owner.dead and not spell.interrupt then waiting[#waiting + 1] = { owner = owner, spell = spell } end
 				end
 			end
 			table.sort(waiting, function(a, b) return a.owner.left < b.owner.left end)

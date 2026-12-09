@@ -16,6 +16,7 @@ local function Create(parent, preview)
 	local f = CreateFrame("Frame", nil, parent)
 	obj.frame = f
 
+	obj.interruptHead = W.Header(f, L["Interrupts"], 100)
 	obj.icons = W.Pool(function()
 		local b = CreateFrame("Button", nil, f, "BackdropTemplate")
 		b:SetBackdrop(W.FLAT)
@@ -81,14 +82,25 @@ local function Create(parent, preview)
 		local selected
 		if self.preview and not self.selected then self.selected = "innerv" end
 		local count = #model.spells
-		for i, spell in ipairs(model.spells) do
+		local slot, extra, interruptHead = 0, 0, false -- extra: room taken by the interrupts heading
+		for _, spell in ipairs(model.spells) do
+			if spell.interrupt and not interruptHead then
+				-- the interrupts start a new line of icons, under a heading of their own
+				interruptHead = true
+				if slot % perRow ~= 0 then slot = slot + perRow - slot % perRow end
+				local top = -(slot / perRow) * (size + GAP) - extra
+				self.interruptHead:ClearAllPoints()
+				self.interruptHead:SetPoint("TOPLEFT", 0, top - 2)
+				extra = extra + 18
+			end
 			local b = self.icons:Acquire()
 			b.spell, b.preview = spell, self.preview
 			b:EnableMouse(not self.preview)
 			b:SetSize(size, size)
-			local col, line = (i - 1) % perRow, math.floor((i - 1) / perRow)
+			local col, line = slot % perRow, math.floor(slot / perRow)
+			slot = slot + 1
 			b:ClearAllPoints()
-			b:SetPoint("TOPLEFT", col * (size + GAP), -line * (size + GAP))
+			b:SetPoint("TOPLEFT", col * (size + GAP), -line * (size + GAP) - extra)
 			b.tex:ClearAllPoints()
 			b.tex:SetPoint("TOPLEFT", 1, -1)
 			b.tex:SetPoint("BOTTOMRIGHT", -1, 1)
@@ -120,9 +132,11 @@ local function Create(parent, preview)
 			end
 		end
 		local cols = math.min(perRow, math.max(1, count))
-		local lines = math.max(1, math.ceil(count / perRow))
+		local lines = math.max(1, math.ceil(slot / perRow))
 		local width = cols * (size + GAP) - GAP
-		local height = lines * (size + GAP) - GAP
+		local height = lines * (size + GAP) - GAP + extra
+		self.interruptHead:SetShown(interruptHead)
+		self.interruptHead:SetLineWidth(width)
 		if count == 0 then width, height = FLYOUT_MIN, 0 end
 
 		if selected then

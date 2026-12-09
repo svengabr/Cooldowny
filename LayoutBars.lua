@@ -178,33 +178,52 @@ local function Create(parent, preview)
 	local f = CreateFrame("Frame", nil, parent)
 	obj.frame = f
 	obj.rows = W.Pool(function() return MakeRow(f) end)
+	obj.interruptHead = W.Header(f, L["Interrupts"], 100)
 
 	function obj:Render(model)
 		local db = ns.db
 		local width, height = db.barWidth or 150, db.barHeight or 16
 		self.rows:ReleaseAll()
-		local list = {}
+		-- two blocks: the cooldowns, then the interrupts under a heading of their own
+		local main, interrupts = {}, {}
 		for _, spell in ipairs(model.spells) do
 			for _, owner in ipairs(spell.owners) do
 				if not (db.hideWaiting and not owner.ready and not owner.activeLeft) then
+					local list = spell.interrupt and interrupts or main
 					list[#list + 1] = { spell = spell, owner = owner }
 				end
 			end
 		end
-		local cols = (db.barTwoCols and #list > 1) and 2 or 1
-		local perCol = math.ceil(#list / cols)
-		for i, item in ipairs(list) do
-			local row = self.rows:Acquire()
-			SizeRow(row, width, height)
-			Paint(row, item.spell, item.owner, self.preview)
-			local col = math.floor((i - 1) / math.max(perCol, 1))
-			local line = (i - 1) - col * perCol
-			row:ClearAllPoints()
-			row:SetPoint("TOPLEFT", f, "TOPLEFT", col * (width + COL_GAP), -line * (height + GAP))
+		local twoCols = db.barTwoCols and (#main + #interrupts) > 1
+		local w = twoCols and (2 * width + COL_GAP) or width
+		local y = 0
+		local function Block(list)
+			local cols = (twoCols and #list > 1) and 2 or 1
+			local perCol = math.ceil(#list / cols)
+			for i, item in ipairs(list) do
+				local row = self.rows:Acquire()
+				SizeRow(row, width, height)
+				Paint(row, item.spell, item.owner, self.preview)
+				local col = math.floor((i - 1) / math.max(perCol, 1))
+				local line = (i - 1) - col * perCol
+				row:ClearAllPoints()
+				row:SetPoint("TOPLEFT", f, "TOPLEFT", col * (width + COL_GAP), y - line * (height + GAP))
+			end
+			y = y - perCol * (height + GAP)
 		end
-		local w = cols * width + (cols - 1) * COL_GAP
-		local h = math.max(1, perCol * (height + GAP) - GAP)
-		if #list == 0 then w, h = width, 1 end
+		Block(main)
+		if #interrupts > 0 then
+			if #main > 0 then y = y - 4 end
+			self.interruptHead:ClearAllPoints()
+			self.interruptHead:SetPoint("TOPLEFT", 0, y)
+			self.interruptHead:SetLineWidth(w)
+			self.interruptHead:Show()
+			y = y - 16
+			Block(interrupts)
+		else
+			self.interruptHead:Hide()
+		end
+		local h = math.max(1, -y - GAP)
 		f:SetSize(w, h)
 		return w, h
 	end

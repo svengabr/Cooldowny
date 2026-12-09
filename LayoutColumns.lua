@@ -31,6 +31,7 @@ local function Create(parent, preview)
 		h.line:SetPoint("TOPLEFT", h.icon, "BOTTOMLEFT", 0, -2)
 		return h
 	end)
+	obj.interruptHead = W.Header(f, L["Interrupts"], 100)
 	obj.rows = W.Pool(function()
 		local b = W.NameButton(f)
 		b:SetHeight(ROW)
@@ -48,10 +49,23 @@ local function Create(parent, preview)
 		self.heads:ReleaseAll()
 		self.rows:ReleaseAll()
 		local x, y, lineHeight, col, count = 0, 0, 0, 0, 0
+		local interruptHead = false
 		for _, spell in ipairs(model.spells) do
 			local owners = {}
 			for _, owner in ipairs(spell.owners) do
 				if not (db.hideWaiting and not owner.ready) then owners[#owners + 1] = owner end
+			end
+			if #owners > 0 and spell.interrupt and not interruptHead then
+				-- the interrupts start a new line of columns, under a heading of their own
+				interruptHead = true
+				if col > 0 then
+					col, x = 0, 0
+					y = y - lineHeight - GAP_Y
+					lineHeight = 0
+				end
+				self.interruptHead:ClearAllPoints()
+				self.interruptHead:SetPoint("TOPLEFT", 0, y)
+				y = y - 18
 			end
 			if #owners > 0 then
 				count = count + 1
@@ -94,6 +108,8 @@ local function Create(parent, preview)
 		local height = -y + lineHeight
 		if col == 0 and count > 0 then height = -y - GAP_Y end
 		height = math.max(height, 1)
+		self.interruptHead:SetShown(interruptHead)
+		self.interruptHead:SetLineWidth(width)
 		f:SetSize(width, height)
 		return width, height
 	end

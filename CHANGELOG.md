@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Interrupts get a block of their own under an "Interrupts" heading in every layout, and stay out of
+  Coming up.
+- `/cd shots`: the pictures match their step (they were one step late), the window is centred and drawn
+  larger, and the options are shown alone. `tools/crop_shots.py` cuts the pictures down for the gallery.
+- Spell icons the client did not have at login are asked for again.
 - `/cd` is the main command now; `/cdy` and `/cooldowny` keep working.
 - Interrupts, off until ticked: Kick, Counterspell, Earth Shock, Pummel, Shield Bash, Feral Charge, Silence,
   Hammer of Justice. For bosses whose casts the raid must stop.

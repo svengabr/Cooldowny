@@ -169,6 +169,14 @@ for _, id in ipairs(ns.LAYOUTS) do
 	RunTimers()
 	ns.Board.Render()
 end
+ns.db.spells.kick, ns.db.spells.cspell = true, true -- interrupts, as their own block, in every layout
+for _, id in ipairs(ns.LAYOUTS) do
+	ns.db.layout = id
+	ns.Board.Render()
+end
+local m = ns.Model.Live()
+assert(m.spells[#m.spells].interrupt, "interrupts come last")
+ns.db.spells.kick, ns.db.spells.cspell = nil, nil
 ns.db.spellNames = true -- the optional spell names, in every layout
 for _, id in ipairs(ns.LAYOUTS) do
 	ns.db.layout = id
@@ -185,7 +193,7 @@ local shots = 0
 _G.Screenshot = function() shots = shots + 1 end
 SlashCmdList.COOLDOWNY("shots")
 assert(not UIParent:IsShown() and CooldownyFrame:GetParent() ~= UIParent, "shots run on the neutral stage")
-for _ = 1, 12 do now = now + 3 RunTimers() end
+for _ = 1, 30 do now = now + 3 RunTimers() end
 assert(UIParent:IsShown() and CooldownyFrame:GetParent() == UIParent, "interface back after shots")
 assert(shots == #ns.LAYOUTS + 4, "screenshots taken: " .. shots)
 assert(not ns.Demo.on and ns.db.layout == layoutBefore, "state restored after shots")

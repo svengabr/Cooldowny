@@ -245,7 +245,9 @@ function ns.BuildIndex()
 		local labelId = def.label or entry.ids[1]
 		if labelId then
 			entry.label = ns.SpellName(labelId) or def.name
-			entry.icon = ns.SpellTexture(labelId) or ("Interface\\Icons\\" .. def.icon)
+			local texture = ns.SpellTexture(labelId)
+			entry.icon = texture or ("Interface\\Icons\\" .. def.icon)
+			entry.iconFromClient = texture ~= nil
 			entry.linkId = labelId
 			entries[#entries + 1] = entry
 			byKey[def.key] = entry
@@ -262,6 +264,16 @@ function ns.BuildIndex()
 		end
 	end
 	ns.entries, ns.byKey, ns.keyOfSpell = entries, byKey, keyOf
+end
+
+-- The icon of an entry. The client may not have a spell's data at login (then the fallback file name stands
+-- in); asked again until it answers.
+function ns.EntryIcon(entry)
+	if not entry.iconFromClient and entry.linkId then
+		local texture = ns.SpellTexture(entry.linkId)
+		if texture then entry.icon, entry.iconFromClient = texture, true end
+	end
+	return entry.icon
 end
 
 -- The entry of a key another client sent; custom keys of other players get an entry on the fly

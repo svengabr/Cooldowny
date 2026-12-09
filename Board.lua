@@ -27,10 +27,17 @@ end
 local function ApplyPosition()
 	if not frame then return end
 	local scale = (ns.db.scale or 100) / 100
-	frame:SetScale(scale)
 	frame:ClearAllPoints()
+	if ns.Shots and ns.Shots.staged then
+		-- /cd shots: in the middle of the screen and larger, so the gallery pictures show it well
+		frame:SetScale(scale * ns.Shots.ZOOM)
+		frame:SetPoint("CENTER", UIParent, "CENTER", 0, 0)
+		return
+	end
+	frame:SetScale(scale)
 	frame:SetPoint("TOPLEFT", UIParent, "CENTER", ns.db.x / scale, ns.db.y / scale)
 end
+Board.ApplyPosition = ApplyPosition
 
 local function MissingNames(missing)
 	local names = {}

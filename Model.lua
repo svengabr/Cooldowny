@@ -21,7 +21,7 @@ local function Build(players, classes, units, now, have, total, missing, demo, o
 		if byKey[key] then return byKey[key] end
 		local entry = ns.Entry(key)
 		if not entry or not ns.IsEnabled(key) then return nil end
-		local spell = { key = key, entry = entry, label = entry.label, icon = entry.icon, owners = {}, ready = 0 }
+		local spell = { key = key, entry = entry, label = entry.label, icon = ns.EntryIcon(entry), owners = {}, ready = 0 }
 		byKey[key] = spell
 		return spell
 	end
@@ -58,6 +58,15 @@ local function Build(players, classes, units, now, have, total, missing, demo, o
 		if spell.entry.foreign and #spell.owners > 0 then spells[#spells + 1] = spell end
 	end
 	for _, spell in ipairs(spells) do table.sort(spell.owners, SortOwners) end
+	-- interrupts come last, as a block of their own: the layouts put a heading over them
+	local main, interrupts = {}, {}
+	for _, spell in ipairs(spells) do
+		spell.interrupt = spell.entry.group == "interrupt"
+		local list = spell.interrupt and interrupts or main
+		list[#list + 1] = spell
+	end
+	for _, spell in ipairs(interrupts) do main[#main + 1] = spell end
+	spells = main
 	return { spells = spells, have = have, total = total, missing = missing, demo = demo, now = now }
 end
 
