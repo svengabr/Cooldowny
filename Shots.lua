@@ -74,7 +74,14 @@ end
 
 local abort -- set while running: ends the run early and cleans up
 
-function Shots.Run()
+local GIF_FRAMES = 36 -- pictures for /cd gif
+local GIF_WAIT = 0.5 -- seconds between them (plus AFTER)
+local GIF_CAST = 5 -- every this many pictures someone in the demo casts
+
+-- mode "gif": a series of pictures of the Bars layout for an animated GIF (tools/make_gif.py);
+-- otherwise one picture of each layout, the alert and the options
+function Shots.Run(mode)
+	local gif = mode == "gif"
 	if running then
 		ns.Print(L["Screenshots are already being taken."])
 		return
@@ -89,21 +96,33 @@ function Shots.Run()
 
 	-- each step sets up one picture; the picture is taken WAIT seconds later
 	local steps = {}
-	for _, id in ipairs(ns.LAYOUTS) do
+	local wait = gif and GIF_WAIT or WAIT
+	if gif then
+		for i = 1, GIF_FRAMES do
+			steps[#steps + 1] = function()
+				if i == 1 then
+					db.layout = "bars"
+					ns.Fire("CDY_CHANGED")
+				end
+				if i % GIF_CAST == 1 then ns.Demo.Cast() end
+			end
+		end
+	end
+	for _, id in ipairs(gif and {} or ns.LAYOUTS) do
 		steps[#steps + 1] = function()
 			if CooldownyFrame then CooldownyFrame:SetAlpha(1) end
 			db.layout = id
 			ns.Fire("CDY_CHANGED")
 		end
 	end
-	steps[#steps + 1] = function() -- the request alert as the owner sees it, over the default layout
+	if not gif then steps[#steps + 1] = function() -- the request alert as the owner sees it, over the default layout
 		Shots.offsetY = -160 -- the window moves down, out from under the alert at the top
 		db.layout = before.layout
 		ns.Fire("CDY_CHANGED")
 		local entry = ns.Entry("innerv") or ns.entries[1]
 		if entry then ns.Alert.Show(entry, "Thornbark", "Rainsong", false) end
-	end
-	for _, tab in ipairs({ "layout", "general", "spells" }) do
+	end end
+	for _, tab in ipairs(gif and {} or { "layout", "general", "spells" }) do
 		steps[#steps + 1] = function()
 			ns.Alert.HideAll()
 			Shots.offsetY = nil
@@ -141,7 +160,7 @@ function Shots.Run()
 			Finish(L["Screenshots stopped: %s"]:format(tostring(err)))
 			return
 		end
-		C_Timer.After(WAIT, Next)
+		C_Timer.After(wait, Next)
 	end
 	-- take the picture of the step on screen, then change the screen a moment later
 	Next = function()
@@ -153,7 +172,7 @@ function Shots.Run()
 		C_Timer.After(AFTER, Advance)
 	end
 
-	ns.Print(L["Taking screenshots, about %d seconds. The interface comes back by itself."]:format((#steps + 1) * (WAIT + AFTER)))
+	ns.Print(L["Taking screenshots, about %d seconds. The interface comes back by itself."]:format(math.ceil((#steps + 1) * (wait + AFTER))))
 	ns.ShowOptions(false)
 	ns.SetDemo(true)
 	local ok, err = pcall(EnterStage)

@@ -100,6 +100,7 @@ T.deDE = {
 	["Not in combat, please."] = "Bitte nicht im Kampf.",
 	["Taking screenshots, about %d seconds. The interface comes back by itself."] = "Mache Screenshots, etwa %d Sekunden. Die Oberfläche kommt danach von selbst zurück.",
 	["Screenshots stopped: %s"] = "Screenshots abgebrochen: %s",
+	["take a series of screenshots of the Bars layout for an animated GIF"] = "Bildserie vom Balken-Layout für ein animiertes GIF aufnehmen",
 	["Screenshots stopped: combat started."] = "Screenshots abgebrochen: Kampf hat begonnen.",
 	["Done: %d screenshots in the Screenshots folder of the game."] = "Fertig: %d Screenshots im Screenshots-Ordner des Spiels.",
 	["Show spell names"] = "Zaubernamen anzeigen",

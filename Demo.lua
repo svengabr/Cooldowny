@@ -95,6 +95,8 @@ local function Cast()
 	ns.Fire("CDY_DATA")
 end
 
+Demo.Cast = Cast -- /cd gif casts more often, so the short clip shows bars draining and filling
+
 function ns.SetDemo(on)
 	if on == Demo.on then return end
 	Demo.on = on

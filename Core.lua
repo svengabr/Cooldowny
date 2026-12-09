@@ -402,6 +402,7 @@ local function Help()
 	print("  /cd reset - " .. L["reset the position"])
 	print("  /cd missing - " .. L["list group members without Cooldowny"])
 	print("  /cd shots - " .. L["take screenshots of the demo for the addon page"])
+	print("  /cd gif - " .. L["take a series of screenshots of the Bars layout for an animated GIF"])
 end
 
 SLASH_COOLDOWNY1 = "/cd"
@@ -430,6 +431,8 @@ SlashCmdList.COOLDOWNY = function(msg)
 		ns.Print(L["Position reset."])
 	elseif cmd == "shots" or cmd == "screenshots" then
 		ns.Shots.Run()
+	elseif cmd == "gif" then
+		ns.Shots.Run("gif")
 	elseif cmd == "missing" then
 		local missing = ns.Comm.Missing()
 		if #missing == 0 then
