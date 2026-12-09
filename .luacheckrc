@@ -4,7 +4,7 @@ max_line_length = false
 unused_args = false
 exclude_files = { ".luacheckrc", "drafts/**", ".impeccable/**", "tests/**" }
 
-globals = { "Cooldowny", "CooldownyDB", "SlashCmdList", "SLASH_COOLDOWNY1", "SLASH_COOLDOWNY2" }
+globals = { "Cooldowny", "CooldownyDB", "SlashCmdList", "SLASH_COOLDOWNY1", "SLASH_COOLDOWNY2", "SLASH_COOLDOWNY3" }
 
 read_globals = {
 	"Ambiguate",
