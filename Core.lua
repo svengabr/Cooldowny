@@ -402,7 +402,7 @@ local function Help()
 	print("  /cd reset - " .. L["reset the position"])
 	print("  /cd missing - " .. L["list group members without Cooldowny"])
 	print("  /cd shots - " .. L["take screenshots of the demo for the addon page"])
-	print("  /cd gif - " .. L["take a series of screenshots of the Bars layout for an animated GIF"])
+	print("  /cd gif - " .. L["show the demo for a screen recording (animated GIF)"])
 end
 
 SLASH_COOLDOWNY1 = "/cd"

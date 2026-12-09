@@ -74,12 +74,12 @@ end
 
 local abort -- set while running: ends the run early and cleans up
 
-local GIF_FRAMES = 36 -- pictures for /cd gif
-local GIF_WAIT = 0.65 -- seconds between them (plus AFTER): over one second in all, because the game names
-                      -- screenshots by the second and a second picture in the same second replaces the first
-local GIF_CAST = 3 -- every this many pictures someone in the demo casts
+local GIF_STEPS = 40 -- /cd gif: the stage stays this many steps for a screen recording, no screenshots
+local GIF_WAIT = 0.75 -- seconds per step (plus AFTER): about 30 seconds in all
+local GIF_CAST = 4 -- every this many steps someone in the demo casts
 
--- mode "gif": a series of pictures of the Bars layout for an animated GIF (tools/make_gif.py);
+-- mode "gif": the Bars layout on the stage for about 30 seconds, for a screen recording that
+-- tools/make_gif.py turns into an animated GIF (screenshots come at most one a second: too choppy);
 -- otherwise one picture of each layout, the alert and the options
 function Shots.Run(mode)
 	local gif = mode == "gif"
@@ -99,7 +99,7 @@ function Shots.Run(mode)
 	local steps = {}
 	local wait = gif and GIF_WAIT or WAIT
 	if gif then
-		for i = 1, GIF_FRAMES do
+		for i = 1, GIF_STEPS do
 			steps[#steps + 1] = function()
 				if i == 1 then
 					db.layout = "bars"
@@ -153,7 +153,8 @@ function Shots.Run(mode)
 		index = index + 1
 		local step = steps[index]
 		if not step then
-			Finish(L["Done: %d screenshots in the Screenshots folder of the game."]:format(taken))
+			Finish(gif and L["The demo for the recording is over."]
+				or L["Done: %d screenshots in the Screenshots folder of the game."]:format(taken))
 			return
 		end
 		local ok, err = pcall(step)
@@ -166,14 +167,19 @@ function Shots.Run(mode)
 	-- take the picture of the step on screen, then change the screen a moment later
 	Next = function()
 		if not running or not abort then return end
-		if index > 0 then
+		if index > 0 and not gif then
 			Snap()
 			taken = taken + 1
 		end
 		C_Timer.After(AFTER, Advance)
 	end
 
-	ns.Print(L["Taking screenshots, about %d seconds. The interface comes back by itself."]:format(math.ceil((#steps + 1) * (wait + AFTER))))
+	local seconds = math.ceil((#steps + 1) * (wait + AFTER))
+	if gif then
+		ns.Print(L["Showing the demo for about %d seconds for a screen recording (tools/make_gif.py --record)."]:format(seconds))
+	else
+		ns.Print(L["Taking screenshots, about %d seconds. The interface comes back by itself."]:format(seconds))
+	end
 	ns.ShowOptions(false)
 	ns.SetDemo(true)
 	local ok, err = pcall(EnterStage)

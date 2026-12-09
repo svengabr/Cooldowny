@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- `/cd gif` takes a series of pictures of the Bars layout; `tools/make_gif.py` turns them into an animated GIF.
+- `/cd gif` shows the Bars layout on the neutral stage for half a minute; `tools/make_gif.py --record` films
+  it with ffmpeg and makes a smooth animated GIF.
 - Interrupts get a block of their own under an "Interrupts" heading in every layout, and stay out of
   Coming up.
 - `/cd shots`: the pictures match their step (they were one step late), the window is centred and drawn

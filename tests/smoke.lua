@@ -200,7 +200,7 @@ assert(not ns.Demo.on and ns.db.layout == layoutBefore, "state restored after sh
 shots = 0
 SlashCmdList.COOLDOWNY("gif")
 for _ = 1, 100 do now = now + 1 RunTimers() end
-assert(shots == 36, "gif frames taken: " .. shots)
+assert(shots == 0, "gif mode takes no screenshots: " .. shots)
 assert(UIParent:IsShown() and not ns.Demo.on and ns.db.layout == layoutBefore, "state restored after gif")
 
 -- a raid: messages from others
