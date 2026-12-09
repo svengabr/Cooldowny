@@ -230,8 +230,10 @@ assert(not ns.Comm.players.Rainsong.spells.rebirth, "snapshot by whisper ignored
 -- all returns of GetRaidRosterInfo arrive (class is the 6th)
 local roster = ns.Roster()
 assert(roster[1] and roster[1].class, "raid roster has classes")
--- other realms keep their realm in the key, drawn with a star
-assert(ns.ShortName("Foo-OtherRealm") == "Foo-OtherRealm" and ns.DisplayName("Foo-OtherRealm") == "Foo*", "realm names")
+-- keys drop the realm, so a sender "Name-Realm" meets the roster's "Name"; whispers keep the realm
+assert(ns.ShortName("Ran Fred-Some Realm") == "Ran Fred", "realm dropped from keys")
+Fire("CHAT_MSG_ADDON", "Cooldowny", "S1|0|tide:0:300,eshock:0:6", "RAID", "Rainsong-Otherrealm")
+assert(ns.Comm.players.Rainsong and ns.Comm.players.Rainsong.spells.eshock, "sender with realm matches the roster")
 -- Forever surnames: UnitName returns the surname as second value
 local oldUnitName = _G.UnitName
 _G.UnitName = function() return "Ran", "Fred" end

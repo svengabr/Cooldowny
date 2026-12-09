@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fix: in a raid, reports of players whose name came with a realm were dropped as if from strangers, so only
+  your own cooldowns showed. Player names are now matched without the realm.
 - `/cd gif` shows the Bars layout on the neutral stage for half a minute; `tools/make_gif.py --record` films
   it with ffmpeg and makes a smooth animated GIF.
 - Interrupts get a block of their own under an "Interrupts" heading in every layout, and stay out of

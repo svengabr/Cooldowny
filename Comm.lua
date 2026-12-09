@@ -21,6 +21,7 @@ local NUDGE_AGAIN = 300 -- seconds before the same player is asked again to inst
 local GRACE = 8 -- seconds a member may take to answer before he counts as missing
 
 Comm.players = {} -- [name] = { spells = { [key] = { readyAt, dur } }, dead, seen }
+local whisperTo = {} -- [name] = the sender's full name with the realm, as whispers need it
 
 -------------------------------------------------------------------------------
 -- Sending
@@ -310,6 +311,7 @@ ns.On("CHAT_MSG_ADDON", function(_, prefix, text, channel, sender)
 	if Plain(prefix) ~= PREFIX then return end
 	text, channel = Plain(text), Plain(channel)
 	local name = ns.ShortName(sender)
+	if name and type(Plain(sender)) == "string" then whisperTo[name] = Plain(sender) end -- with the realm
 	if type(text) ~= "string" or not name or name == ns.self then return end
 	-- only group members count: a stranger must not add owners, ring the alert or make the client broadcast
 	if not ns.InRoster(name) then return end
@@ -406,12 +408,13 @@ function Comm.Request(key, owner)
 		ns.Alert.Show(entry, ns.self, target)
 		return
 	end
-	Send("R1|" .. key .. "|" .. (target or ""), "WHISPER", owner)
+	local to = whisperTo[owner] or owner
+	Send("R1|" .. key .. "|" .. (target or ""), "WHISPER", to)
 	if ns.db.whisper then
 		local link = ns.SpellLink(entry.linkId) or entry.label
 		local text = target and L["[Cooldowny] Please use %s on %s."]:format(link, target)
 			or L["[Cooldowny] Please use %s now."]:format(link)
-		Whisper(text, owner)
+		Whisper(text, to)
 	end
 end
 

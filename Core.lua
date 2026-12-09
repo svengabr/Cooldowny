@@ -102,8 +102,9 @@ function ns.ClassColor(classFile)
 	return 0.8, 0.8, 0.8
 end
 
--- The name as the key of a player: without the realm for the own realm, "Name-Realm" for others, so whispers
--- reach the right player. nil for secret, empty or not yet loaded names.
+-- The key of a player: the name without the realm. The roster (GetUnitName) has no realm, while addon messages
+-- name the sender with it ("Name-Realm"), so both must drop it to meet; Comm keeps the full sender name
+-- for whispers. nil for secret, empty or not yet loaded names.
 function ns.ShortName(name)
 	name = Plain(name)
 	if type(name) ~= "string" or name == "" or name == UNKNOWNOBJECT then return nil end
@@ -111,7 +112,7 @@ function ns.ShortName(name)
 		local short = Plain(Try(Ambiguate, name, "none"))
 		if type(short) == "string" and short ~= "" then name = short end
 	end
-	return name
+	return (name:gsub("%-.*$", ""))
 end
 
 -- The full name of a unit. Forever characters have a surname: UnitName returns it as the second value (not the
