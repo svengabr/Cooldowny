@@ -38,7 +38,8 @@ local DEFAULTS = {
 	barWidth = 150, -- Bars
 	barHeight = 16, -- Bars
 	barTwoCols = false, -- Bars: split the list into two columns
-	x = 360, y = 120, -- window, from the screen centre
+	x = 220, y = 260, -- top-left corner of the window, from the screen centre
+	anchor = 2, -- 2: x/y are the top-left corner (1 was the centre)
 	spells = {}, -- [key] = true/false, overrides the default
 	custom = {}, -- list of { id = number }
 	learned = {}, -- [key] = seconds: durations the game reported for the player's own spells
@@ -439,6 +440,7 @@ end
 ns.On("ADDON_LOADED", function(_, name)
 	if name ~= ADDON then return end
 	if type(CooldownyDB) ~= "table" then CooldownyDB = {} end
+	local savedAnchor = CooldownyDB.anchor -- read before the defaults fill it in
 	MergeDefaults(CooldownyDB, DEFAULTS)
 	for index = #CooldownyDB.custom, 1, -1 do
 		local custom = CooldownyDB.custom[index]
@@ -447,6 +449,9 @@ ns.On("ADDON_LOADED", function(_, name)
 	local valid = false
 	for _, id in ipairs(ns.LAYOUTS) do if CooldownyDB.layout == id then valid = true end end
 	if not valid then CooldownyDB.layout = DEFAULTS.layout end
+	if savedAnchor ~= DEFAULTS.anchor then -- the saved centre means nothing as a corner: start over
+		CooldownyDB.x, CooldownyDB.y, CooldownyDB.anchor = DEFAULTS.x, DEFAULTS.y, DEFAULTS.anchor
+	end
 	-- numbers the sliders set, kept in their range so a broken file cannot divide by zero
 	local RANGES = { scale = { 60, 150 }, soonRows = { 0, 15 }, iconSize = { 24, 56 }, perRow = { 4, 16 },
 		colPerRow = { 3, 10 }, colWidth = { 70, 150 }, bgAlpha = { 0, 100 }, barWidth = { 100, 220 },

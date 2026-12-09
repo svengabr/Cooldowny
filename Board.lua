@@ -14,12 +14,14 @@ local REFRESH = 0.25
 local frame, layouts, current
 local footer
 
+-- The window hangs from its top-left corner (x, y from the screen centre), so it grows downwards and to the
+-- right when owners or the missing list come and go, instead of jumping around its middle.
 local function SavePosition()
-	local cx, cy = frame:GetCenter()
+	local left, top = frame:GetLeft(), frame:GetTop()
 	local ux, uy = UIParent:GetCenter()
-	if not cx or not ux then return end
+	if not left or not ux then return end
 	local scale = frame:GetEffectiveScale() / UIParent:GetEffectiveScale()
-	ns.db.x, ns.db.y = math.floor(cx * scale - ux + 0.5), math.floor(cy * scale - uy + 0.5)
+	ns.db.x, ns.db.y = math.floor(left * scale - ux + 0.5), math.floor(top * scale - uy + 0.5)
 end
 
 local function ApplyPosition()
@@ -27,7 +29,7 @@ local function ApplyPosition()
 	local scale = (ns.db.scale or 100) / 100
 	frame:SetScale(scale)
 	frame:ClearAllPoints()
-	frame:SetPoint("CENTER", UIParent, "CENTER", ns.db.x / scale, ns.db.y / scale)
+	frame:SetPoint("TOPLEFT", UIParent, "CENTER", ns.db.x / scale, ns.db.y / scale)
 end
 
 local function MissingNames(missing)

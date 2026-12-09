@@ -51,4 +51,4 @@ Internal events: CDY_READY, CDY_CHANGED (options), CDY_DATA (cooldown data), CDY
 ## Release
 
 Like ForeverADF: tag `vX.Y.Z` after a CHANGELOG section; `.github/workflows/release.yml` packages it. The
-TOC still needs `## X-Curse-Project-ID:` once the CurseForge project exists, and the repo secret `CF_API_KEY`.
+CurseForge project 1863848 (`## X-Curse-Project-ID` in the TOC). The release workflow still needs the repo secret `CF_API_KEY`.

@@ -8,11 +8,14 @@ sees which raid cooldowns are ready, requests one with a click, and sees who has
 - Every client reports only its own cooldowns to the group. Nothing is guessed from casts and nobody is
   inspected, so what the window shows is what the owner's game says.
 - The window shows for the raid leader and assists (in a party: the leader). Everyone else can switch it on.
-- Three layouts, picked in the options on cards with a live preview:
+- Four layouts, picked in the options on cards with a live preview:
   - **Ready board**: what is ready now, grouped by spell, and below it what comes back next.
   - **Icon tray**: one icon per spell with the number of ready players. The smallest window.
   - **Spell columns**: every owner under their spell. Shows the most.
-- Click a ready player and he gets your request in the middle of his screen, with a sound and, if you want,
+  - **Bars**: one bar per player in class colour. A cast drains it while the effect runs, then it fills up
+    again in grey until the spell is back.
+- Background opacity, scale, and optional title line and spell names, so the window can be as small as you like.
+- Click a ready player and they get your request in the middle of his screen, with a sound and, if you want,
   a whisper with the spell link.
 - Under the cooldowns: who in the group runs Cooldowny and who does not. **Ask to install** whispers the
   missing players a short note.
