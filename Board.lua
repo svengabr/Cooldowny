@@ -9,7 +9,8 @@ ns.Board = Board
 
 local PAD = 8
 local HEAD = 20
-local REFRESH = 0.25
+local REFRESH = 0.25 -- seconds between countdown steps
+local REBUILD = 1 -- seconds after which a step rebuilds the model anyway (deaths, asked marks, missing list)
 
 local frame, layouts, current
 local footer
@@ -137,9 +138,10 @@ local function Layout()
 	return layouts[id]
 end
 
-function Board.Render()
-	if not frame or not frame:IsShown() then return end
-	local model = ns.Model.Live()
+local model -- the model last drawn; the countdown steps only advance its times
+local builtAt = 0
+
+local function Draw()
 	current = Layout()
 	local w, h = current:Render(model)
 	W.FinishPools()
@@ -151,7 +153,7 @@ function Board.Render()
 	frame.title:SetShown(header)
 	frame.count:SetShown(header)
 	frame.demo:SetShown(header and model.demo)
-	frame.count:SetText(L["%d/%d have it"]:format(model.have, model.total))
+	W.SetText(frame.count, L["%d/%d have it"]:format(model.have, model.total))
 	local head = header and HEAD or 0
 	frame.content:ClearAllPoints()
 	frame.content:SetPoint("TOPLEFT", PAD, -(PAD + head))
@@ -165,14 +167,14 @@ function Board.Render()
 		footer:SetWidth(width - PAD * 2)
 		footer.text:SetWidth(width - PAD * 2)
 		if #model.missing > 0 then
-			footer.text:SetText(("|cffff9a9a%s|r %s"):format(L["Without Cooldowny (%d):"]:format(#model.missing),
+			W.SetText(footer.text, ("|cffff9a9a%s|r %s"):format(L["Without CooldownY (%d):"]:format(#model.missing),
 				MissingNames(model.missing)))
 			footer.button:Show()
 			local fh = footer.text:GetStringHeight() + 4 + 20
 			footer:SetHeight(fh)
 			height = height + 8 + fh
 		else
-			footer.text:SetText("|cff7cfc7c" .. L["Everyone in the group runs Cooldowny."] .. "|r")
+			W.SetText(footer.text, "|cff7cfc7c" .. L["Everyone in the group runs CooldownY."] .. "|r")
 			footer.button:Hide()
 			local fh = footer.text:GetStringHeight()
 			footer:SetHeight(fh)
@@ -183,6 +185,13 @@ function Board.Render()
 		footer:Hide()
 	end
 	frame:SetSize(width, height)
+end
+
+-- Builds the model from the reports and draws it
+function Board.Render()
+	if not frame or not frame:IsShown() then return end
+	model, builtAt = ns.Model.Live(), GetTime()
+	Draw()
 end
 
 local wasShown = false
@@ -203,9 +212,15 @@ local function OnUpdate(_, dt)
 	elapsed = elapsed + dt
 	if elapsed < REFRESH then return end
 	elapsed = 0
-	if dirty or (frame and frame:IsShown()) then
+	if not (frame and frame:IsShown()) then return end
+	local now = GetTime()
+	if dirty or not model or now - builtAt >= REBUILD or now < builtAt then
 		dirty = false
 		Board.Render()
+	else
+		-- nothing new arrived: only the times move on
+		ns.Model.Advance(model, now)
+		Draw()
 	end
 end
 

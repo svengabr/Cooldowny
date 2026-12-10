@@ -102,10 +102,15 @@ local function Create(parent, preview)
 			slot = slot + 1
 			b:ClearAllPoints()
 			b:SetPoint("TOPLEFT", col * (size + GAP), -line * (size + GAP) - extra)
-			b.tex:ClearAllPoints()
-			b.tex:SetPoint("TOPLEFT", 1, -1)
-			b.tex:SetPoint("BOTTOMRIGHT", -1, 1)
-			b.tex:SetTexture(spell.icon)
+			if not b.texPlaced then -- the corners follow the button's size by themselves
+				b.texPlaced = true
+				b.tex:SetPoint("TOPLEFT", 1, -1)
+				b.tex:SetPoint("BOTTOMRIGHT", -1, 1)
+			end
+			if b.iconTex ~= spell.icon then
+				b.iconTex = spell.icon
+				b.tex:SetTexture(spell.icon)
+			end
 			local on = spell.key == self.selected
 			if on then selected = spell end
 			if on then
@@ -118,18 +123,18 @@ local function Create(parent, preview)
 			if spell.activeLeft and spell.ready == 0 then
 				b.tex:SetDesaturated(false)
 				b.tex:SetVertexColor(1, 1, 1)
-				b.count:SetText("")
-				b.time:SetText("|cff80ff80" .. math.ceil(spell.activeLeft) .. "|r")
+				W.SetText(b.count, "")
+				W.SetText(b.time, "|cff80ff80" .. math.ceil(spell.activeLeft) .. "|r")
 			elseif spell.ready > 0 then
 				b.tex:SetDesaturated(false)
 				b.tex:SetVertexColor(1, 1, 1)
-				b.count:SetText(spell.ready)
-				b.time:SetText("")
+				W.SetText(b.count, tostring(spell.ready))
+				W.SetText(b.time, "")
 			else
 				b.tex:SetDesaturated(true)
 				b.tex:SetVertexColor(0.55, 0.55, 0.55)
-				b.count:SetText("")
-				b.time:SetText(spell.nextLeft and ns.FormatTime(spell.nextLeft) or "")
+				W.SetText(b.count, "")
+				W.SetText(b.time, spell.nextLeft and ns.FormatTime(spell.nextLeft) or "")
 			end
 		end
 		local cols = math.min(perRow, math.max(1, count))
@@ -144,8 +149,8 @@ local function Create(parent, preview)
 			fly:ClearAllPoints()
 			fly:SetPoint("TOPLEFT", 0, -height - 6)
 			fly:SetWidth(flyWidth)
-			fly.title:SetText(selected.label)
-			fly.summary:SetText(L["%d of %d ready"]:format(selected.ready, #selected.owners))
+			W.SetText(fly.title, selected.label)
+			W.SetText(fly.summary, L["%d of %d ready"]:format(selected.ready, #selected.owners))
 			local y = -24
 			for _, owner in ipairs(selected.owners) do
 				local b = self.rows:Acquire()

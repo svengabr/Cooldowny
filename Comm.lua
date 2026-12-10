@@ -111,7 +111,20 @@ local function ReadCooldown(start, duration, now)
 	return Left(start, duration, now), duration
 end
 
+-- A spell with charges reports its recharge in GetSpellCharges, not in GetSpellCooldown (Blizzard's own
+-- cooldown broadcaster reads it the same way). Nil when the spell has no charges or one is recharging.
+local function ReadCharges(id, now)
+	local charges = C_Spell and C_Spell.GetSpellCharges and Try(C_Spell.GetSpellCharges, id)
+	if ns.IsSecret(charges) then return nil end
+	if type(charges) ~= "table" then return nil end
+	local current, max = Plain(charges.currentCharges), Plain(charges.maxCharges)
+	if type(current) ~= "number" or type(max) ~= "number" or current >= max then return nil end
+	return ReadCooldown(charges.cooldownStartTime, charges.cooldownDuration, now)
+end
+
 local function ReadSpell(id, now)
+	local left, dur = ReadCharges(id, now)
+	if left and left > 0 then return left, dur end
 	local info = C_Spell and C_Spell.GetSpellCooldown and Try(C_Spell.GetSpellCooldown, id)
 	if ns.IsSecret(info) then return nil end
 	if type(info) == "table" then

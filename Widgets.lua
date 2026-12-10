@@ -14,9 +14,21 @@ W.BACKDROP = {
 }
 W.FLAT = { bgFile = W.WHITE8, edgeFile = W.WHITE8, edgeSize = 1 }
 
+-- Sets a text only when it changed: the window redraws four times a second and most texts stay the same.
+-- A font string set this way must always be set this way, or the remembered text goes stale.
+function W.SetText(fs, text)
+	if fs.cdyText ~= text then
+		fs.cdyText = text
+		fs:SetText(text)
+	end
+end
+
 function W.Text(parent, font, text)
 	local fs = parent:CreateFontString(nil, "OVERLAY", font or "GameFontHighlightSmall")
-	if text then fs:SetText(text) end
+	if text then
+		fs:SetText(text)
+		fs.cdyText = text
+	end
 	return fs
 end
 
@@ -82,7 +94,12 @@ function W.Icon(parent, size)
 	frame.tex:SetPoint("TOPLEFT", 1, -1)
 	frame.tex:SetPoint("BOTTOMRIGHT", -1, 1)
 	frame.tex:SetTexCoord(0.07, 0.93, 0.07, 0.93)
-	frame.SetIcon = function(self, texture) self.tex:SetTexture(texture) end
+	frame.SetIcon = function(self, texture)
+		if self.texture ~= texture then
+			self.texture = texture
+			self.tex:SetTexture(texture)
+		end
+	end
 	return frame
 end
 
@@ -193,7 +210,7 @@ function W.PaintOwner(b, owner, preview, right)
 	b:EnableMouse(not preview)
 	-- just the name in its class colour, no box: dimmed while waiting, grey when dead
 	local r, g, bl = ns.ClassColor(owner.class)
-	b.text:SetText(ns.DisplayName(owner.name))
+	W.SetText(b.text, ns.DisplayName(owner.name))
 	if owner.dead then
 		b.text:SetTextColor(0.5, 0.5, 0.5)
 	elseif owner.ready or owner.activeLeft then
@@ -207,13 +224,8 @@ function W.PaintOwner(b, owner, preview, right)
 	else
 		b:SetBackdropBorderColor(0, 0, 0, 0)
 	end
-	if right then
-		b.right:SetText(right)
-		b.right:Show()
-	else
-		b.right:SetText("")
-		b.right:Hide()
-	end
+	W.SetText(b.right, right or "")
+	b.right:SetShown(right ~= nil)
 end
 
 -- Just cast and the effect still runs (Shield Wall up): light green "active 7"

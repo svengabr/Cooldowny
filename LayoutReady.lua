@@ -116,7 +116,7 @@ local function Create(parent, preview)
 				row.icon:EnableMouse(not self.preview)
 				row.label:ClearAllPoints()
 				row.label:SetPoint("TOPLEFT", ICON + 6, -2)
-				row.label:SetText(names and spell.label or "")
+				W.SetText(row.label, names and spell.label or "")
 				row.label:SetShown(names)
 				local grey = waiting and 0.5 or 1
 				row.label:SetTextColor(grey, grey, grey)
@@ -134,7 +134,7 @@ local function Create(parent, preview)
 					elseif owner.left > 0 then
 						text = text .. " " .. ns.FormatTime(owner.left)
 					end
-					chip.text:SetText(text)
+					W.SetText(chip.text, text)
 					local w = math.ceil(chip.text:GetStringWidth()) + 4
 					if x + w > width and x > ICON + 6 then
 						line = line + 1
@@ -187,14 +187,14 @@ local function Create(parent, preview)
 					row:SetPoint("TOPLEFT", 0, y)
 					row:SetWidth(width)
 					row.icon:SetIcon(item.spell.icon)
-					row.name:SetText(ns.DisplayName(item.owner.name))
+					W.SetText(row.name, ns.DisplayName(item.owner.name))
 					row.name:SetTextColor(ns.ClassColor(item.owner.class))
 					row.name:SetWidth(names and 78 or width - 18 - 92)
-					row.spell:SetText(item.spell.label)
+					W.SetText(row.spell, item.spell.label)
 					row.spell:SetShown(names)
 					local done = item.owner.dur > 0 and (1 - item.owner.left / item.owner.dur) or 0
 					row.bar:SetWidth(math.max(1, 50 * math.min(1, math.max(0, done))))
-					row.time:SetText(ns.FormatTime(item.owner.left))
+					W.SetText(row.time, ns.FormatTime(item.owner.left))
 					y = y - LINE
 				end
 				y = y - LINE * (rows - math.min(rows, #waiting))

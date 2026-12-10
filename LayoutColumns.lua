@@ -79,7 +79,7 @@ local function Create(parent, preview)
 				h.icon.spellId, h.icon.preview = spell.entry.linkId, self.preview
 				h.icon:EnableMouse(not self.preview)
 				h.label:SetWidth(colW - ICON - 5)
-				h.label:SetText(names and spell.label or "")
+				W.SetText(h.label, names and spell.label or "")
 				h.label:SetShown(names)
 				h.line:SetWidth(colW)
 				local yy = y - head

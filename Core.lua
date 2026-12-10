@@ -340,7 +340,11 @@ function ns.InRaid() return Plain(Try(IsInRaid)) == true end
 
 -- True when the name is in the group right now
 function ns.InRoster(name, roster)
-	for _, member in ipairs(roster or ns.Roster()) do
+	if not roster then
+		ns.Roster()
+		return ns.rosterNames[name] == true
+	end
+	for _, member in ipairs(roster) do
 		if member.name == name then return true end
 	end
 	return false
@@ -364,7 +368,7 @@ function ns.GroupChannel()
 end
 
 -- The group's members: list of { name, class, online, unit }. Names the client keeps secret are skipped.
-function ns.Roster()
+local function ReadRoster()
 	local list = {}
 	if ns.InRaid() then
 		for i = 1, Try(GetNumGroupMembers) or 0 do
@@ -389,6 +393,37 @@ function ns.Roster()
 	end
 	return list
 end
+
+-- Reading the roster costs a few protected API calls per member, and the window, the missing list and every
+-- addon message ask for it: it is read once and kept until the group changes. The age limit covers a change
+-- without an event of its own (a name the client hid for a moment while zoning).
+local ROSTER_MAX_AGE = 2
+local rosterList, rosterAt
+ns.rosterNames = {} -- [name] = true, for the members in ns.Roster()
+
+-- Callers share the list: read it, never change it
+function ns.Roster()
+	local now = GetTime()
+	if not rosterList or now - rosterAt > ROSTER_MAX_AGE or now < rosterAt then
+		rosterList, rosterAt = ReadRoster(), now
+		local names = {}
+		for _, m in ipairs(rosterList) do names[m.name] = true end
+		ns.rosterNames = names
+	end
+	return rosterList
+end
+
+function ns.ForgetRoster() rosterList = nil end
+
+local function GroupUnit(unit)
+	unit = Plain(unit)
+	return type(unit) == "string" and (unit == "player" or unit:find("^raid%d") or unit:find("^party%d")) ~= nil
+end
+-- registered here, before Comm and Board, so their handlers of the same events read the new roster
+ns.On("GROUP_ROSTER_UPDATE", ns.ForgetRoster)
+ns.On("PLAYER_ENTERING_WORLD", ns.ForgetRoster)
+ns.On("UNIT_CONNECTION", function(_, unit) if GroupUnit(unit) then ns.ForgetRoster() end end)
+ns.On("UNIT_NAME_UPDATE", function(_, unit) if GroupUnit(unit) then ns.ForgetRoster() end end)
 
 -------------------------------------------------------------------------------
 -- Slash command

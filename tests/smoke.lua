@@ -258,4 +258,69 @@ for _, s in ipairs(sent) do
 	print("sent", s[1], s[2], s[3] or "")
 end
 assert(states >= 1, "own state sent")
+
+-- the window counts down without rebuilding the model; it rebuilds when data arrives, and once a second
+do
+	local live, builds = ns.Model.Live, 0
+	ns.Model.Live = function(...) builds = builds + 1 return live(...) end
+	local tick = CooldownyFrame:GetScript("OnUpdate")
+	ns.db.layout = "bars"
+	ns.Board.Render()
+	builds = 0
+	tick(CooldownyFrame, 0.3) -- the first step may rebuild (the data above made the model dirty)
+	builds = 0
+	now = now + 0.3 tick(CooldownyFrame, 0.3)
+	now = now + 0.3 tick(CooldownyFrame, 0.3)
+	assert(builds == 0, "countdown steps do not rebuild: " .. builds)
+	now = now + 0.5 tick(CooldownyFrame, 0.3)
+	assert(builds == 1, "a rebuild once a second: " .. builds)
+	builds = 0
+	ns.Fire("CDY_DATA")
+	now = now + 0.3 tick(CooldownyFrame, 0.3)
+	assert(builds == 1, "new data rebuilds at the next step")
+	ns.Model.Live = live
+	-- Advance moves the times on and re-sorts the owners
+	local m = ns.Model.Live()
+	local before = {}
+	for _, spell in ipairs(m.spells) do for _, o in ipairs(spell.owners) do before[o] = o.left end end
+	ns.Model.Advance(m, now + 5)
+	for o, left in pairs(before) do
+		local want = math.max(0, left - 5)
+		assert(math.abs(o.left - want) < 0.001, "Advance moves the time on")
+		assert(o.ready == (o.left == 0 and not o.dead), "Advance keeps ready in step")
+	end
+end
+
+-- the roster is read once and kept until the group changes
+do
+	local reads, old = 0, _G.GetRaidRosterInfo
+	_G.GetRaidRosterInfo = function(...) reads = reads + 1 return old(...) end
+	Fire("GROUP_ROSTER_UPDATE")
+	reads = 0
+	ns.Roster() ns.Roster()
+	assert(ns.InRoster("Gromash") and not ns.InRoster("Stranger"), "name set of the roster")
+	assert(reads <= 4, "the roster is read once: " .. reads)
+	reads = 0
+	Fire("GROUP_ROSTER_UPDATE")
+	ns.Roster()
+	assert(reads == 4, "a roster change reads it again: " .. reads)
+	reads = 0
+	now = now + 3
+	ns.Roster()
+	assert(reads == 4, "an old roster is read again: " .. reads)
+	_G.GetRaidRosterInfo = old
+end
+
+-- a spell on charges (Rebirth in some clients): the recharge counts as its cooldown
+do
+	_G.C_Spell.GetSpellCharges = function(id)
+		if id == 20748 then return { currentCharges = 0, maxCharges = 1, cooldownStartTime = now - 100, cooldownDuration = 1200 } end
+		return nil
+	end
+	Fire("SPELL_UPDATE_COOLDOWN")
+	RunTimers()
+	local me = ns.Comm.players[ns.self]
+	assert(me and me.spells.rebirth and me.spells.rebirth.readyAt > now + 1000, "charge recharge read as cooldown")
+	_G.C_Spell.GetSpellCharges = nil
+end
 print("OK")

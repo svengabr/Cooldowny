@@ -70,6 +70,8 @@ end
 
 -- Places the parts of a row for the size the options ask for
 local function SizeRow(row, width, height)
+	if row.sizedW == width and row.sizedH == height then return end
+	row.sizedW, row.sizedH = width, height
 	row:SetSize(width, height)
 	row.icon:SetSize(height, height)
 	local barW = width - height - 1
@@ -133,8 +135,11 @@ local function Paint(row, spell, owner, preview)
 	row.owner, row.preview = owner, preview
 	SetActive(row, owner.activeLeft ~= nil and not owner.dead)
 	row:EnableMouse(not preview)
-	row.icon:SetTexture(spell.icon)
-	row.name:SetText(ns.DisplayName(owner.name))
+	if row.iconTex ~= spell.icon then
+		row.iconTex = spell.icon
+		row.icon:SetTexture(spell.icon)
+	end
+	W.SetText(row.name, ns.DisplayName(owner.name))
 	local r, g, b = ns.ClassColor(owner.class)
 	row.mark:SetShown(owner.asked == true)
 	if owner.dead then
@@ -143,7 +148,7 @@ local function Paint(row, spell, owner, preview)
 		row.icon:SetDesaturated(true)
 		row.icon:SetVertexColor(0.5, 0.5, 0.5)
 		row.name:SetTextColor(0.5, 0.5, 0.5)
-		row.time:SetText("|cffff8080" .. L["dead"] .. "|r")
+		W.SetText(row.time, "|cffff8080" .. L["dead"] .. "|r")
 	elseif owner.activeLeft then
 		local active = spell.entry.active or 1
 		row.back:SetVertexColor(r * 0.25, g * 0.25, b * 0.25, 0.75)
@@ -151,13 +156,13 @@ local function Paint(row, spell, owner, preview)
 		SetFill(row, owner.activeLeft / active, lr, lg, lb, 1, true)
 		row.icon:SetDesaturated(false)
 		row.name:SetTextColor(1, 1, 1)
-		row.time:SetText(W.ActiveText(owner))
+		W.SetText(row.time, W.ActiveText(owner))
 	elseif owner.ready then
 		row.back:SetVertexColor(r * 0.25, g * 0.25, b * 0.25, 0.75)
 		SetFill(row, 1, r, g, b, 0.9)
 		row.icon:SetDesaturated(false)
 		row.name:SetTextColor(1, 1, 1)
-		row.time:SetText("")
+		W.SetText(row.time, "")
 	else
 		-- on cooldown: grey, so it stands apart from the coloured ready bars at a glance; only a faint hint of
 		-- the class colour in the part that has filled up again
@@ -168,7 +173,7 @@ local function Paint(row, spell, owner, preview)
 		row.icon:SetDesaturated(true)
 		row.icon:SetVertexColor(0.6, 0.6, 0.6)
 		row.name:SetTextColor(0.6, 0.6, 0.6)
-		row.time:SetText("|cffbbbbbb" .. ns.FormatTime(owner.left) .. "|r")
+		W.SetText(row.time, "|cffbbbbbb" .. ns.FormatTime(owner.left) .. "|r")
 	end
 	if not owner.dead and (owner.ready or owner.activeLeft) then row.icon:SetVertexColor(1, 1, 1) end
 end

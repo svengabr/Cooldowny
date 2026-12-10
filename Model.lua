@@ -34,19 +34,8 @@ local function Build(players, classes, units, now, have, total, missing, demo, o
 		for key, s in pairs(p.spells) do
 			local spell = Spell(key)
 			if spell then
-				local left = s.readyAt > now and (s.readyAt - now) or 0
-				local dur = s.dur or 0
-				local owner = { name = name, class = p.class or classes[name], left = left, dur = dur,
-					dead = dead, ready = left == 0 and not dead, asked = ns.Comm.Asked(name, key), key = key }
-				-- just cast: the effect still runs (Shield Wall, Innervate ...); seconds of it left
-				local active = spell.entry.active
-				if active and left > 0 and dur - left < active then owner.activeLeft = active - (dur - left) end
-				if owner.activeLeft and not dead and (owner.activeLeft > (spell.activeLeft or 0)) then
-					spell.activeLeft = owner.activeLeft -- the longest effect still running on this spell
-				end
-				spell.owners[#spell.owners + 1] = owner
-				if owner.ready then spell.ready = spell.ready + 1 end
-				if left > 0 and (not spell.nextLeft or left < spell.nextLeft) then spell.nextLeft = left end
+				spell.owners[#spell.owners + 1] = { name = name, class = p.class or classes[name], readyAt = s.readyAt,
+					dur = s.dur or 0, dead = dead, asked = ns.Comm.Asked(name, key), key = key }
 			end
 		end
 	end
@@ -57,7 +46,6 @@ local function Build(players, classes, units, now, have, total, missing, demo, o
 	for key, spell in pairs(byKey) do
 		if spell.entry.foreign and #spell.owners > 0 then spells[#spells + 1] = spell end
 	end
-	for _, spell in ipairs(spells) do table.sort(spell.owners, SortOwners) end
 	-- offensives, then interrupts come last, each as a block of its own: the layouts put a heading over them
 	local blocks = { main = {} }
 	for _, key in ipairs(ns.W.SECTIONS) do blocks[key] = {} end
@@ -72,7 +60,34 @@ local function Build(players, classes, units, now, have, total, missing, demo, o
 	for _, key in ipairs(ns.W.SECTIONS) do
 		for _, spell in ipairs(blocks[key]) do spells[#spells + 1] = spell end
 	end
-	return { spells = spells, have = have, total = total, missing = missing, demo = demo, now = now }
+	local model = { spells = spells, have = have, total = total, missing = missing, demo = demo }
+	Model.Advance(model, now)
+	return model
+end
+
+-- Brings the times of a built model to now: what is left, who is ready, which effects still run, and the
+-- order of the owners. No API calls and no new tables, so the window can count down four times a second
+-- and rebuild the model only when the data changes.
+function Model.Advance(model, now)
+	model.now = now
+	for _, spell in ipairs(model.spells) do
+		spell.ready, spell.activeLeft, spell.nextLeft = 0, nil, nil
+		local active = spell.entry.active
+		for _, owner in ipairs(spell.owners) do
+			local left = owner.readyAt > now and (owner.readyAt - now) or 0
+			local dur, dead = owner.dur, owner.dead
+			owner.left = left
+			owner.ready = left == 0 and not dead
+			-- just cast: the effect still runs (Shield Wall, Innervate ...); seconds of it left
+			owner.activeLeft = (active and left > 0 and dur - left < active) and (active - (dur - left)) or nil
+			if owner.activeLeft and not dead and owner.activeLeft > (spell.activeLeft or 0) then
+				spell.activeLeft = owner.activeLeft -- the longest effect still running on this spell
+			end
+			if owner.ready then spell.ready = spell.ready + 1 end
+			if left > 0 and (not spell.nextLeft or left < spell.nextLeft) then spell.nextLeft = left end
+		end
+		table.sort(spell.owners, SortOwners)
+	end
 end
 
 function Model.Live()
