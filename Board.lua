@@ -1,4 +1,4 @@
--- The window: title, who runs the addon, the chosen layout, and the members without Cooldowny with a button
+-- The window: title, who runs the addon, the chosen layout, and the members without CooldownY with a button
 -- that asks them to install it. Shown to raid leader and assists by default (options), always in the demo.
 local _, ns = ...
 local L = ns.L
@@ -73,7 +73,7 @@ local function Build()
 	end)
 	frame:Hide()
 
-	frame.title = W.Text(frame, "GameFontNormal", "Cooldowny")
+	frame.title = W.Text(frame, "GameFontNormal", "CooldownY")
 	frame.title:SetPoint("TOPLEFT", PAD + 2, -PAD)
 	frame.count = W.Text(frame, "GameFontHighlightSmall")
 	frame.count:SetPoint("TOPRIGHT", -PAD - 2, -PAD - 1)
@@ -81,7 +81,7 @@ local function Build()
 	frame.demo:SetTextColor(0.4, 0.8, 1)
 	frame.demo:SetPoint("LEFT", frame.title, "RIGHT", 6, 0)
 
-	W.Tooltip(frame, "Cooldowny", function()
+	W.Tooltip(frame, "CooldownY", function()
 		return ns.db.locked and L["Locked. /cd lock unlocks it."] or L["Shift + drag: move. /cd: options."]
 	end)
 
@@ -100,18 +100,18 @@ local function Build()
 	footer.button:SetPoint("TOPLEFT", footer.text, "BOTTOMLEFT", 0, -4)
 	footer.button:SetScript("OnClick", function()
 		if ns.Demo.on then
-			ns.Print(L["Demo: this would whisper %d players to install Cooldowny."]:format(#ns.Demo.MISSING))
+			ns.Print(L["Demo: this would whisper %d players to install CooldownY."]:format(#ns.Demo.MISSING))
 			return
 		end
 		local count = ns.Comm.Nudge()
 		if count > 0 then
-			ns.Print(L["Asked %d players to install Cooldowny."]:format(count))
+			ns.Print(L["Asked %d players to install CooldownY."]:format(count))
 		else
-			ns.Print(L["Everyone without Cooldowny was asked in the last 5 minutes."])
+			ns.Print(L["Everyone without CooldownY was asked in the last 5 minutes."])
 		end
 	end)
 	W.Tooltip(footer.button, L["Ask to install"],
-		L["Whispers everyone without Cooldowny a short note to install it. Each player at most every 5 minutes."])
+		L["Whispers everyone without CooldownY a short note to install it. Each player at most every 5 minutes."])
 
 	layouts = {}
 	ApplyPosition()

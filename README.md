@@ -1,9 +1,11 @@
-# Cooldowny - Raid Cooldown Tracker
+# CooldownY - Raid Cooldown Tracker
 
 A lightweight raid cooldown tracker for WoW: Forever. Everyone in the raid installs it. The raid leader
 sees which raid cooldowns are ready, requests one with a click, and sees who has not installed it yet.
 
-![Cooldowny: the Bars layout in the demo](media/cooldowny.gif)
+From the creator of [GuildY](https://www.curseforge.com/wow/addons/guildy) and [RaidY](https://raidy.app).
+
+![CooldownY: the Bars layout in the demo](media/cooldowny.gif)
 
 ## What it does
 
@@ -19,7 +21,7 @@ sees which raid cooldowns are ready, requests one with a click, and sees who has
 - Background opacity, scale, and optional title line and spell names, so the window can be as small as you like.
 - Click a ready player and they get your request in the middle of his screen, with a sound and, if you want,
   a whisper with the spell link.
-- Under the cooldowns: who in the group runs Cooldowny and who does not. **Ask to install** whispers the
+- Under the cooldowns: who in the group runs CooldownY and who does not. **Ask to install** whispers the
   missing players a short note.
 - **Demo mode** shows the window with made-up raid members and running timers, without a group.
 

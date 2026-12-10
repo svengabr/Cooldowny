@@ -205,8 +205,8 @@ local function BuildGeneralPage(page)
 		{ "showOther", L["Show it for me otherwise too"], L["For healers or officers who want to see the cooldowns without leading."] },
 		{ "hideOoc", L["Hide out of combat"] },
 		{ "locked", L["Lock position"] },
-		{ "showHeader", L["Show the title line"], L["Title, demo tag and how many have Cooldowny. Off: only the cooldowns."] },
-		{ "showMissing", L["List members without Cooldowny"], L["Under the cooldowns, with a button that whispers them to install it."] },
+		{ "showHeader", L["Show the title line"], L["Title, demo tag and how many have CooldownY. Off: only the cooldowns."] },
+		{ "showMissing", L["List members without CooldownY"], L["Under the cooldowns, with a button that whispers them to install it."] },
 	}
 	for _, r in ipairs(rows) do
 		Check(page, r[1], r[2], 20, y, r[3])
@@ -232,7 +232,7 @@ local function BuildGeneralPage(page)
 	test:SetPoint("TOPLEFT", 404, y - 6)
 
 	local about = W.Text(page, "GameFontDisableSmall",
-		L["Every raid member needs Cooldowny: each client reports only its own cooldowns, nothing is guessed. Who does not have it is listed under the cooldowns."])
+		L["Every raid member needs CooldownY: each client reports only its own cooldowns, nothing is guessed. Who does not have it is listed under the cooldowns."])
 	about:SetPoint("BOTTOMLEFT", 20, 10)
 	about:SetWidth(WIDTH - 40)
 	about:SetJustifyH("LEFT")
@@ -390,7 +390,7 @@ local function Build()
 	window:SetScript("OnDragStop", window.StopMovingOrSizing)
 	table.insert(UISpecialFrames, "CooldownyOptions")
 
-	local title = W.Text(window, "GameFontNormalLarge", L["Cooldowny - Options"])
+	local title = W.Text(window, "GameFontNormalLarge", L["CooldownY - Options"])
 	title:SetPoint("TOP", 0, -14)
 	local close = CreateFrame("Button", nil, window, "UIPanelCloseButton")
 	close:SetPoint("TOPRIGHT", -4, -4)

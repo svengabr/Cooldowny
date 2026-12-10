@@ -37,7 +37,7 @@ Everyone runs it, so the state is reported by the owner's own client, not guesse
 
 ## Brand Commitments
 
-Name: Cooldowny. Blizzard-native look like Sven's other Forever addons (gold headings, dark backdrop, standard checkboxes and red panel buttons).
+Name: CooldownY. Blizzard-native look like Sven's other Forever addons (gold headings, dark backdrop, standard checkboxes and red panel buttons).
 
 ## Evidence on Hand
 

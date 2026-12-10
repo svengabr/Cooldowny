@@ -2,7 +2,7 @@
 -- Spell names are not here: they come from the client, in the client's language.
 -- The other client languages live in Locales/<code>.lua, loaded right after this file (see the TOC): each
 -- returns at once unless the client runs its language, then copies its strings into ns.L with rawset.
--- Translations keep %d, %s and their order, the /cd commands, "Cooldowny" and "CurseForge" as they are.
+-- Translations keep %d, %s and their order, the /cd commands, "CooldownY" and "CurseForge" as they are.
 local _, ns = ...
 
 local L = setmetatable({}, { __index = function(_, key) return key end })
@@ -16,14 +16,14 @@ T.deDE = {
 	["Demo"] = "Demo",
 	["Locked. /cd lock unlocks it."] = "Gesperrt. /cd lock entsperrt.",
 	["Shift + drag: move. /cd: options."] = "Umschalt + Ziehen: verschieben. /cd: Optionen.",
-	["Without Cooldowny (%d):"] = "Ohne Cooldowny (%d):",
-	["Everyone in the group runs Cooldowny."] = "Alle in der Gruppe haben Cooldowny.",
+	["Without CooldownY (%d):"] = "Ohne CooldownY (%d):",
+	["Everyone in the group runs CooldownY."] = "Alle in der Gruppe haben CooldownY.",
 	["Ask to install"] = "Zum Installieren auffordern",
-	["Whispers everyone without Cooldowny a short note to install it. Each player at most every 5 minutes."] = "Flüstert allen ohne Cooldowny eine kurze Bitte, es zu installieren. Jeden höchstens alle 5 Minuten.",
-	["Asked %d players to install Cooldowny."] = "%d Spieler gebeten, Cooldowny zu installieren.",
-	["Everyone without Cooldowny was asked in the last 5 minutes."] = "Alle ohne Cooldowny wurden in den letzten 5 Minuten schon gefragt.",
-	["Demo: this would whisper %d players to install Cooldowny."] = "Demo: Das würde %d Spielern zuflüstern, Cooldowny zu installieren.",
-	["Hi! Our raid uses the addon Cooldowny for raid cooldowns. Please install it (CurseForge: Cooldowny) and type /reload. Thanks!"] = "Hi! Unser Raid nutzt das Addon Cooldowny für Raid-Cooldowns. Bitte installier es (CurseForge: Cooldowny) und tippe /reload. Danke!",
+	["Whispers everyone without CooldownY a short note to install it. Each player at most every 5 minutes."] = "Flüstert allen ohne CooldownY eine kurze Bitte, es zu installieren. Jeden höchstens alle 5 Minuten.",
+	["Asked %d players to install CooldownY."] = "%d Spieler gebeten, CooldownY zu installieren.",
+	["Everyone without CooldownY was asked in the last 5 minutes."] = "Alle ohne CooldownY wurden in den letzten 5 Minuten schon gefragt.",
+	["Demo: this would whisper %d players to install CooldownY."] = "Demo: Das würde %d Spielern zuflüstern, CooldownY zu installieren.",
+	["Hi! Our raid uses the addon CooldownY for raid cooldowns. Please install it (CurseForge: CooldownY) and type /reload. Thanks!"] = "Hi! Unser Raid nutzt das Addon CooldownY für Raid-Cooldowns. Bitte installier es (CurseForge: CooldownY) und tippe /reload. Danke!",
 	-- Layouts
 	["Ready board"] = "Bereit-Tafel",
 	["What is ready now, by spell. Below: what comes back next."] = "Was jetzt bereit ist, nach Zauber. Darunter: was als Nächstes zurückkommt.",
@@ -47,8 +47,8 @@ T.deDE = {
 	["on %s"] = "auf %s",
 	["now, please"] = "jetzt, bitte",
 	["Click to close"] = "Klicken zum Schließen",
-	["[Cooldowny] Please use %s on %s."] = "[Cooldowny] Bitte %s auf %s.",
-	["[Cooldowny] Please use %s now."] = "[Cooldowny] Bitte jetzt %s.",
+	["[CooldownY] Please use %s on %s."] = "[CooldownY] Bitte %s auf %s.",
+	["[CooldownY] Please use %s now."] = "[CooldownY] Bitte jetzt %s.",
 	-- Demo
 	["Demo mode on: made-up raid members. Click a ready name to see the request alert. /cd demo stops it."] = "Demo-Modus an: erfundene Raidmitglieder. Klick auf einen bereiten Namen zeigt den Anforderungs-Alarm. /cd demo beendet ihn.",
 	["Demo mode off."] = "Demo-Modus aus.",
@@ -59,13 +59,13 @@ T.deDE = {
 	["show or hide the window"] = "Fenster ein- oder ausblenden",
 	["lock or unlock the window"] = "Fenster sperren oder entsperren",
 	["reset the position"] = "Position zurücksetzen",
-	["list group members without Cooldowny"] = "Gruppenmitglieder ohne Cooldowny auflisten",
+	["list group members without CooldownY"] = "Gruppenmitglieder ohne CooldownY auflisten",
 	["Window shown (when it is meant to be: see the options)."] = "Fenster eingeblendet (wenn es gezeigt werden soll: siehe Optionen).",
 	["Window hidden. Type /cd show to bring it back."] = "Fenster ausgeblendet. Mit /cd show holst du es zurück.",
 	["Window locked."] = "Fenster gesperrt.",
 	["Window unlocked. Hold Shift and drag to move it."] = "Fenster entsperrt. Zum Verschieben Umschalt halten und ziehen.",
 	["Position reset."] = "Position zurückgesetzt.",
-	["Without Cooldowny: %s"] = "Ohne Cooldowny: %s",
+	["Without CooldownY: %s"] = "Ohne CooldownY: %s",
 	["Please enter a spell ID (a number)."] = "Bitte eine Zauber-ID eingeben (eine Zahl).",
 	["There is no spell with ID %d in this client."] = "In diesem Client gibt es keinen Zauber mit der ID %d.",
 	["%s is already in the list."] = "%s ist schon in der Liste.",
@@ -73,7 +73,7 @@ T.deDE = {
 	["Added %s."] = "%s hinzugefügt.",
 	["Removed %s."] = "%s entfernt.",
 	-- Options
-	["Cooldowny - Options"] = "Cooldowny - Optionen",
+	["CooldownY - Options"] = "CooldownY - Optionen",
 	["Layout"] = "Layout",
 	["General"] = "Allgemein",
 	["Spells"] = "Zauber",
@@ -123,9 +123,9 @@ T.deDE = {
 	["For healers or officers who want to see the cooldowns without leading."] = "Für Heiler oder Offiziere, die die Cooldowns sehen wollen, ohne zu leiten.",
 	["Hide out of combat"] = "Außerhalb des Kampfes ausblenden",
 	["Lock position"] = "Position sperren",
-	["List members without Cooldowny"] = "Mitglieder ohne Cooldowny auflisten",
+	["List members without CooldownY"] = "Mitglieder ohne CooldownY auflisten",
 	["Show the title line"] = "Titelzeile anzeigen",
-	["Title, demo tag and how many have Cooldowny. Off: only the cooldowns."] = "Titel, Demo-Hinweis und wie viele Cooldowny haben. Aus: nur die Cooldowns.",
+	["Title, demo tag and how many have CooldownY. Off: only the cooldowns."] = "Titel, Demo-Hinweis und wie viele CooldownY haben. Aus: nur die Cooldowns.",
 	["Under the cooldowns, with a button that whispers them to install it."] = "Unter den Cooldowns, mit einem Knopf, der sie zum Installieren anflüstert.",
 	["Requests"] = "Anforderungen",
 	["Let others request my cooldowns"] = "Andere dürfen meine Cooldowns anfordern",
@@ -134,7 +134,7 @@ T.deDE = {
 	["Also send my requests as a whisper"] = "Meine Anforderungen auch als Flüstern senden",
 	["A chat whisper with the spell link, in case the alert is missed."] = "Ein Flüstern mit dem Zauberlink, falls der Alarm übersehen wird.",
 	["Test the alert"] = "Alarm testen",
-	["Every raid member needs Cooldowny: each client reports only its own cooldowns, nothing is guessed. Who does not have it is listed under the cooldowns."] = "Jedes Raidmitglied braucht Cooldowny: Jeder Client meldet nur seine eigenen Cooldowns, nichts wird geraten. Wer es nicht hat, steht unter den Cooldowns.",
+	["Every raid member needs CooldownY: each client reports only its own cooldowns, nothing is guessed. Who does not have it is listed under the cooldowns."] = "Jedes Raidmitglied braucht CooldownY: Jeder Client meldet nur seine eigenen Cooldowns, nichts wird geraten. Wer es nicht hat, steht unter den Cooldowns.",
 	["Raid utility"] = "Raid-Hilfen",
 	["Defensives"] = "Defensive",
 	["Your own"] = "Eigene",

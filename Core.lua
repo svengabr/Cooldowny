@@ -77,7 +77,7 @@ end
 local Try, Plain = ns.Try, ns.Plain
 
 function ns.Print(...)
-	print("|cffffd100Cooldowny|r:", ...)
+	print("|cffffd100CooldownY|r:", ...)
 end
 
 -- 1:05, 9:59, then whole minutes (41m), then hours
@@ -401,7 +401,7 @@ local function Help()
 	print("  /cd show | hide - " .. L["show or hide the window"])
 	print("  /cd lock - " .. L["lock or unlock the window"])
 	print("  /cd reset - " .. L["reset the position"])
-	print("  /cd missing - " .. L["list group members without Cooldowny"])
+	print("  /cd missing - " .. L["list group members without CooldownY"])
 	print("  /cd shots - " .. L["take screenshots of the demo for the addon page"])
 	print("  /cd gif - " .. L["show the demo for a screen recording (animated GIF)"])
 end
@@ -437,11 +437,11 @@ SlashCmdList.COOLDOWNY = function(msg)
 	elseif cmd == "missing" then
 		local missing = ns.Comm.Missing()
 		if #missing == 0 then
-			ns.Print(L["Everyone in the group runs Cooldowny."])
+			ns.Print(L["Everyone in the group runs CooldownY."])
 		else
 			local names = {}
 			for _, m in ipairs(missing) do names[#names + 1] = m.name end
-			ns.Print(L["Without Cooldowny: %s"]:format(table.concat(names, ", ")))
+			ns.Print(L["Without CooldownY: %s"]:format(table.concat(names, ", ")))
 		end
 	else
 		Help()

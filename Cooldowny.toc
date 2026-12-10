@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: Cooldowny
+## Title: CooldownY
 ## Notes: Raid cooldown tracker for WoW: Forever. Everyone in the raid runs it; the raid leader sees which raid cooldowns are ready (Rebirth, Soulstone, Innervate, Lay on Hands, Shield Wall ...), requests one with a click and sees who has not installed it yet.
 ## Notes-deDE: Raid-Cooldown-Tracker für WoW: Forever. Alle im Raid haben es installiert; der Raidleiter sieht, welche Raid-Cooldowns bereit sind (Wiedergeburt, Seelenstein, Anregen, Handauflegung, Schildwall ...), fordert sie per Klick an und sieht, wer es noch nicht installiert hat.
 ## Notes-frFR: Suivi des temps de recharge de raid pour WoW: Forever. Tout le raid l'utilise ; le chef de raid voit quels temps de recharge de raid sont prêts (Renaissance, Pierre d'âme, Innervation, Imposition des mains, Mur protecteur...), en demande un d'un clic et voit qui ne l'a pas encore installé.

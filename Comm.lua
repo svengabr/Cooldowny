@@ -412,8 +412,8 @@ function Comm.Request(key, owner)
 	Send("R1|" .. key .. "|" .. (target or ""), "WHISPER", to)
 	if ns.db.whisper then
 		local link = ns.SpellLink(entry.linkId) or entry.label
-		local text = target and L["[Cooldowny] Please use %s on %s."]:format(link, target)
-			or L["[Cooldowny] Please use %s now."]:format(link)
+		local text = target and L["[CooldownY] Please use %s on %s."]:format(link, target)
+			or L["[CooldownY] Please use %s now."]:format(link)
 		Whisper(text, to)
 	end
 end
@@ -425,7 +425,7 @@ function Comm.Nudge()
 	local count, now = 0, GetTime()
 	for _, m in ipairs(Comm.Missing()) do
 		if not nudged[m.name] or now - nudged[m.name] > NUDGE_AGAIN then
-			if Whisper(L["Hi! Our raid uses the addon Cooldowny for raid cooldowns. Please install it (CurseForge: Cooldowny) and type /reload. Thanks!"], m.name) then
+			if Whisper(L["Hi! Our raid uses the addon CooldownY for raid cooldowns. Please install it (CurseForge: CooldownY) and type /reload. Thanks!"], m.name) then
 				nudged[m.name] = now
 				count = count + 1
 			end
