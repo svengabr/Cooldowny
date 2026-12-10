@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1
+
+- Much lighter on the frame rate: the window used to rebuild everything four times a second and read the
+  whole raid roster each time, a small hitch every quarter second. Now it only counts the times down and
+  rebuilds when new reports arrive (or once a second); the roster is read once per group change.
+- Spells with charges count their recharge as the cooldown.
+- The name is written CooldownY everywhere in the game.
+
 ## 0.2.0
 
 - Offensive cooldowns get a block of their own under an "Offensives" heading in every layout, between the
