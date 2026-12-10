@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
 - Offensive cooldowns get a block of their own under an "Offensives" heading in every layout, between the
   raid cooldowns and the interrupts.
