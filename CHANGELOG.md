@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Offensive cooldowns get a block of their own under an "Offensives" heading in every layout, between the
+  raid cooldowns and the interrupts.
+- Translated into French, Spanish, Italian, Brazilian Portuguese, Russian, Korean and Chinese (simplified
+  and traditional), besides English and German.
 - Frenzied Regeneration (druid) among the defensives.
 - Fix: in a raid, reports of players whose name came with a realm were dropped as if from strangers, so only
   your own cooldowns showed. Player names are now matched without the realm.

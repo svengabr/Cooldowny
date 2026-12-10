@@ -2,6 +2,15 @@
 ## Title: Cooldowny
 ## Notes: Raid cooldown tracker for WoW: Forever. Everyone in the raid runs it; the raid leader sees which raid cooldowns are ready (Rebirth, Soulstone, Innervate, Lay on Hands, Shield Wall ...), requests one with a click and sees who has not installed it yet.
 ## Notes-deDE: Raid-Cooldown-Tracker für WoW: Forever. Alle im Raid haben es installiert; der Raidleiter sieht, welche Raid-Cooldowns bereit sind (Wiedergeburt, Seelenstein, Anregen, Handauflegung, Schildwall ...), fordert sie per Klick an und sieht, wer es noch nicht installiert hat.
+## Notes-frFR: Suivi des temps de recharge de raid pour WoW: Forever. Tout le raid l'utilise ; le chef de raid voit quels temps de recharge de raid sont prêts (Renaissance, Pierre d'âme, Innervation, Imposition des mains, Mur protecteur...), en demande un d'un clic et voit qui ne l'a pas encore installé.
+## Notes-esES: Rastreador de tiempos de reutilización de banda para WoW: Forever. Todos en la banda lo usan; el líder de banda ve qué tiempos de reutilización de banda están listos (Renacer, Piedra de alma, Estimular, Imposición de manos, Muro de escudo...), pide uno con un clic y ve quién aún no lo ha instalado.
+## Notes-esMX: Rastreador de tiempos de reutilización de banda para WoW: Forever. Todos en la banda lo usan; el líder de banda ve qué tiempos de reutilización de banda están listos (Renacer, Piedra de alma, Estimular, Imposición de manos, Muro de escudo...), pide uno con un clic y ve quién aún no lo ha instalado.
+## Notes-itIT: Tracker dei tempi di recupero d'incursione per WoW: Forever. Tutta l'incursione lo usa; il capoincursione vede quali tempi di recupero sono pronti (Rinascita, Pietra dell'Anima, Innervazione, Imposizione delle Mani, Muro di Scudi...), ne richiede uno con un clic e vede chi non l'ha ancora installato.
+## Notes-ptBR: Rastreador de recargas de raide para WoW: Forever. Todos na raide usam; o líder da raide vê quais recargas de raide estão prontas (Renascimento, Pedra da Alma, Inervar, Impor as Mãos, Parede de Escudos...), pede uma com um clique e vê quem ainda não instalou.
+## Notes-ruRU: Трекер рейдовых перезарядок для WoW: Forever. Аддон стоит у всех в рейде; лидер рейда видит, какие рейдовые перезарядки готовы (Возрождение, Камень души, Озарение, Возложение рук, Глухая оборона ...), запрашивает их одним щелчком и видит, у кого аддон еще не установлен.
+## Notes-koKR: WoW: Forever용 공격대 재사용 대기시간 추적기. 공격대원 모두가 사용하며, 공격대장은 준비된 공격대 재사용 대기시간(환생, 영혼석, 정신 자극, 신의 축복, 방패의 벽 ...)을 확인하고 클릭으로 요청하며 아직 설치하지 않은 사람을 볼 수 있습니다.
+## Notes-zhCN: 魔兽世界：Forever 的团队冷却追踪插件。团队中所有人都安装后，团长可以看到哪些团队冷却已就绪（复生、灵魂石、激活、圣疗术、盾墙……），点击即可请求施放，并能看到谁还没有安装。
+## Notes-zhTW: 魔獸世界：Forever 的團隊冷卻追蹤插件。團隊中所有人都安裝後，團隊隊長可以看到哪些團隊冷卻已就緒（復生、靈魂石、啟動、聖療術、盾牆……），點擊即可請求施放，並能看到誰還沒有安裝。
 ## Author: Sven
 #@debug@
 ## Version: dev
@@ -14,6 +23,14 @@
 ## X-Curse-Project-ID: 1863848
 
 Locale.lua
+Locales\frFR.lua
+Locales\esES.lua
+Locales\itIT.lua
+Locales\ptBR.lua
+Locales\ruRU.lua
+Locales\koKR.lua
+Locales\zhCN.lua
+Locales\zhTW.lua
 Data.lua
 Core.lua
 Comm.lua

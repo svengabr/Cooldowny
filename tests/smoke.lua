@@ -176,6 +176,16 @@ for _, id in ipairs(ns.LAYOUTS) do
 end
 local m = ns.Model.Live()
 assert(m.spells[#m.spells].interrupt, "interrupts come last")
+do -- main cooldowns, then the offensives, then the interrupts, each block in one piece
+	local rank = { main = 1, offensive = 2, interrupt = 3 }
+	local last, seen = 0, {}
+	for _, spell in ipairs(m.spells) do
+		local r = rank[spell.section or "main"]
+		assert(r >= last, "blocks out of order at " .. spell.key)
+		last, seen[spell.section or "main"] = r, true
+	end
+	assert(seen.offensive and seen.interrupt and seen.main, "the demo shows all three blocks")
+end
 ns.db.spells.kick, ns.db.spells.cspell = nil, nil
 ns.db.spellNames = true -- the optional spell names, in every layout
 for _, id in ipairs(ns.LAYOUTS) do

@@ -16,7 +16,7 @@ local function Create(parent, preview)
 	local f = CreateFrame("Frame", nil, parent)
 	obj.frame = f
 
-	obj.interruptHead = W.Header(f, L["Interrupts"], 100)
+	obj.sections = W.Sections(f, 100)
 	obj.icons = W.Pool(function()
 		local b = CreateFrame("Button", nil, f, "BackdropTemplate")
 		b:SetBackdrop(W.FLAT)
@@ -82,15 +82,16 @@ local function Create(parent, preview)
 		local selected
 		if self.preview and not self.selected then self.selected = "innerv" end
 		local count = #model.spells
-		local slot, extra, interruptHead = 0, 0, false -- extra: room taken by the interrupts heading
+		local slot, extra = 0, 0 -- extra: room taken by the section headings
+		self.sections:Begin()
 		for _, spell in ipairs(model.spells) do
-			if spell.interrupt and not interruptHead then
-				-- the interrupts start a new line of icons, under a heading of their own
-				interruptHead = true
+			local sectionHead = self.sections:Enter(spell.section)
+			if sectionHead then
+				-- offensives and interrupts start a new line of icons, under a heading of their own
 				if slot % perRow ~= 0 then slot = slot + perRow - slot % perRow end
 				local top = -(slot / perRow) * (size + GAP) - extra
-				self.interruptHead:ClearAllPoints()
-				self.interruptHead:SetPoint("TOPLEFT", 0, top - 2)
+				sectionHead:ClearAllPoints()
+				sectionHead:SetPoint("TOPLEFT", 0, top - 2)
 				extra = extra + 18
 			end
 			local b = self.icons:Acquire()
@@ -135,8 +136,7 @@ local function Create(parent, preview)
 		local lines = math.max(1, math.ceil(slot / perRow))
 		local width = cols * (size + GAP) - GAP
 		local height = lines * (size + GAP) - GAP + extra
-		self.interruptHead:SetShown(interruptHead)
-		self.interruptHead:SetLineWidth(width)
+		self.sections:Finish(width)
 		if count == 0 then width, height = FLYOUT_MIN, 0 end
 
 		if selected then

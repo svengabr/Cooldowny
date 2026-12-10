@@ -178,23 +178,29 @@ local function Create(parent, preview)
 	local f = CreateFrame("Frame", nil, parent)
 	obj.frame = f
 	obj.rows = W.Pool(function() return MakeRow(f) end)
-	obj.interruptHead = W.Header(f, L["Interrupts"], 100)
+	obj.sections = W.Sections(f, 100)
 
 	function obj:Render(model)
 		local db = ns.db
 		local width, height = db.barWidth or 150, db.barHeight or 16
 		self.rows:ReleaseAll()
-		-- two blocks: the cooldowns, then the interrupts under a heading of their own
-		local main, interrupts = {}, {}
+		-- blocks: the cooldowns, then offensives and interrupts, each under a heading of its own
+		local blocks, order, total = {}, {}, 0
 		for _, spell in ipairs(model.spells) do
 			for _, owner in ipairs(spell.owners) do
 				if not (db.hideWaiting and not owner.ready and not owner.activeLeft) then
-					local list = spell.interrupt and interrupts or main
+					local key = spell.section or "main"
+					if not blocks[key] then
+						blocks[key] = {}
+						order[#order + 1] = key
+					end
+					local list = blocks[key]
 					list[#list + 1] = { spell = spell, owner = owner }
+					total = total + 1
 				end
 			end
 		end
-		local twoCols = db.barTwoCols and (#main + #interrupts) > 1
+		local twoCols = db.barTwoCols and total > 1
 		local w = twoCols and (2 * width + COL_GAP) or width
 		local y = 0
 		local function Block(list)
@@ -211,18 +217,18 @@ local function Create(parent, preview)
 			end
 			y = y - perCol * (height + GAP)
 		end
-		Block(main)
-		if #interrupts > 0 then
-			if #main > 0 then y = y - 4 end
-			self.interruptHead:ClearAllPoints()
-			self.interruptHead:SetPoint("TOPLEFT", 0, y)
-			self.interruptHead:SetLineWidth(w)
-			self.interruptHead:Show()
-			y = y - 16
-			Block(interrupts)
-		else
-			self.interruptHead:Hide()
+		self.sections:Begin()
+		for i, key in ipairs(order) do
+			local head = self.sections:Enter(key ~= "main" and key or nil)
+			if head then
+				if i > 1 then y = y - 4 end
+				head:ClearAllPoints()
+				head:SetPoint("TOPLEFT", 0, y)
+				y = y - 16
+			end
+			Block(blocks[key])
 		end
+		self.sections:Finish(w)
 		local h = math.max(1, -y - GAP)
 		f:SetSize(w, h)
 		return w, h

@@ -19,7 +19,7 @@ local function Create(parent, preview)
 	obj.readyHead = W.Header(f, L["Ready now"], WIDTH)
 	obj.readyHead:SetPoint("TOPLEFT", 0, 0)
 	obj.soonHead = W.Header(f, L["Coming up"], WIDTH)
-	obj.interruptHead = W.Header(f, L["Interrupts"], WIDTH)
+	obj.sections = W.Sections(f, WIDTH)
 	obj.none = W.Text(f, "GameFontDisableSmall", L["Nothing ready right now."])
 
 	obj.rows = W.Pool(function()
@@ -77,9 +77,9 @@ local function Create(parent, preview)
 		local width = names and WIDE or NARROW
 		self.readyHead:SetLineWidth(width)
 		self.soonHead:SetLineWidth(width)
-		self.interruptHead:SetLineWidth(width)
+		self.sections:Begin()
 		local y = -18
-		local anyRow, interruptHead = false, false
+		local anyRow = false
 		for _, spell in ipairs(model.spells) do
 			-- every spell keeps its row, so the window does not jump when cooldowns come and go: with nobody
 			-- ready the row turns grey and names the player who gets it back first, with the time
@@ -99,11 +99,11 @@ local function Create(parent, preview)
 				if first then shown = { first } end
 			end
 			if #shown > 0 then
-				if spell.interrupt and not interruptHead then -- the interrupts get a heading of their own
-					interruptHead = true
+				local sectionHead = self.sections:Enter(spell.section)
+				if sectionHead then -- offensives and interrupts get a heading of their own
 					y = y - 4
-					self.interruptHead:ClearAllPoints()
-					self.interruptHead:SetPoint("TOPLEFT", 0, y)
+					sectionHead:ClearAllPoints()
+					sectionHead:SetPoint("TOPLEFT", 0, y)
 					y = y - 18
 				end
 				local row = self.rows:Acquire()
@@ -151,7 +151,7 @@ local function Create(parent, preview)
 				anyRow = true
 			end
 		end
-		self.interruptHead:SetShown(interruptHead)
+		self.sections:Finish(width)
 		self.none:ClearAllPoints()
 		if anyRow then
 			self.none:Hide()

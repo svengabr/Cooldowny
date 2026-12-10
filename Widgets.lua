@@ -41,7 +41,34 @@ function W.Header(parent, text, width)
 	local show, hide = label.Show, label.Hide
 	label.Show = function(self) show(self) self.line:Show() end
 	label.Hide = function(self) hide(self) self.line:Hide() end
+	label.SetShown = function(self, on) if on then self:Show() else self:Hide() end end
 	return label
+end
+
+-- The spell blocks after the main cooldowns, in this order; Model sorts spell.section the same way
+W.SECTIONS = { "offensive", "interrupt" }
+local SECTION_TITLES = { offensive = "Offensives", interrupt = "Interrupts" }
+
+-- The headings over those blocks. Per render: Begin, then Enter(spell.section) for every spell drawn (it
+-- returns the heading to place when the spell opens a new block), then Finish(width).
+function W.Sections(parent, width)
+	local s = { heads = {}, used = {} }
+	for _, key in ipairs(W.SECTIONS) do s.heads[key] = W.Header(parent, ns.L[SECTION_TITLES[key]], width) end
+	function s:Begin() self.used, self.current = {}, nil end
+	function s:Enter(section)
+		if section == self.current then return nil end
+		self.current = section
+		local head = section and self.heads[section]
+		if head then self.used[section] = true end
+		return head
+	end
+	function s:Finish(w)
+		for key, head in pairs(self.heads) do
+			head:SetShown(self.used[key] == true)
+			head:SetLineWidth(w)
+		end
+	end
+	return s
 end
 
 -- A spell icon with a thin black border

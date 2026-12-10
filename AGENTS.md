@@ -9,7 +9,8 @@ by addon message, the raid leader's client draws them. Design: `docs/superpowers
 UI drafts (not shipped): `drafts/` and https://claude.ai/artifact/DWLsTcYwMJFCd9U8hL4h5d
 
 - `Data.lua` - built-in spells (key, ranks, items, fallback duration).
-- `Locale.lua` - English keys, German overrides.
+- `Locale.lua` - English keys, German overrides. `Locales/<code>.lua` - the other client languages (esES also
+  serves esMX); `luajit tests/locales.lua` checks they have every key and keep the format specifiers.
 - `Core.lua` - namespace, helpers, saved variables, spell index, roster, event bus (`ns.On`, `ns.Fire`), slash command.
 - `Comm.lua` - protocol (H1/S1/R1), reporter (own cooldowns), viewer store, requests, missing list, nudge.
 - `Demo.lua` - made-up raid for the demo and the previews.

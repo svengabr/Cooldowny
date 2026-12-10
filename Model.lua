@@ -58,15 +58,20 @@ local function Build(players, classes, units, now, have, total, missing, demo, o
 		if spell.entry.foreign and #spell.owners > 0 then spells[#spells + 1] = spell end
 	end
 	for _, spell in ipairs(spells) do table.sort(spell.owners, SortOwners) end
-	-- interrupts come last, as a block of their own: the layouts put a heading over them
-	local main, interrupts = {}, {}
+	-- offensives, then interrupts come last, each as a block of its own: the layouts put a heading over them
+	local blocks = { main = {} }
+	for _, key in ipairs(ns.W.SECTIONS) do blocks[key] = {} end
 	for _, spell in ipairs(spells) do
-		spell.interrupt = spell.entry.group == "interrupt"
-		local list = spell.interrupt and interrupts or main
+		local group = spell.entry.group
+		spell.section = blocks[group] and group ~= "main" and group or nil
+		spell.interrupt = spell.section == "interrupt"
+		local list = blocks[spell.section or "main"]
 		list[#list + 1] = spell
 	end
-	for _, spell in ipairs(interrupts) do main[#main + 1] = spell end
-	spells = main
+	spells = blocks.main
+	for _, key in ipairs(ns.W.SECTIONS) do
+		for _, spell in ipairs(blocks[key]) do spells[#spells + 1] = spell end
+	end
 	return { spells = spells, have = have, total = total, missing = missing, demo = demo, now = now }
 end
 

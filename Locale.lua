@@ -1,5 +1,8 @@
 -- English strings are the keys; German is a table of overrides. A string missing there falls back to English.
 -- Spell names are not here: they come from the client, in the client's language.
+-- The other client languages live in Locales/<code>.lua, loaded right after this file (see the TOC): each
+-- returns at once unless the client runs its language, then copies its strings into ns.L with rawset.
+-- Translations keep %d, %s and their order, the /cd commands, "Cooldowny" and "CurseForge" as they are.
 local _, ns = ...
 
 local L = setmetatable({}, { __index = function(_, key) return key end })
