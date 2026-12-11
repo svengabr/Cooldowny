@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- A fresh install starts small: only the essentials are ticked, Rebirth, Innervate, Lay on Hands and the tank
+  cooldowns (Shield Wall, Last Stand, Challenging Shout, Challenging Roar, Frenzied Regeneration). Offensive
+  cooldowns and interrupts start off. Existing installs keep the spells they had.
+- New option "Only in raids" (on by default): the window stays hidden in a 5-player party.
+
 ## 0.2.1
 
 - Much lighter on the frame rate: the window used to rebuild everything four times a second and read the
