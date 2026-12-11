@@ -203,6 +203,7 @@ local function BuildGeneralPage(page)
 		{ "enabled", L["Show the window"] },
 		{ "showLead", L["Show it when I am raid leader or assist"], L["In a party: when you are the party leader."] },
 		{ "showOther", L["Show it for me otherwise too"], L["For healers or officers who want to see the cooldowns without leading."] },
+		{ "raidOnly", L["Only in raids"], L["Hidden in a 5-player party."] },
 		{ "hideOoc", L["Hide out of combat"] },
 		{ "locked", L["Lock position"] },
 		{ "showHeader", L["Show the title line"], L["Title, demo tag and how many have CooldownY. Off: only the cooldowns."] },

@@ -17,6 +17,7 @@ local DEFAULTS = {
 	layout = "ready", -- "ready", "tray", "columns" or "bars" (ns.LAYOUTS)
 	showLead = true, -- show the window when the player is raid leader or assist (party: leader)
 	showOther = false, -- show it otherwise too
+	raidOnly = true, -- only in a raid group, not in a 5-player party
 	hideOoc = false,
 	locked = false,
 	showHeader = true, -- title line of the window
@@ -41,11 +42,17 @@ local DEFAULTS = {
 	x = 220, y = 260, -- top-left corner of the window, from the screen centre
 	anchor = 2, -- 2: x/y are the top-left corner (1 was the centre)
 	spells = {}, -- [key] = true/false, overrides the default
+	spellDefaults = 2, -- which set of default spells this install started with (see OLD_DEFAULTS)
 	custom = {}, -- list of { id = number }
 	learned = {}, -- [key] = seconds: durations the game reported for the player's own spells
 }
 
 ns.LAYOUTS = { "ready", "tray", "columns", "bars" }
+
+-- Up to 0.2.1 these spells were ticked by default. Installs from then keep them ticked; fresh installs
+-- start with the short list in Data.lua.
+local OLD_DEFAULTS = { "rebirth", "soul", "innerv", "tranq", "tide", "bop", "loh", "di", "fward", "pi", "swall",
+	"lstand", "cshout", "croar", "frenzy", "reck", "dwish", "apower", "arush", "rfire" }
 
 -------------------------------------------------------------------------------
 -- Helpers
@@ -496,6 +503,12 @@ ns.On("ADDON_LOADED", function(_, name)
 	if name ~= ADDON then return end
 	if type(CooldownyDB) ~= "table" then CooldownyDB = {} end
 	local savedAnchor = CooldownyDB.anchor -- read before the defaults fill it in
+	if next(CooldownyDB) ~= nil and CooldownyDB.spellDefaults == nil then
+		if type(CooldownyDB.spells) ~= "table" then CooldownyDB.spells = {} end
+		for _, key in ipairs(OLD_DEFAULTS) do
+			if CooldownyDB.spells[key] == nil then CooldownyDB.spells[key] = true end
+		end
+	end
 	MergeDefaults(CooldownyDB, DEFAULTS)
 	for index = #CooldownyDB.custom, 1, -1 do
 		local custom = CooldownyDB.custom[index]

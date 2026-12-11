@@ -122,6 +122,7 @@ function Board.ShouldShow()
 	local db = ns.db
 	if ns.Demo.on then return true end
 	if not db or not db.enabled or not ns.InGroup() then return false end
+	if db.raidOnly and not ns.InRaid() then return false end
 	local lead = ns.IsLead()
 	if not ((lead and db.showLead) or (not lead and db.showOther)) then return false end
 	if db.hideOoc and not InCombatLockdown() then return false end

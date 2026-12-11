@@ -137,6 +137,19 @@ RunTimers()
 assert(ns.db and ns.self == "Tester", "login")
 print("known entries", #ns.entries)
 
+-- a fresh install starts with a short list and only in raids
+local ticked = 0
+for _, entry in ipairs(ns.entries) do if ns.IsEnabled(entry.key) then ticked = ticked + 1 end end
+assert(ticked == 8, "fresh install ticks 8 spells, not " .. ticked)
+for _, key in ipairs({ "soul", "tide", "reck", "kick" }) do assert(not ns.IsEnabled(key), key .. " off on a fresh install") end
+assert(ns.db.raidOnly == true and ns.db.spellDefaults == 2, "fresh install defaults")
+inGroup = true
+assert(not ns.Board.ShouldShow(), "hidden in a party when raid only")
+ns.db.raidOnly = false
+assert(ns.Board.ShouldShow(), "shown in a party without raid only")
+ns.db.raidOnly, inGroup = true, false
+ns.db.spells.reck = true -- the demo below checks the offensives block
+
 -- the demo shows a tank with Shield Wall up, and offensive cooldowns
 local preview = ns.Model.Preview()
 local wall, reck
@@ -323,4 +336,9 @@ do
 	assert(me and me.spells.rebirth and me.spells.rebirth.readyAt > now + 1000, "charge recharge read as cooldown")
 	_G.C_Spell.GetSpellCharges = nil
 end
+-- an install from 0.2.1 or older keeps the spells that were ticked by default then
+_G.CooldownyDB = { layout = "tray", spells = { tranq = false } }
+Fire("ADDON_LOADED", "Cooldowny")
+assert(ns.IsEnabled("reck") and ns.IsEnabled("bop") and not ns.IsEnabled("tranq"), "old defaults kept")
+assert(not ns.IsEnabled("kick") and ns.db.spellDefaults == 2, "old install migrated once")
 print("OK")
