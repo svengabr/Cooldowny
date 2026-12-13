@@ -253,7 +253,7 @@ assert(not ns.Comm.players.Rainsong.spells.rebirth, "snapshot by whisper ignored
 -- all returns of GetRaidRosterInfo arrive (class is the 6th)
 local roster = ns.Roster()
 assert(roster[1] and roster[1].class, "raid roster has classes")
--- keys drop the realm, so a sender "Name-Realm" meets the roster's "Name"; whispers keep the realm
+-- keys drop the realm, so a sender "Name-Realm" meets the roster's "Name"
 assert(ns.ShortName("Ran Fred-Some Realm") == "Ran Fred", "realm dropped from keys")
 Fire("CHAT_MSG_ADDON", "Cooldowny", "S1|0|tide:0:300,eshock:0:6", "RAID", "Rainsong-Otherrealm")
 assert(ns.Comm.players.Rainsong and ns.Comm.players.Rainsong.spells.eshock, "sender with realm matches the roster")
@@ -263,6 +263,18 @@ _G.UnitName = function() return "Ran", "Fred" end
 assert(ns.UnitFullName("party1") == "Ran Fred", "surname kept")
 _G.UnitName = oldUnitName
 ns.Comm.Request("swall", "Gromash")
+-- a request goes to the roster name, like Blizzard's whisper menu: the sender's "-suffix" is no target on Forever
+Fire("CHAT_MSG_ADDON", "Cooldowny", "S1|0|tide:0:300", "RAID", "Rainsong-Hidden")
+do
+	local first = #sent + 1
+	ns.Comm.Request("tide", "Rainsong")
+	local addon, chat
+	for i = first, #sent do
+		if tostring(sent[i][1]):find("^R1|tide") then addon = sent[i] else chat = sent[i] end
+	end
+	assert(addon and addon[2] == "WHISPER" and addon[3] == "Rainsong", "R1 to the roster name: " .. tostring(addon and addon[3]))
+	assert(chat and chat[2] == "WHISPER" and chat[3] == "Rainsong", "chat whisper to the roster name: " .. tostring(chat and chat[3]))
+end
 local nudged = ns.Comm.Nudge()
 assert(nudged == 1, "nudge Durgan")
 local states = 0

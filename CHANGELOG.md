@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Fix: clicking a ready player reached nobody but yourself. The request and its chat whisper went to the
+  name as addon messages deliver it ("Name-…"), which Forever cannot whisper. They now go to the player's
+  name as the raid shows it, the same name Blizzard's whisper menu uses.
+
 ## 0.3.0
 
 - A fresh install starts small: only the essentials are ticked, Rebirth, Innervate, Lay on Hands and the tank

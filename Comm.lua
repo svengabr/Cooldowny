@@ -21,7 +21,6 @@ local NUDGE_AGAIN = 300 -- seconds before the same player is asked again to inst
 local GRACE = 8 -- seconds a member may take to answer before he counts as missing
 
 Comm.players = {} -- [name] = { spells = { [key] = { readyAt, dur } }, dead, seen }
-local whisperTo = {} -- [name] = the sender's full name with the realm, as whispers need it
 
 -------------------------------------------------------------------------------
 -- Sending
@@ -324,7 +323,6 @@ ns.On("CHAT_MSG_ADDON", function(_, prefix, text, channel, sender)
 	if Plain(prefix) ~= PREFIX then return end
 	text, channel = Plain(text), Plain(channel)
 	local name = ns.ShortName(sender)
-	if name and type(Plain(sender)) == "string" then whisperTo[name] = Plain(sender) end -- with the realm
 	if type(text) ~= "string" or not name or name == ns.self then return end
 	-- only group members count: a stranger must not add owners, ring the alert or make the client broadcast
 	if not ns.InRoster(name) then return end
@@ -421,7 +419,9 @@ function Comm.Request(key, owner)
 		ns.Alert.Show(entry, ns.self, target)
 		return
 	end
-	local to = whisperTo[owner] or owner
+	-- the roster name ("First Surname"), as Blizzard's whisper menu sends it on Forever. Not the addon message
+	-- sender: its "-suffix" is no realm a whisper can reach, so both the request and the chat whisper got lost.
+	local to = owner
 	Send("R1|" .. key .. "|" .. (target or ""), "WHISPER", to)
 	if ns.db.whisper then
 		local link = ns.SpellLink(entry.linkId) or entry.label
