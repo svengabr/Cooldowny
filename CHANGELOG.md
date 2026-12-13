@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.1
 
 - Fix: clicking a ready player reached nobody but yourself. The request and its chat whisper went to the
   name as addon messages deliver it ("Name-…"), which Forever cannot whisper. They now go to the player's
