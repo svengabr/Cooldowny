@@ -3,7 +3,7 @@
 Notes for AI agents working on Cooldowny (folder and saved variables: Cooldowny / CooldownyDB).
 
 **Status: discontinued by Sven on 2026-12-22**, because it does not work during boss encounters. Last version: 0.4.0.
-The GitHub repository is archived (read-only); unarchive it before pushing anything.
+Sven wants it removed from CurseForge; the GitHub repository stays. Do not tag a release: the workflow uploads to CurseForge.
 
 ## What the addon does
 

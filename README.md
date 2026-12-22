@@ -6,8 +6,8 @@
 > between players, and WoW: Forever can block those there. We don't know of a way around it, and without boss
 > fights a raid cooldown tracker is of little use.
 >
-> The last version stays available and works outside boss encounters, but there will be no further updates. Thank
-> you to everyone who tried it.
+> The last version stays available under [Releases](https://github.com/svengabr/Cooldowny/releases) and works
+> outside boss encounters, but there will be no further updates. Thank you to everyone who tried it.
 
 A lightweight raid cooldown tracker for WoW: Forever. Everyone in the raid installs it. The raid leader
 sees which raid cooldowns are ready, requests one with a click, and sees who has not installed it yet.
