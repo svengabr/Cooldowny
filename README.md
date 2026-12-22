@@ -51,6 +51,12 @@ window is open.
 `/cd reset` and `/cd missing` do what they say. `/cd shots` runs the demo and takes screenshots of
 every layout, the request alert and the options. Hold Shift and drag to move the window.
 
+`/cd log` records the addon messages in boss fights: what was sent, what arrived, and whether the game held
+messages back. After each boss it prints a line in chat. The recording is saved at logout or `/reload`, and
+`luajit tools/comm_report.lua <file>` (from the repository) turns it into a report per fight. The file is
+`WTF/Account/<ACCOUNT>/<Realm>/<Character>/SavedVariables/Cooldowny.lua`. `/cd log` again stops it,
+`/cd log clear` deletes the recordings.
+
 ## About me
 
 I'm Sven. I've been a software developer for over 20 years, and I write and maintain my World of Warcraft

@@ -138,5 +138,12 @@ local strings = {
 	["Reset position"] = "Сбросить положение",
 	["Close"] = "Закрыть",
 	["/cd opens this window. Shift + drag moves the cooldown window."] = "/cd открывает это окно. Shift + перетаскивание сдвигает окно перезарядок.",
+	-- /cd log (Probe.lua)
+	["record addon messages in boss fights for a report, or delete the recordings"] = "записывать сообщения аддонов в боях с боссами для отчета или удалить записи",
+	["Recording on. Addon messages, boss fights and restrictions are written down until you type /cd log again."] = "Запись включена. Сообщения аддонов, бои с боссами и ограничения записываются, пока вы снова не введете /cd log.",
+	["Recording off: %d entries. The game saves them at logout or /reload; tools/comm_report.lua reads them."] = "Запись выключена: %d записей. Игра сохраняет их при выходе или /reload; tools/comm_report.lua их читает.",
+	["Recordings deleted."] = "Записи удалены.",
+	["The recording is full (%d entries) and has stopped."] = "Запись заполнена (%d записей) и остановлена.",
+	["%s: %d messages from the group arrived during the fight, %d of your sends were held back."] = "%s: во время боя пришло %d сообщений от группы, %d ваших отправок было задержано.",
 }
 for key, value in pairs(strings) do rawset(ns.L, key, value) end

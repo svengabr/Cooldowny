@@ -22,8 +22,12 @@ UI drafts (not shipped): `drafts/` and https://claude.ai/artifact/DWLsTcYwMJFCd9
 - `Alert.lua` - the request on the owner's screen.
 - `Options.lua` - options window: Layout (cards with previews), General, Spells.
 - `Shots.lua` - `/cd shots`: demo screenshots for the CurseForge gallery.
+- `Probe.lua` - `/cd log`: records sends (with the client's result), received messages, encounters, combat and
+  the addon restrictions into `CooldownyDB.probe`. `luajit tools/comm_report.lua <SavedVariables/Cooldowny.lua> ...`
+  reports per boss fight whether messages got through; with two raiders' files it matches sends to receipts.
 
-Internal events: CDY_READY, CDY_CHANGED (options), CDY_DATA (cooldown data), CDY_SPELLS (spell list), CDY_DEMO, CDY_POSITION.
+Internal events: CDY_READY, CDY_CHANGED (options), CDY_DATA (cooldown data), CDY_SPELLS (spell list), CDY_DEMO, CDY_POSITION,
+CDY_SENT (every SendAddonMessage with its result, for Probe).
 
 ## Client facts to respect
 
@@ -40,8 +44,13 @@ Internal events: CDY_READY, CDY_CHANGED (options), CDY_DATA (cooldown data), CDY
   CDSyncTR) but sends through `C_Commentator`, which addons cannot use; its cooldown reading (isOnGCD) and
   channel rule (INSTANCE_CHAT) are mirrored here.
 - `SendAddonMessage` may answer AddOnMessageLockdown or a throttle; Comm keeps the snapshot due and resends.
-- Not yet verified in the client (2026-12-09): own spell cooldowns readable in combat, addon messages during
-  boss encounters, UNIT_SPELLCAST_SUCCEEDED of group units in instances. Fallbacks exist for all three.
+- Not yet verified in the client (2026-12-09): own spell cooldowns readable in combat, UNIT_SPELLCAST_SUCCEEDED
+  of group units in instances. Fallbacks exist for both.
+- CooldownY does not work during boss encounters (Sven and a CurseForge user, 2026-12-22); the README banner says
+  so. Messages still got through in Onyxia on 2026-12-13. Likely cause, not yet confirmed with a `/cd log`
+  recording: the client's lockdown (`Enum.AddOnRestrictionType` Encounter and Chat,
+  `ADDON_RESTRICTION_STATE_CHANGED`, `C_ChatInfo.InChatMessagingLockdown`, send result AddOnMessageLockdown (11)).
+  `/cd log` and `tools/comm_report.lua` show when and where it is active.
 
 ## Rules
 

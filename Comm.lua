@@ -15,6 +15,7 @@ local Comm = {}
 ns.Comm = Comm
 
 local PREFIX = "Cooldowny"
+Comm.PREFIX = PREFIX
 local RESEND = 3 -- seconds between tries of a snapshot that did not go out
 local ASK_TIME = 10 -- seconds a requested name stays marked
 local NUDGE_AGAIN = 300 -- seconds before the same player is asked again to install the addon
@@ -29,6 +30,7 @@ Comm.players = {} -- [name] = { spells = { [key] = { readyAt, dur } }, dead, see
 local function Send(msg, channel, target)
 	if not (C_ChatInfo and C_ChatInfo.SendAddonMessage) or not channel then return false, true end
 	local result = Try(C_ChatInfo.SendAddonMessage, PREFIX, msg, channel, target)
+	ns.Fire("CDY_SENT", msg, channel, result) -- for the recording of /cd log (Probe.lua)
 	if result == 0 or result == true then return true end
 	local codes = Enum and Enum.SendAddonMessageResult
 	local hopeless = codes and (result == codes.NotInGroup or result == codes.InvalidPrefix

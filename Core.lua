@@ -446,6 +446,7 @@ local function Help()
 	print("  /cd missing - " .. L["list group members without CooldownY"])
 	print("  /cd shots - " .. L["take screenshots of the demo for the addon page"])
 	print("  /cd gif - " .. L["show the demo for a screen recording (animated GIF)"])
+	print("  /cd log | log clear - " .. L["record addon messages in boss fights for a report, or delete the recordings"])
 end
 
 SLASH_COOLDOWNY1 = "/cd"
@@ -476,6 +477,8 @@ SlashCmdList.COOLDOWNY = function(msg)
 		ns.Shots.Run()
 	elseif cmd == "gif" then
 		ns.Shots.Run("gif")
+	elseif cmd == "log" or cmd == "log clear" then
+		ns.Probe.Command(cmd:match("^log (%a+)$"))
 	elseif cmd == "missing" then
 		local missing = ns.Comm.Missing()
 		if #missing == 0 then

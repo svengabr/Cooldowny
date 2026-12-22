@@ -34,6 +34,7 @@ Locales\zhTW.lua
 Data.lua
 Core.lua
 Comm.lua
+Probe.lua
 Demo.lua
 Model.lua
 Widgets.lua

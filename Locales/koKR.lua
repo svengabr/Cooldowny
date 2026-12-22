@@ -138,5 +138,12 @@ local strings = {
 	["Reset position"] = "위치 초기화",
 	["Close"] = "닫기",
 	["/cd opens this window. Shift + drag moves the cooldown window."] = "/cd로 이 창을 엽니다. Shift + 드래그로 재사용 대기시간 창을 이동합니다.",
+	-- /cd log (Probe.lua)
+	["record addon messages in boss fights for a report, or delete the recordings"] = "우두머리 전투 중 애드온 메시지를 보고서용으로 기록하거나 기록을 삭제합니다",
+	["Recording on. Addon messages, boss fights and restrictions are written down until you type /cd log again."] = "기록 시작. /cd log를 다시 입력할 때까지 애드온 메시지, 우두머리 전투, 제한 상태를 기록합니다.",
+	["Recording off: %d entries. The game saves them at logout or /reload; tools/comm_report.lua reads them."] = "기록 중지: %d개 항목. 게임이 로그아웃이나 /reload 때 저장하며, tools/comm_report.lua로 읽을 수 있습니다.",
+	["Recordings deleted."] = "기록을 삭제했습니다.",
+	["The recording is full (%d entries) and has stopped."] = "기록이 가득 차서(%d개 항목) 중지되었습니다.",
+	["%s: %d messages from the group arrived during the fight, %d of your sends were held back."] = "%s: 전투 중 공격대에서 메시지 %d개가 도착했고, 보낸 메시지 중 %d개가 보류되었습니다.",
 }
 for key, value in pairs(strings) do rawset(ns.L, key, value) end

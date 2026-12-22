@@ -348,6 +348,71 @@ do
 	assert(me and me.spells.rebirth and me.spells.rebirth.readyAt > now + 1000, "charge recharge read as cooldown")
 	_G.C_Spell.GetSpellCharges = nil
 end
+-- /cd log records sends, receipts, fights and restrictions; tools/comm_report.lua reads the saved file
+do
+	local lockdown = false
+	local start = 1800000000
+	_G.GetServerTime = function() return start + math.floor(now) end
+	_G.GetInstanceInfo = function() return "Onyxia's Lair", "raid", 9, "40 Player", 40, 0, false, 249 end
+	_G.C_ChatInfo.InChatMessagingLockdown = function() return lockdown end
+	_G.Enum.AddOnRestrictionType = { Combat = 0, Encounter = 1, ChallengeMode = 2, PvPMatch = 3, Map = 4, Chat = 5 }
+	_G.C_RestrictedActions = { IsAddOnRestrictionActive = function(kind) return kind == 1 and lockdown end }
+	local t0 = now
+	SlashCmdList.COOLDOWNY("log")
+	assert(ns.Probe.On() and #ns.db.probe.sessions == 1, "recording started")
+	Fire("ENCOUNTER_START", 1084, "Onyxia", 9, 40)
+	Fire("PLAYER_REGEN_DISABLED")
+	now = now + 5
+	Fire("CHAT_MSG_ADDON", "Cooldowny", "S1|0|tide:0:300", "RAID", "Rainsong")
+	lockdown = true
+	now = now + 1
+	RunTimers() -- the poll sees the lockdown
+	local send = _G.C_ChatInfo.SendAddonMessage
+	_G.C_ChatInfo.SendAddonMessage = function() return 11 end -- AddOnMessageLockdown
+	ns.Comm.SendState()
+	_G.C_ChatInfo.SendAddonMessage = send
+	now = now + 20
+	lockdown = false
+	RunTimers()
+	Fire("ENCOUNTER_END", 1084, "Onyxia", 9, 40, 1)
+	Fire("PLAYER_REGEN_ENABLED")
+	now = now + 40
+	SlashCmdList.COOLDOWNY("log")
+	assert(not ns.Probe.On(), "recording stopped")
+	local kinds = {}
+	for _, e in ipairs(ns.db.probe.sessions[1].entries) do kinds[e[2]] = (kinds[e[2]] or 0) + 1 end
+	for _, k in ipairs({ "zone", "enc+", "enc-", "recv", "send", "state", "combat", "stop" }) do
+		assert(kinds[k], "recorded " .. k)
+	end
+	-- the saved variables as the game writes them, and a second raider's file
+	local function Lua(v)
+		if type(v) == "string" then return ("%q"):format(v) end
+		if type(v) ~= "table" then return tostring(v) end
+		local parts = {}
+		for k, x in pairs(v) do parts[#parts + 1] = "[" .. Lua(k) .. "] = " .. Lua(x) end
+		return "{" .. table.concat(parts, ", ") .. "}"
+	end
+	local function Save(path, db)
+		local f = assert(io.open(path, "w"))
+		f:write("CooldownyDB = ", Lua(db), "\n")
+		f:close()
+	end
+	local mine, theirs = "tests/probe_mine.tmp.lua", "tests/probe_theirs.tmp.lua"
+	Save(mine, ns.db)
+	Save(theirs, { probe = { on = false, sessions = { { player = "Rainsong", server = start + math.floor(t0),
+		t0 = 0, entries = { { 5, "send", "S1", "RAID", 0 }, { 30, "send", "S1", "RAID", 0 }, { 66, "stop" } } } } } })
+	local pipe = assert(io.popen("luajit tools/comm_report.lua " .. mine .. " " .. theirs))
+	local report = pipe:read("*a")
+	pipe:close()
+	os.remove(mine)
+	os.remove(theirs)
+	print(report)
+	assert(report:find("Onyxia %(encounter 1084%)"), "report names the fight")
+	assert(report:find("HELD BACK: 1 sends refused"), "report sees the refused send")
+	assert(report:find("Encounter 0:20"), "report measures the restriction")
+	assert(report:find("Rainsong %-> Tester: 1 of 2 messages arrived %(in boss fights 0 of 0%)"), "report matches the two files")
+end
+
 -- an install from 0.2.1 or older keeps the spells that were ticked by default then
 _G.CooldownyDB = { layout = "tray", spells = { tranq = false } }
 Fire("ADDON_LOADED", "Cooldowny")

@@ -147,6 +147,13 @@ T.deDE = {
 	["Reset position"] = "Position zurücksetzen",
 	["Close"] = "Schließen",
 	["/cd opens this window. Shift + drag moves the cooldown window."] = "/cd öffnet dieses Fenster. Umschalt + Ziehen verschiebt das Cooldown-Fenster.",
+	-- /cd log (Probe.lua)
+	["record addon messages in boss fights for a report, or delete the recordings"] = "Addon-Nachrichten in Bosskämpfen für einen Bericht aufzeichnen, oder die Aufzeichnungen löschen",
+	["Recording on. Addon messages, boss fights and restrictions are written down until you type /cd log again."] = "Aufzeichnung an. Addon-Nachrichten, Bosskämpfe und Sperren werden mitgeschrieben, bis du wieder /cd log eingibst.",
+	["Recording off: %d entries. The game saves them at logout or /reload; tools/comm_report.lua reads them."] = "Aufzeichnung aus: %d Einträge. Das Spiel speichert sie beim Ausloggen oder /reload; tools/comm_report.lua wertet sie aus.",
+	["Recordings deleted."] = "Aufzeichnungen gelöscht.",
+	["The recording is full (%d entries) and has stopped."] = "Die Aufzeichnung ist voll (%d Einträge) und wurde beendet.",
+	["%s: %d messages from the group arrived during the fight, %d of your sends were held back."] = "%s: %d Nachrichten aus der Gruppe kamen während des Kampfes an, %d deiner Sendungen wurden zurückgehalten.",
 }
 
 local strings = T[GetLocale()]

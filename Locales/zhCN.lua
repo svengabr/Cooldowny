@@ -138,5 +138,12 @@ local strings = {
 	["Reset position"] = "重置位置",
 	["Close"] = "关闭",
 	["/cd opens this window. Shift + drag moves the cooldown window."] = "/cd 打开此窗口。Shift+拖动可移动冷却窗口。",
+	-- /cd log (Probe.lua)
+	["record addon messages in boss fights for a report, or delete the recordings"] = "记录首领战中的插件消息以生成报告，或删除记录",
+	["Recording on. Addon messages, boss fights and restrictions are written down until you type /cd log again."] = "记录已开启。插件消息、首领战和限制状态会被记录，直到你再次输入 /cd log。",
+	["Recording off: %d entries. The game saves them at logout or /reload; tools/comm_report.lua reads them."] = "记录已关闭：%d 条。游戏会在登出或 /reload 时保存，tools/comm_report.lua 可读取。",
+	["Recordings deleted."] = "记录已删除。",
+	["The recording is full (%d entries) and has stopped."] = "记录已满（%d 条），已停止。",
+	["%s: %d messages from the group arrived during the fight, %d of your sends were held back."] = "%s：战斗中收到团队 %d 条消息，你有 %d 次发送被暂缓。",
 }
 for key, value in pairs(strings) do rawset(ns.L, key, value) end

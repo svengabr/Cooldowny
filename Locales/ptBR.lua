@@ -138,5 +138,12 @@ local strings = {
 	["Reset position"] = "Redefinir posição",
 	["Close"] = "Fechar",
 	["/cd opens this window. Shift + drag moves the cooldown window."] = "/cd abre esta janela. Shift + arrastar move a janela de recargas.",
+	-- /cd log (Probe.lua)
+	["record addon messages in boss fights for a report, or delete the recordings"] = "gravar as mensagens de addon em lutas contra chefes para um relatório, ou apagar as gravações",
+	["Recording on. Addon messages, boss fights and restrictions are written down until you type /cd log again."] = "Gravação ligada. Mensagens de addon, lutas contra chefes e restrições são anotadas até você digitar /cd log de novo.",
+	["Recording off: %d entries. The game saves them at logout or /reload; tools/comm_report.lua reads them."] = "Gravação desligada: %d entradas. O jogo as salva ao sair ou com /reload; tools/comm_report.lua as lê.",
+	["Recordings deleted."] = "Gravações apagadas.",
+	["The recording is full (%d entries) and has stopped."] = "A gravação está cheia (%d entradas) e parou.",
+	["%s: %d messages from the group arrived during the fight, %d of your sends were held back."] = "%s: %d mensagens do grupo chegaram durante a luta, %d dos seus envios foram retidos.",
 }
 for key, value in pairs(strings) do rawset(ns.L, key, value) end
