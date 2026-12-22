@@ -2,6 +2,9 @@
 
 Notes for AI agents working on Cooldowny (folder and saved variables: Cooldowny / CooldownyDB).
 
+**Status: discontinued by Sven on 2026-12-22**, because it does not work during boss encounters. Last version: 0.4.0.
+The GitHub repository is archived (read-only); unarchive it before pushing anything.
+
 ## What the addon does
 
 Raid cooldown tracker for WoW: Forever. Everyone in the raid runs it; each client reports its own cooldowns
