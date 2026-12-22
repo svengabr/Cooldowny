@@ -1,10 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 
+- Known limit: CooldownY does not work during boss encounters. It relies on addon messages between players, and
+  the game can block those there. Outside boss encounters it works as before.
 - `/cd log` records the addon messages in boss fights: every send with the result the game gave, every message
   that arrived, encounter start and end, and the game's addon restrictions. After each boss a chat line says
-  how many messages arrived and how many of yours were held back. `tools/comm_report.lua` turns the saved
+  how many messages arrived and how many of yours were held back. `tools/comm_report.lua` (in the GitHub repository) turns the saved
   recording into a report per fight, and with two raiders' files shows which messages reached the other.
 
 ## 0.3.1
