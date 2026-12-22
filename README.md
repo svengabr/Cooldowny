@@ -1,5 +1,13 @@
 # CooldownY - Raid Cooldown Tracker
 
+> ## ⚠️ Does not work during boss encounters
+>
+> **CooldownY cannot update cooldowns or deliver requests while a boss fight is running.** It relies on addon
+> messages between players, and WoW: Forever can block those during encounters. We don't know of a way around it
+> from inside an addon.
+>
+> Outside boss encounters it works as described below.
+
 A lightweight raid cooldown tracker for WoW: Forever. Everyone in the raid installs it. The raid leader
 sees which raid cooldowns are ready, requests one with a click, and sees who has not installed it yet.
 
